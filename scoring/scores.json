@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "outlier_linear_g64": {
+      "results": {
+        "rtn": {
+          "relative_mse": 0.055931463837623596,
+          "output_snr_db": 12.5234375,
+          "weight_relative_mse": 0.07736827433109283,
+          "max_channel_abs": 7.687101364135742,
+          "full_rotation_param_ratio": 0.047619047619047616,
+          "valid_pairs": 64.0
+        },
+        "scaling_only": {
+          "relative_mse": 0.021972883492708206,
+          "output_snr_db": 16.581130981445312,
+          "weight_relative_mse": 0.011254904791712761,
+          "max_channel_abs": 11.708306312561035,
+          "full_rotation_param_ratio": 0.047619047619047616,
+          "valid_pairs": 64.0
+        },
+        "paroquant": {
+          "relative_mse": 0.0233218502253294,
+          "output_snr_db": 16.322368621826172,
+          "weight_relative_mse": 0.01668168604373932,
+          "max_channel_abs": 11.781683921813965,
+          "full_rotation_param_ratio": 0.1579861111111111,
+          "valid_pairs": 509.0
+        }
+      }
+    }
+  }
+}
