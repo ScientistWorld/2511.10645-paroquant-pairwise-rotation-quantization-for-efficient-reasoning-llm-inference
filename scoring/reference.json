@@ -2,7 +2,7 @@
   "experiments": {
     "outlier_linear_g64": {
       "description": "Small-scale transform-error reproduction for ParoQuant on an outlier-heavy linear layer with 4-bit group-wise quantization. The expected pattern follows the paper's transform ablations: ParoQuant should reduce quantization error relative to plain RTN and scaling-only quantization while using sparse pairwise rotations rather than a full dense rotation.",
-      "weight": 0.34,
+      "weight": 0.2,
       "primary_metric": "relative_mse",
       "metrics": {
         "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized output reconstruction error on the benchmark target."},
@@ -44,7 +44,7 @@
     },
     "outlier_linear_g64_seed1": {
       "description": "Second independent-seed transform-error reproduction for ParoQuant on the same outlier-heavy linear-layer protocol. This checks that the scaled pairwise rotation benefit is not a single random-seed accident.",
-      "weight": 0.33,
+      "weight": 0.2,
       "primary_metric": "relative_mse",
       "metrics": {
         "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized output reconstruction error on the independent-seed benchmark target."},
@@ -86,7 +86,7 @@
     },
     "outlier_decoder_layerwise": {
       "description": "Small-scale layer-wise ParoQuant reproduction on a two-layer outlier-heavy synthetic decoder stack. The target checks Algorithm A2's sequential optimization idea: later layers are calibrated on outputs from already-quantized preceding layers while preserving the sparse scaled pairwise rotation structure.",
-      "weight": 0.33,
+      "weight": 0.2,
       "primary_metric": "relative_mse",
       "metrics": {
         "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized final-output reconstruction error for the compact layer-wise target."},
@@ -123,6 +123,78 @@
           "max_channel_abs": 9.0,
           "full_rotation_param_ratio": 0.16,
           "valid_pairs": 1024.0
+        }
+      }
+    },
+    "paper_qwen3_1p7b_perplexity_efficiency": {
+      "description": "Paper-reported W4A16 Qwen3-1.7B perplexity and decoding-efficiency reference from Table 1 and Table 4. This is a reference-only target until the full LLM benchmark is run.",
+      "weight": 0.2,
+      "primary_metric": "wikitext2_ppl",
+      "metrics": {
+        "wikitext2_ppl": {"higher_is_better": false, "coefficient": -1.0, "description": "WikiText2 perplexity from Table 1."},
+        "c4_ppl": {"higher_is_better": false, "coefficient": -1.0, "description": "C4 perplexity from Table 1."},
+        "speedup_vs_fp16": {"higher_is_better": true, "coefficient": 0.5, "description": "Batch-1 decoding speedup over FP16 from Table 4."}
+      },
+      "results": {
+        "fp16": {
+          "type": "baseline",
+          "wikitext2_ppl": 8.32,
+          "c4_ppl": 8.62,
+          "speedup_vs_fp16": 1.0
+        },
+        "awq": {
+          "type": "baseline",
+          "wikitext2_ppl": 8.80,
+          "c4_ppl": 9.01,
+          "speedup_vs_fp16": 1.9
+        },
+        "qtip": {
+          "type": "baseline",
+          "wikitext2_ppl": 8.46,
+          "c4_ppl": 8.73,
+          "speedup_vs_fp16": 1.2
+        },
+        "paroquant": {
+          "type": "proposed",
+          "wikitext2_ppl": 8.44,
+          "c4_ppl": 8.74,
+          "speedup_vs_fp16": 1.6
+        }
+      }
+    },
+    "paper_reasoning_average_accuracy": {
+      "description": "Paper-reported average zero-shot reasoning accuracy across Table 2's MMLU-Pro, GPQA Diamond, AIME-24, and AIME-25 settings.",
+      "weight": 0.2,
+      "primary_metric": "avg_accuracy",
+      "metrics": {
+        "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Average accuracy across all Table 2 reasoning cells."},
+        "accuracy_drop_vs_fp16": {"higher_is_better": false, "coefficient": -0.5, "description": "Absolute average accuracy drop relative to the FP16 row."}
+      },
+      "results": {
+        "fp16": {
+          "type": "baseline",
+          "avg_accuracy": 62.8,
+          "accuracy_drop_vs_fp16": 0.0
+        },
+        "awq": {
+          "type": "baseline",
+          "avg_accuracy": 59.5,
+          "accuracy_drop_vs_fp16": 3.3
+        },
+        "efficientqat": {
+          "type": "baseline",
+          "avg_accuracy": 55.6,
+          "accuracy_drop_vs_fp16": 7.2
+        },
+        "qtip": {
+          "type": "baseline",
+          "avg_accuracy": 61.0,
+          "accuracy_drop_vs_fp16": 1.8
+        },
+        "paroquant": {
+          "type": "proposed",
+          "avg_accuracy": 61.9,
+          "accuracy_drop_vs_fp16": 0.9
         }
       }
     }

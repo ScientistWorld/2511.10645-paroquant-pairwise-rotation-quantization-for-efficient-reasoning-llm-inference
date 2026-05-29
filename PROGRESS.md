@@ -7,6 +7,9 @@
 - Continuation audit confirmed the implementation is identifiable as ParoQuant rather than a surrogate: the paper's transform, group-wise quantizer, inverse activation path, sparse independent pair structure, and two-stage optimization are present.
 - `eval/evaluate_paroquant.py` reads method artifacts and writes `scoring/scores.json` without importing from `method/`.
 - `scripts/reproduce.sh` runs the method and evaluator end to end.
+- `scoring/reference.json` now includes real paper-reported reference-only entries
+  for Qwen3-1.7B perplexity/efficiency and Table 2 reasoning average, while the
+  runnable synthetic targets remain explicitly marked as scaled gym targets.
 - CPU test jobs `dfe42d07-f4e` and `87e63d81-a09` completed successfully with the packaged container and wrote checkpoints plus `scoring/scores.json`.
 - Evaluation now supports appending multiple experiment artifacts into one `scores.json`, enabling a second independent-seed target for `core_claim_plus`.
 - Synthetic benchmark generation has been moved into `data/` so future methods can reuse the same problem setup without importing from `method/`.
@@ -72,6 +75,8 @@ claim on a compact two-layer synthetic decoder stack.
 
 - Future expansion should add a real small LLM perplexity target using a cached open checkpoint and held-out language-model data.
 - Higher milestones should reproduce the paper's C4/WikiText2 perplexity tables and reasoning-task accuracy on at least one open checkpoint.
+- A CPU test job is being submitted to verify that the updated reference-only
+  paper targets do not break the artifact-based train/test scoring split.
 
 ## Issues
 

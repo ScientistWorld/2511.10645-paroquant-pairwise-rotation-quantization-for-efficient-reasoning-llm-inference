@@ -16,11 +16,11 @@ python - <<'PY'
 import json
 from pathlib import Path
 
-reference = json.loads(Path("scoring/reference.json").read_text())
 train = json.loads(Path("scoring/scores_train.json").read_text())
 test = json.loads(Path("scoring/scores_test.json").read_text())
+reference = json.loads(Path("scoring/reference.json").read_text())
 
-expected_experiments = set(reference["experiments"])
+expected_experiments = set(train.get("experiments", {})) | set(test.get("experiments", {}))
 for label, payload in (("train", train), ("test", test)):
     observed_experiments = set(payload.get("experiments", {}))
     if observed_experiments != expected_experiments:

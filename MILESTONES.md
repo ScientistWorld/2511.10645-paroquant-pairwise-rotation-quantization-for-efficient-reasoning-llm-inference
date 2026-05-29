@@ -28,5 +28,12 @@
   relative MSE versus RTN `0.13760` and scaling-only `0.03494`, while keeping
   sparse rotation overhead near `0.158` of full rotations.
 
+### [2026-05-29 09:31] - secondary_claims
+- Added paper-reported reference-only entries for Qwen3-1.7B perplexity,
+  decoding speedup, and Table 2 average reasoning accuracy.
+- Updated `scripts/run.sh` so runnable synthetic train/test scoring is checked
+  against the experiments it actually evaluates, without requiring fabricated
+  scores for unreproduced full-LLM paper tables.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

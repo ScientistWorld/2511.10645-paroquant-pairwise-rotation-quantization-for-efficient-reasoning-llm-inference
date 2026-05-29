@@ -37,3 +37,10 @@ layer, matching the paper's sequential compensation protocol.
 - **Constraint metrics:** `full_rotation_param_ratio`, `valid_pairs`
 - **How to run evaluation:** `bash scripts/run.sh` in the compute container,
   then inspect `scoring/scores.json`.
+
+## Reference-Only Paper Targets
+
+`scoring/reference.json` also records paper-reported Qwen3-1.7B perplexity and
+efficiency numbers from Tables 1 and 4, plus the Table 2 reasoning average. The
+current runnable gym does not claim those full-LLM targets; they are included so
+future agents can extend the environment without re-extracting the paper tables.
