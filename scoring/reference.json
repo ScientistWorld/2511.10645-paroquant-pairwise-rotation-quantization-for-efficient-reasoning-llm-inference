@@ -5,12 +5,12 @@
       "weight": 0.34,
       "primary_metric": "relative_mse",
       "metrics": {
-        "relative_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5},
-        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5},
-        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2},
-        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2},
-        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05}
+        "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized output reconstruction error on the benchmark target."},
+        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Signal-to-noise ratio of quantized outputs against full-precision outputs."},
+        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5, "description": "Normalized transformed-weight reconstruction error after quantization."},
+        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2, "description": "Largest per-channel transformed weight magnitude, penalizing unresolved outlier channels."},
+        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2, "description": "Transform parameter count as a fraction of a full dense rotation parameterization."},
+        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05, "description": "Number of active pairwise rotations, penalizing dense or over-enumerated transforms."}
       },
       "results": {
         "rtn": {
@@ -47,12 +47,12 @@
       "weight": 0.33,
       "primary_metric": "relative_mse",
       "metrics": {
-        "relative_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5},
-        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5},
-        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2},
-        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2},
-        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05}
+        "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized output reconstruction error on the independent-seed benchmark target."},
+        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Signal-to-noise ratio of quantized outputs against full-precision outputs."},
+        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5, "description": "Normalized transformed-weight reconstruction error after quantization."},
+        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2, "description": "Largest per-channel transformed weight magnitude, penalizing unresolved outlier channels."},
+        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2, "description": "Transform parameter count as a fraction of a full dense rotation parameterization."},
+        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05, "description": "Number of active pairwise rotations, penalizing dense or over-enumerated transforms."}
       },
       "results": {
         "rtn": {
@@ -89,12 +89,12 @@
       "weight": 0.33,
       "primary_metric": "relative_mse",
       "metrics": {
-        "relative_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5},
-        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5},
-        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2},
-        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2},
-        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05}
+        "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized final-output reconstruction error for the compact layer-wise target."},
+        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Signal-to-noise ratio of quantized final outputs against full-precision final outputs."},
+        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5, "description": "Mean normalized transformed-weight reconstruction error across the layer-wise stack."},
+        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2, "description": "Largest transformed channel magnitude across the stack, penalizing unresolved outlier channels."},
+        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2, "description": "Average transform parameter count as a fraction of full dense rotations."},
+        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05, "description": "Total active pairwise rotations across the layer-wise stack."}
       },
       "results": {
         "rtn": {

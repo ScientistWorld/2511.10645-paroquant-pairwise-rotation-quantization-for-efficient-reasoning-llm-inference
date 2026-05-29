@@ -18,6 +18,13 @@ METRICS = (
     "valid_pairs",
 )
 
+REQUIRED_CONFIG = {
+    "bits": 4,
+    "group_size": 64,
+    "in_features": 128,
+    "out_features": 128,
+}
+
 
 def _load_existing_scores(path: Path, append: bool) -> dict:
     if append and path.exists():
@@ -27,11 +34,28 @@ def _load_existing_scores(path: Path, append: bool) -> dict:
     return {"slice": "train", "experiments": {}}
 
 
+def _validate_config(input_path: Path, payload: dict) -> dict:
+    config = payload.get("config")
+    if not isinstance(config, dict):
+        raise ValueError(f"{input_path} does not contain a config object")
+
+    mismatches = []
+    for key, expected in REQUIRED_CONFIG.items():
+        observed = config.get(key)
+        if observed != expected:
+            mismatches.append(f"{key}={observed!r} (expected {expected!r})")
+    if mismatches:
+        raise ValueError(f"{input_path} has incompatible benchmark config: {', '.join(mismatches)}")
+
+    return config
+
+
 def _score_artifact(input_path: Path) -> dict[str, dict[str, float]]:
     if not input_path.exists():
         raise FileNotFoundError(f"missing method artifact: {input_path}")
 
     payload = json.loads(input_path.read_text())
+    _validate_config(input_path, payload)
     raw_results = payload.get("results", {})
     if not isinstance(raw_results, dict) or not raw_results:
         raise ValueError(f"{input_path} does not contain a non-empty results object")
@@ -51,9 +75,12 @@ def _score_artifact(input_path: Path) -> dict[str, dict[str, float]]:
 
 
 def _write_experiment(scores: dict, experiment: str, input_path: Path) -> None:
+    payload = json.loads(input_path.read_text())
+    config = _validate_config(input_path, payload)
     scores["experiments"][experiment] = {
         "slice": "train",
         "source_artifact": str(input_path),
+        "artifact_config": {key: config[key] for key in sorted(REQUIRED_CONFIG)},
         "results": _score_artifact(input_path),
     }
 
