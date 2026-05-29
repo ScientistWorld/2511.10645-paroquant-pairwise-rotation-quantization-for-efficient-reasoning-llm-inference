@@ -389,6 +389,52 @@ evaluation budget.
 
 </details>
 
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 30m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 00:00] - core_claim_plus
+- Reproduced the scaled pairwise rotation benefit on two independent synthetic
+  outlier-linear settings.
+- Prepared an additional layer-wise compensation target for the next job.
+
+### [2026-05-29 08:59] - core_claim_plus
+- Continuation audit restored `core_claim_plus` based on the two completed
+  independent single-layer runs and confirmed the method/eval separation checks.
+- Found that the declared layer-wise target is not yet present in `scores.json`;
+  submitting the prepared CPU job to regenerate all scores.
+
+### [2026-05-29 09:06] - core_claim_plus
+- Job `6531b54a-1fe` failed before experiments due to a direct-script import
+  path issue for the sibling `data/` package.
+- Patched `method/paroquant.py` so direct execution inside the clean container
+  can import workspace packages, then resubmitting the same scoring job.
+
+### [2026-05-29 09:18] - secondary_claims
+- Job `1663de8a-105` completed `scripts/run.sh` successfully and validation
+  passed with all three declared scored targets.
+- Reproduced the layer-wise compensation target: ParoQuant reached `0.00122`
+  relative MSE versus RTN `0.13760` and scaling-only `0.03494`, while keeping
+  sparse rotation overhead near `0.158` of full rotations.
+
+### [2026-05-29 09:31] - secondary_claims
+- Added paper-reported reference-only entries for Qwen3-1.7B perplexity,
+  decoding speedup, and Table 2 average reasoning accuracy.
+- Updated `scripts/run.sh` so runnable synthetic train/test scoring is checked
+  against the experiments it actually evaluates, without requiring fabricated
+  scores for unreproduced full-LLM paper tables.
+
+### [2026-05-29 09:47] - secondary_claims
+- Final verification cleaned method-agnostic documentation and scoring weights.
+- Confirmed the runnable evaluator scores all three synthetic targets and kept
+  the milestone at `secondary_claims`.
+
+</details>
+
 
 ---
 
