@@ -9,5 +9,11 @@
   outlier-linear settings.
 - Prepared an additional layer-wise compensation target for the next job.
 
+### [2026-05-29 08:59] - core_claim_plus
+- Continuation audit restored `core_claim_plus` based on the two completed
+  independent single-layer runs and confirmed the method/eval separation checks.
+- Found that the declared layer-wise target is not yet present in `scores.json`;
+  submitting the prepared CPU job to regenerate all scores.
+
 ## Stop Justification
 - Not stopping; next job expands the packaged target set.

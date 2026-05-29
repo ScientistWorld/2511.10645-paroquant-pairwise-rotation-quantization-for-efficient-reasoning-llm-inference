@@ -11,6 +11,7 @@
 - Evaluation now supports appending multiple experiment artifacts into one `scores.json`, enabling a second independent-seed target for `core_claim_plus`.
 - Synthetic benchmark generation has been moved into `data/` so future methods can reuse the same problem setup without importing from `method/`.
 - A compact two-layer `outlier_decoder_layerwise` target has been added to exercise the paper's layer-wise compensation protocol on outputs from already-quantized preceding layers.
+- Continuation audit on 2026-05-29 confirmed syntax, reference validation, import separation, and artifact-based evaluation all pass.
 
 ## Results
 
@@ -43,6 +44,12 @@ Job `79607e42-d2d` completed the expanded two-setting run:
 - Both ParoQuant runs report `full_rotation_param_ratio` about `0.158` and valid pair counts around `510`, preserving the sparse-transform constraint.
 
 This supports `core_claim_plus`: the core ParoQuant effect holds on an additional independent setting beyond the minimum target. A follow-up job is prepared to add the layer-wise target to `scores.json`.
+
+Continuation audit found that the workspace already declares the layer-wise target
+in `reference.json`, `TARGETS.md`, and `EXPERIMENTS.md`, but the current
+`scores.json` only contains the two single-layer targets. The next submitted CPU
+test job reruns `scripts/run.sh` to regenerate `scores.json` with all three
+declared targets.
 
 ## Remaining
 
