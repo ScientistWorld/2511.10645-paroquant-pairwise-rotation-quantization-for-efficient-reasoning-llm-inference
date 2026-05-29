@@ -243,6 +243,40 @@ group-wise quantization procedure.
 
 </details>
 
+### Iteration 5: gpt-5.5 (designer_stage_2)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 00:00] - core_claim_plus
+- Reproduced the scaled pairwise rotation benefit on two independent synthetic
+  outlier-linear settings.
+- Prepared an additional layer-wise compensation target for the next job.
+
+### [2026-05-29 08:59] - core_claim_plus
+- Continuation audit restored `core_claim_plus` based on the two completed
+  independent single-layer runs and confirmed the method/eval separation checks.
+- Found that the declared layer-wise target is not yet present in `scores.json`;
+  submitting the prepared CPU job to regenerate all scores.
+
+### [2026-05-29 09:06] - core_claim_plus
+- Job `6531b54a-1fe` failed before experiments due to a direct-script import
+  path issue for the sibling `data/` package.
+- Patched `method/paroquant.py` so direct execution inside the clean container
+  can import workspace packages, then resubmitting the same scoring job.
+
+### [2026-05-29 09:18] - secondary_claims
+- Job `1663de8a-105` completed `scripts/run.sh` successfully and validation
+  passed with all three declared scored targets.
+- Reproduced the layer-wise compensation target: ParoQuant reached `0.00122`
+  relative MSE versus RTN `0.13760` and scaling-only `0.03494`, while keeping
+  sparse rotation overhead near `0.158` of full rotations.
+
+</details>
+
 
 ---
 
