@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim_plus
-notes: "Fixed method/paroquant.py direct-script import path after job 6531b54a-1fe; rerun scripts/run.sh to regenerate all three target scores."
+milestone: secondary_claims
+notes: "Job 1663de8a-105 completed all three declared targets and validation passed; compact ParoQuant gym reaches secondary_claims with layer-wise compensation reproduced."

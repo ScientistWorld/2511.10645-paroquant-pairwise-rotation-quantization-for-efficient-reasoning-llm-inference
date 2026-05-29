@@ -13,6 +13,7 @@
 - A compact two-layer `outlier_decoder_layerwise` target has been added to exercise the paper's layer-wise compensation protocol on outputs from already-quantized preceding layers.
 - Continuation audit on 2026-05-29 confirmed syntax, reference validation, import separation, and artifact-based evaluation all pass.
 - Job `6531b54a-1fe` exposed a direct-script import bug in the container: `python method/paroquant.py` could not import the sibling `data/` package under Apptainer's clean environment. The method entrypoint now adds the workspace root to `sys.path` when run as a script.
+- CPU test job `1663de8a-105` completed successfully after the import fix and regenerated `scoring/scores.json` with all three declared targets.
 
 ## Results
 
@@ -56,9 +57,19 @@ Job `6531b54a-1fe` failed before training started with `ModuleNotFoundError:
 No module named 'data'`. No new scores or checkpoints were produced. The import
 path fix is committed and the same scoring job is being resubmitted.
 
+Job `1663de8a-105` completed the full packaged run:
+
+- `outlier_linear_g64`: ParoQuant `relative_mse` `0.00145` versus RTN `0.05633` and scaling-only `0.02166`.
+- `outlier_linear_g64_seed1`: ParoQuant `relative_mse` `0.00143` versus RTN `0.06421` and scaling-only `0.02848`.
+- `outlier_decoder_layerwise`: ParoQuant `relative_mse` `0.00122` versus RTN `0.13760` and scaling-only `0.03494`.
+- The layer-wise ParoQuant run reports `output_snr_db` `29.14`, `full_rotation_param_ratio` `0.158`, and `valid_pairs` `1017`, preserving the sparse-transform constraint while exercising the sequential layer-wise compensation protocol.
+
+This supports `secondary_claims`: in addition to two independent single-layer
+targets, the reproduction now validates the paper's layer-wise compensation
+claim on a compact two-layer synthetic decoder stack.
+
 ## Remaining
 
-- Run the prepared `outlier_decoder_layerwise` target and keep it in `scores.json` if ParoQuant beats RTN and scaling-only.
 - Future expansion should add a real small LLM perplexity target using a cached open checkpoint and held-out language-model data.
 - Higher milestones should reproduce the paper's C4/WikiText2 perplexity tables and reasoning-task accuracy on at least one open checkpoint.
 

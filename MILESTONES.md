@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -21,5 +21,16 @@
 - Patched `method/paroquant.py` so direct execution inside the clean container
   can import workspace packages, then resubmitting the same scoring job.
 
+### [2026-05-29 09:18] - secondary_claims
+- Job `1663de8a-105` completed `scripts/run.sh` successfully and validation
+  passed with all three declared scored targets.
+- Reproduced the layer-wise compensation target: ParoQuant reached `0.00122`
+  relative MSE versus RTN `0.13760` and scaling-only `0.03494`, while keeping
+  sparse rotation overhead near `0.158` of full rotations.
+
 ## Stop Justification
-- Not stopping; next job expands the packaged target set.
+- Stopping at `secondary_claims`: the packaged environment now runs end to end,
+  validates all declared synthetic targets, and includes the secondary
+  layer-wise compensation claim. Remaining paper-scale C4/WikiText2 perplexity
+  and reasoning-task tables require adding real LLM checkpoints and datasets,
+  which is beyond the current compact gym but documented for future expansion.
