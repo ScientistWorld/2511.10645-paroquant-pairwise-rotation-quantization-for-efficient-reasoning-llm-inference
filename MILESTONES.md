@@ -25,4 +25,4 @@
 - On `outlier_linear_g64_seed1`, ParoQuant reduced relative output MSE from RTN `0.0642` and scaling-only `0.0281` to `0.00160`, with `full_rotation_param_ratio` `0.158`.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The packaged environment demonstrates the central claim on two independent sampled settings: optimized scaled pairwise rotations improve 4-bit quantization fidelity over RTN and scaling-only baselines while reporting sparse-transform constraints.
+- Completed at milestone `core_claim_plus`.
