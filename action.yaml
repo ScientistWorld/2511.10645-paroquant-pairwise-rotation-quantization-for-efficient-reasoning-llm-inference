@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke job: install PyTorch, run the small-scale ParoQuant reproduction, evaluate scores, and compare against reference."
+milestone: method_runs
+notes: "CPU rerun after fixing inverse activation rotation sign and transform accounting; expected to test whether ParoQuant now beats scaling-only."

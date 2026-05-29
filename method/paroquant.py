@@ -110,7 +110,9 @@ def apply_inverse_transform(x: torch.Tensor, log_alpha: torch.Tensor, theta: tor
     y = y / torch.exp(log_alpha).unsqueeze(0).clamp_min(1e-8)
     for r in range(pairs.shape[1]):
         rot_pairs = pairs[:, r]
-        rot_theta = -theta[:, r]
+        # The column update below is right-multiplication by G(-theta).
+        # Using -theta here would apply the forward rotation again.
+        rot_theta = theta[:, r]
         for p in range(pairs.shape[2]):
             ij = rot_pairs[:, p]
             valid = ij[:, 0] >= 0
@@ -176,14 +178,16 @@ class ParoQuantLinear(nn.Module):
         return x_t @ self.quantized_transformed_weight()
 
     def constraint_metrics(self) -> dict[str, float]:
-        valid_pairs = (self.pairs[..., 0] >= 0).sum().item()
+        valid_pairs = (self.pairs[..., 0] >= 0).sum().item() if self.enable_rotation else 0
         full_rotation_params = self.group_count * self.group_size * (self.group_size - 1) / 2
-        transform_params = valid_pairs + self.group_count * self.group_size
+        transform_params = valid_pairs
+        if self.enable_scaling:
+            transform_params += self.group_count * self.group_size
         return {
             "transform_params": float(transform_params),
             "full_rotation_param_ratio": float(transform_params / full_rotation_params),
             "valid_pairs": float(valid_pairs),
-            "max_pairs_per_rotation": float((self.pairs[..., 0] >= 0).sum(dim=2).max().item()),
+            "max_pairs_per_rotation": float((self.pairs[..., 0] >= 0).sum(dim=2).max().item()) if self.enable_rotation else 0.0,
         }
 
 
@@ -244,9 +248,7 @@ def train_variant(name: str, cfg: ExperimentConfig, weight: torch.Tensor, train_
         raise ValueError(f"unknown variant {name}")
 
     for step in range(steps):
-        idx = torch.arange(train_x.shape[0])[(step * cfg.batch_size) % train_x.shape[0] : ((step + 1) * cfg.batch_size) % train_x.shape[0]]
-        if idx.numel() == 0:
-            idx = torch.randperm(train_x.shape[0])[: cfg.batch_size]
+        idx = torch.randperm(train_x.shape[0])[: cfg.batch_size]
         loss = F.smooth_l1_loss(model(train_x[idx]), train_y[idx])
         optimizer.zero_grad()
         loss.backward()

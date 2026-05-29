@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+uv pip install --system --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 numpy
