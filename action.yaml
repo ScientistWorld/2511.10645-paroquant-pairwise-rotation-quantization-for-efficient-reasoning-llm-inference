@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# The system reads this file only after your turn ends.
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Improvements: removed held-out evaluator coupling to train scores, added artifact config checks, completed metric descriptions in reference.json. Notes: aggregate metrics remain less auditable than per-sample artifacts; see DESIGN_NOTES.md."
+notes: "Run checkpoint-based evaluate_{train,test}.sh on deterministic visible/held-out synthetic input slices; populate scores_train/test."

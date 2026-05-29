@@ -1,13 +1,5 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# Evaluation-only job script for the train/test scoring split.
 
 set -e
 
@@ -15,27 +7,45 @@ cd /home/user
 
 python validate.py --reference-only
 
-rm -f scoring/scores.json
+rm -f scoring/scores_train.json scoring/scores_test.json
 
-PAROQUANT_SEED=0 \
-PAROQUANT_GROUP_SIZE=64 \
-PAROQUANT_PAIRS_PER_ROTATION=32 \
-PAROQUANT_STAGE1_STEPS=240 \
-PAROQUANT_STAGE2_STEPS=160 \
-python method/paroquant.py --output-dir checkpoints/paroquant_seed0 \
-  --stage1-steps 240 --stage2-steps 160 --train-samples 512 --test-samples 512 \
-  --rotations 8 --group-size 64 --pairs-per-rotation 32 --seed 0
-bash scripts/evaluate.sh checkpoints/paroquant_seed0/metrics.json outlier_linear_g64
+bash scripts/evaluate_train.sh /home/user/checkpoints
+bash scripts/evaluate_test.sh /home/user/checkpoints
 
-python method/paroquant.py --output-dir checkpoints/paroquant_seed1_g64 \
-  --stage1-steps 240 --stage2-steps 160 --train-samples 512 --test-samples 512 \
-  --rotations 8 --group-size 64 --pairs-per-rotation 32 --seed 1
-bash scripts/evaluate.sh checkpoints/paroquant_seed1_g64/metrics.json outlier_linear_g64_seed1 --append
+python - <<'PY'
+import json
+from pathlib import Path
 
-python method/paroquant.py --output-dir checkpoints/paroquant_layerwise \
-  --experiment outlier_decoder_layerwise \
-  --stage1-steps 240 --stage2-steps 160 --train-samples 512 --test-samples 512 \
-  --rotations 8 --group-size 64 --pairs-per-rotation 32 --seed 2
-bash scripts/evaluate.sh checkpoints/paroquant_layerwise/metrics.json outlier_decoder_layerwise --append
+reference = json.loads(Path("scoring/reference.json").read_text())
+train = json.loads(Path("scoring/scores_train.json").read_text())
+test = json.loads(Path("scoring/scores_test.json").read_text())
 
-python validate.py --compare
+expected_experiments = set(reference["experiments"])
+for label, payload in (("train", train), ("test", test)):
+    observed_experiments = set(payload.get("experiments", {}))
+    if observed_experiments != expected_experiments:
+        raise SystemExit(f"{label} experiments mismatch: {sorted(observed_experiments)} != {sorted(expected_experiments)}")
+    for experiment, spec in reference["experiments"].items():
+        expected_metrics = set(spec["metrics"])
+        results = payload["experiments"][experiment].get("results", {})
+        if not results:
+            raise SystemExit(f"{label}:{experiment} has no method results")
+        for method_name, metrics in results.items():
+            observed_metrics = set(metrics)
+            if observed_metrics != expected_metrics:
+                raise SystemExit(
+                    f"{label}:{experiment}:{method_name} metrics mismatch: "
+                    f"{sorted(observed_metrics)} != {sorted(expected_metrics)}"
+                )
+            nulls = [name for name, value in metrics.items() if value is None]
+            if nulls:
+                raise SystemExit(f"{label}:{experiment}:{method_name} has null metrics: {nulls}")
+
+for experiment in expected_experiments:
+    train_methods = set(train["experiments"][experiment]["results"])
+    test_methods = set(test["experiments"][experiment]["results"])
+    if train_methods != test_methods:
+        raise SystemExit(f"{experiment} method mismatch: {sorted(train_methods)} != {sorted(test_methods)}")
+
+print("train/test scoring payloads are complete")
+PY
