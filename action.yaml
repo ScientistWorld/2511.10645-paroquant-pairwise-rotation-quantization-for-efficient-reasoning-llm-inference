@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Core claim reproduced on the packaged outlier-linear ParoQuant target. Prior compute job produced scores showing ParoQuant relative_mse 0.00133 vs RTN 0.0559 and scaling-only 0.0219, with sparse transform constraints reported."
