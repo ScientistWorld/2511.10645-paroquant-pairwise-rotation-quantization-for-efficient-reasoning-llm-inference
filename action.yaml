@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU test job: rerun two ParoQuant synthetic linear targets and add the new two-layer layer-wise compensation target to scores.json."
+notes: "Continuation audit found scores.json missing the declared layer-wise target; rerun scripts/run.sh to regenerate all three targets and validate."
