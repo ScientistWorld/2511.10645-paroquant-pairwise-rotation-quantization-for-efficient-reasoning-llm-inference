@@ -30,4 +30,4 @@
 - Constraint metrics were reported alongside the benefit metric: ParoQuant used 509 valid sparse rotation pairs and `full_rotation_param_ratio = 0.15799`, preserving the sparse-transform condition rather than using a dense full rotation.
 
 ## Stop Justification
-- Reached `core_claim` on the packaged small-scale reproduction. Remaining work for higher milestones would require adding full LLM perplexity/accuracy targets and larger checkpoint downloads.
+- Completed at milestone `core_claim`.

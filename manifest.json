@@ -1,0 +1,130 @@
+{
+  "paper": {
+    "arxiv_id": "2511.10645",
+    "title": "ParoQuant: Pairwise Rotation Quantization for Efficient Reasoning LLM Inference",
+    "date": null,
+    "topics": null
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.184,
+    "total_cpu_hours_used": 0.184,
+    "gpu_budget": 30,
+    "duration_sec": 1640.6,
+    "cost_usd": null,
+    "input_tokens": 4028249,
+    "output_tokens": 25736,
+    "cached_input_tokens": 3710848,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 4028249,
+    "num_turns": 76,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 587.3781044483185,
+      "building": 3.479191541671753,
+      "installing": 225.3125021457672,
+      "waiting": 729.8349709510803
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780042724.3687978,
+      "finished_at": 1780044364.9942555,
+      "duration_sec": 1640.6,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.184,
+      "time_breakdown": {
+        "working": 587.3781044483185,
+        "building": 3.479191541671753,
+        "installing": 225.3125021457672,
+        "waiting": 729.8349709510803
+      },
+      "cost_usd": null,
+      "input_tokens": 4028249,
+      "output_tokens": 25736,
+      "cached_input_tokens": 3710848,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 4028249,
+      "num_turns": 76,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 66,
+        "file_edit": 10
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "87e63d81-a09",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "460a0a56",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 300.6,
+          "submitted_at": 1780043951.739374,
+          "started_at": 1780043972.4727218,
+          "completed_at": 1780044273.1134224
+        },
+        {
+          "run_id": "dfe42d07-f4e",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "fb4d6f96",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 360.7,
+          "submitted_at": 1780043328.7834923,
+          "started_at": 1780043371.2509072,
+          "completed_at": 1780043731.9537463
+        }
+      ],
+      "progress_log": "### [2026-05-29 08:45] - none\n- Read the ParoQuant paper and identified the core algorithm: scaled pairwise rotation, Algorithm A1 independent pair selection, group-wise INT4 quantization, layer-wise transform optimization, and QAT-like quantizer refinement.\n- Implemented a runnable small-scale ParoQuant reproduction target, but no scheduled job has completed yet, so no milestone above `none` is claimed.\n\n### [2026-05-29 09:04] - method_runs\n- CPU test job `dfe42d07-f4e` completed successfully and produced `scoring/scores.json`.\n- The implemented ParoQuant pipeline ran end to end, but the proposed method was slightly worse than the scaling-only baseline on relative MSE, so `core_claim` is not yet claimed.\n- Fixed the inverse activation rotation sign and transform constraint accounting for the next run.\n\n### [2026-05-29 09:17] - core_claim\n- CPU test job `87e63d81-a09` completed successfully after the inverse-rotation fix.\n- ParoQuant achieved `relative_mse = 0.00133`, outperforming RTN (`0.05593`) and scaling-only (`0.02193`) on the packaged outlier-heavy linear-layer target.\n- Constraint metrics were reported alongside the benefit metric: ParoQuant used 509 valid sparse rotation pairs and `full_rotation_param_ratio = 0.15799`, preserving the sparse-transform condition rather than using a dense full rotation."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
