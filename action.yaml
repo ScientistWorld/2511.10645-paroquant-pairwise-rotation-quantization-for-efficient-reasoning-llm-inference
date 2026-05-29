@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Core claim reproduced on the packaged outlier-linear ParoQuant target. Prior compute job produced scores showing ParoQuant relative_mse 0.00133 vs RTN 0.0559 and scaling-only 0.0219, with sparse transform constraints reported."
+notes: "Audit restored core_claim and this CPU test job attempts core_claim_plus by rerunning the original outlier-linear target plus a second independent seed, then appending both experiments into scoring/scores.json."

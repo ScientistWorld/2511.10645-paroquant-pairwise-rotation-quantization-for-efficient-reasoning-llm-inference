@@ -17,6 +17,8 @@ python method/paroquant.py \
   --train-samples "${PAROQUANT_TRAIN_SAMPLES:-512}" \
   --test-samples "${PAROQUANT_TEST_SAMPLES:-512}" \
   --rotations "${PAROQUANT_ROTATIONS:-8}" \
+  --group-size "${PAROQUANT_GROUP_SIZE:-64}" \
+  --pairs-per-rotation "${PAROQUANT_PAIRS_PER_ROTATION:-32}" \
   --seed "${PAROQUANT_SEED:-0}"
 
 bash scripts/evaluate.sh checkpoints/paroquant_small/metrics.json outlier_linear_g64

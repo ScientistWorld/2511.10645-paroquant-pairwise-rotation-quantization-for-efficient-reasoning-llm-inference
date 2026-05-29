@@ -12,6 +12,19 @@ an outlier-heavy linear layer under 4-bit group-wise quantization.
 - **How to run evaluation:** `bash scripts/reproduce.sh`, then inspect
   `scoring/scores.json`.
 
+## Runnable Target: outlier_linear_g64_seed1
+
+Repeats the outlier-heavy linear-layer target with an independent random seed.
+This gives future agents a second comparable setting and checks whether the
+benefit survives a different sampled weight/input distribution.
+
+- **Metric:** `relative_mse` (lower is better)
+- **Supporting metrics:** `output_snr_db`, `weight_relative_mse`,
+  `max_channel_abs`
+- **Constraint metrics:** `full_rotation_param_ratio`, `valid_pairs`
+- **How to run evaluation:** `bash scripts/run.sh` in the compute container,
+  then inspect `scoring/scores.json`.
+
 ## Primary: perplexity_quality
 
 Tests whether low-bit quantization preserves language-model quality under the paper's main W4A16 setting.

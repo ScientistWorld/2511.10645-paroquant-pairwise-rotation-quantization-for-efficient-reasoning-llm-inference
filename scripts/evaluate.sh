@@ -28,8 +28,15 @@ mkdir -p scoring
 
 INPUT="${1:-checkpoints/paroquant_small/metrics.json}"
 EXPERIMENT="${2:-outlier_linear_g64}"
+APPEND="${3:-}"
+
+APPEND_ARGS=()
+if [ "$APPEND" = "--append" ]; then
+  APPEND_ARGS=(--append)
+fi
 
 python eval/evaluate_paroquant.py \
   --input "$INPUT" \
   --output scoring/scores.json \
-  --experiment "$EXPERIMENT"
+  --experiment "$EXPERIMENT" \
+  "${APPEND_ARGS[@]}"

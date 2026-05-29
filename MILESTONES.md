@@ -16,5 +16,9 @@
 - Corrected the inverse activation transform and reran the packaged target.
 - ParoQuant reduced relative output MSE from RTN `0.0559` and scaling-only `0.0219` to `0.00133`, while using sparse pairwise rotations with `full_rotation_param_ratio` `0.158`.
 
+### [2026-05-29 08:52] - core_claim
+- Continuation audit found the existing implementation faithful to the paper's actual computation rather than a surrogate.
+- Added a second independent-seed target and appendable evaluation so the next submitted job can test whether the core effect generalizes beyond one sampled setting.
+
 ## Stop Justification
 - Completed at milestone `core_claim`. The packaged environment demonstrates the central claim on the runnable target: optimized scaled pairwise rotations improve 4-bit quantization fidelity over RTN and scaling-only baselines while reporting sparse-transform constraints.

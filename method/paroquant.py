@@ -324,6 +324,8 @@ def main() -> None:
     parser.add_argument("--train-samples", type=int, default=512)
     parser.add_argument("--test-samples", type=int, default=512)
     parser.add_argument("--rotations", type=int, default=8)
+    parser.add_argument("--group-size", type=int, default=64)
+    parser.add_argument("--pairs-per-rotation", type=int, default=32)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
     cfg = ExperimentConfig(
@@ -333,6 +335,8 @@ def main() -> None:
         train_samples=args.train_samples,
         test_samples=args.test_samples,
         rotations=args.rotations,
+        group_size=args.group_size,
+        pairs_per_rotation=args.pairs_per_rotation,
     )
     run(cfg, args.output_dir)
 

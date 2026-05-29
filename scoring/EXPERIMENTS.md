@@ -7,6 +7,12 @@ It checks whether a 4-bit quantization method can preserve full-precision
 outputs on an outlier-heavy linear layer while keeping transform state sparse.
 It compares RTN, a scaling-only baseline, and ParoQuant.
 
+## outlier_linear_g64_seed1
+
+This repeats the runnable target with a different random seed. It has the same
+success criteria as the first target, but prevents the benchmark from depending
+on a single sampled linear layer and calibration set.
+
 ## perplexity_quality
 
 Tests whether a 4-bit weight-only quantized model preserves language-model quality on the paper's main perplexity benchmarks. This experiment establishes the central benefit side of the benchmark: a useful method should reduce the degradation caused by low-bit quantization under a fixed model and evaluation setup.

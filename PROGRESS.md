@@ -4,9 +4,11 @@
 
 - Paper analysis completed for the main W4A16 ParoQuant method.
 - `method/paroquant.py` implements Algorithm A1 independent pair selection, channel-wise scaling, independent Givens rotations, group-wise 4-bit fake quantization, inverse activation transform, stage-1 transform optimization, and stage-2 weight/quantizer refinement.
+- Continuation audit confirmed the implementation is identifiable as ParoQuant rather than a surrogate: the paper's transform, group-wise quantizer, inverse activation path, sparse independent pair structure, and two-stage optimization are present.
 - `eval/evaluate_paroquant.py` reads method artifacts and writes `scoring/scores.json` without importing from `method/`.
 - `scripts/reproduce.sh` runs the method and evaluator end to end.
 - CPU test jobs `dfe42d07-f4e` and `87e63d81-a09` completed successfully with the packaged container and wrote checkpoints plus `scoring/scores.json`.
+- Evaluation now supports appending multiple experiment artifacts into one `scores.json`, enabling a second independent-seed target for `core_claim_plus`.
 
 ## Results
 
@@ -34,6 +36,7 @@ transform overhead constraints.
 
 ## Remaining
 
+- Submitted next job should run both the original seed and `outlier_linear_g64_seed1`. If the second seed also shows ParoQuant beating RTN and scaling-only under the same sparse-transform constraints, update the milestone to `core_claim_plus`.
 - Future expansion should add a real small LLM perplexity target using a cached open checkpoint and held-out language-model data.
 - Higher milestones should reproduce the paper's C4/WikiText2 perplexity tables and reasoning-task accuracy on at least one open checkpoint.
 

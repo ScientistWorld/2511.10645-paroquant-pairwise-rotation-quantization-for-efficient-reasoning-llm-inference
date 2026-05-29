@@ -17,6 +17,7 @@ def main() -> None:
     parser.add_argument("--input", type=Path, default=Path("checkpoints/paroquant_small/metrics.json"))
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
     parser.add_argument("--experiment", default="outlier_linear_g64")
+    parser.add_argument("--append", action="store_true", help="merge this experiment into an existing scores file")
     args = parser.parse_args()
 
     if not args.input.exists():
@@ -37,7 +38,12 @@ def main() -> None:
             "valid_pairs": float(method_scores["valid_pairs"]),
         }
 
-    scores = {"experiments": {args.experiment: {"results": results}}}
+    if args.append and args.output.exists():
+        scores = json.loads(args.output.read_text())
+        scores.setdefault("experiments", {})
+    else:
+        scores = {"experiments": {}}
+    scores["experiments"][args.experiment] = {"results": results}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))
