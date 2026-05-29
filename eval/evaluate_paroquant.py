@@ -5,11 +5,14 @@ import json
 from pathlib import Path
 
 
-METHOD_MAP = {
-    "rtn": "rtn",
-    "scaling_only": "scaling_only",
-    "paroquant": "paroquant",
-}
+METRICS = (
+    "relative_mse",
+    "output_snr_db",
+    "weight_relative_mse",
+    "max_channel_abs",
+    "full_rotation_param_ratio",
+    "valid_pairs",
+)
 
 
 def main() -> None:
@@ -25,18 +28,11 @@ def main() -> None:
 
     payload = json.loads(args.input.read_text())
     results = {}
-    for artifact_name, method_name in METHOD_MAP.items():
-        if artifact_name not in payload["results"]:
-            continue
-        method_scores = payload["results"][artifact_name]
-        results[method_name] = {
-            "relative_mse": float(method_scores["relative_mse"]),
-            "output_snr_db": float(method_scores["output_snr_db"]),
-            "weight_relative_mse": float(method_scores["weight_relative_mse"]),
-            "max_channel_abs": float(method_scores["max_channel_abs"]),
-            "full_rotation_param_ratio": float(method_scores["full_rotation_param_ratio"]),
-            "valid_pairs": float(method_scores["valid_pairs"]),
-        }
+    for method_name, method_scores in payload["results"].items():
+        missing = [metric for metric in METRICS if metric not in method_scores]
+        if missing:
+            raise KeyError(f"{method_name} missing required metrics: {', '.join(missing)}")
+        results[method_name] = {metric: float(method_scores[metric]) for metric in METRICS}
 
     if args.append and args.output.exists():
         scores = json.loads(args.output.read_text())

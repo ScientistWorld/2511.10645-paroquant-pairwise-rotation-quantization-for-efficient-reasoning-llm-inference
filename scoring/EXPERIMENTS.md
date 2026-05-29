@@ -5,7 +5,8 @@
 This is the runnable core-claim experiment currently packaged in the workspace.
 It checks whether a 4-bit quantization method can preserve full-precision
 outputs on an outlier-heavy linear layer while keeping transform state sparse.
-It compares RTN, a scaling-only baseline, and ParoQuant.
+It compares the submitted method against lightweight reference artifacts under
+the same quantization budget.
 
 ## outlier_linear_g64_seed1
 
@@ -17,17 +18,5 @@ on a single sampled linear layer and calibration set.
 
 This extends the target to a compact two-layer stack. It checks whether
 quantization preserves final outputs when downstream calibration sees the
-already quantized preceding layer, while preserving the same sparse-transform
+already quantized preceding layer, while preserving the same overhead
 constraints.
-
-## paper_qwen3_1p7b_perplexity_efficiency
-
-This reference-only entry records the paper's reported Qwen3-1.7B WikiText2/C4
-perplexity and batch-1 decoding speedup comparison. It is not reproduced by the
-current small synthetic benchmark.
-
-## paper_reasoning_average_accuracy
-
-This reference-only entry records the paper's reported average reasoning
-accuracy from Table 2. It is not reproduced by the current small synthetic
-benchmark.

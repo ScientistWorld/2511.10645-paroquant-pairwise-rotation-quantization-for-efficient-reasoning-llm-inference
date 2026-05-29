@@ -35,5 +35,10 @@
   against the experiments it actually evaluates, without requiring fabricated
   scores for unreproduced full-LLM paper tables.
 
+### [2026-05-29 09:47] - secondary_claims
+- Final verification cleaned method-agnostic documentation and scoring weights.
+- Confirmed the runnable evaluator scores all three synthetic targets and kept
+  the milestone at `secondary_claims`.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

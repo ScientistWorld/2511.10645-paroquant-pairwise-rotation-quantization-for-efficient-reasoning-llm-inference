@@ -1,8 +1,9 @@
 {
   "experiments": {
     "outlier_linear_g64": {
-      "description": "Small-scale transform-error reproduction for ParoQuant on an outlier-heavy linear layer with 4-bit group-wise quantization. The expected pattern follows the paper's transform ablations: ParoQuant should reduce quantization error relative to plain RTN and scaling-only quantization while using sparse pairwise rotations rather than a full dense rotation.",
-      "weight": 0.2,
+      "description": "Small-scale transform-error target on an outlier-heavy linear layer with 4-bit group-wise quantization. The expected pattern follows the paper's ablations: the proposed method should reduce quantization error relative to plain RTN and scaling-only quantization while using a compact transform rather than a full dense transform.",
+      "notes": "These values are small-scale synthetic target anchors for the runnable gym, not paper-reported numbers. Paper-reported full-model references are listed separately in the reference-only experiments.",
+      "weight": 0.4,
       "primary_metric": "relative_mse",
       "metrics": {
         "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized output reconstruction error on the benchmark target."},
@@ -43,8 +44,9 @@
       }
     },
     "outlier_linear_g64_seed1": {
-      "description": "Second independent-seed transform-error reproduction for ParoQuant on the same outlier-heavy linear-layer protocol. This checks that the scaled pairwise rotation benefit is not a single random-seed accident.",
-      "weight": 0.2,
+      "description": "Second independent-seed transform-error target on the same outlier-heavy linear-layer protocol. This checks that the quantization-error improvement is not a single random-seed accident.",
+      "notes": "These values are small-scale synthetic target anchors for the runnable gym, not paper-reported numbers. Paper-reported full-model references are listed separately in the reference-only experiments.",
+      "weight": 0.25,
       "primary_metric": "relative_mse",
       "metrics": {
         "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized output reconstruction error on the independent-seed benchmark target."},
@@ -85,8 +87,9 @@
       }
     },
     "outlier_decoder_layerwise": {
-      "description": "Small-scale layer-wise ParoQuant reproduction on a two-layer outlier-heavy synthetic decoder stack. The target checks Algorithm A2's sequential optimization idea: later layers are calibrated on outputs from already-quantized preceding layers while preserving the sparse scaled pairwise rotation structure.",
-      "weight": 0.2,
+      "description": "Small-scale layer-wise target on a two-layer outlier-heavy synthetic decoder stack. The target checks whether quantizing components in downstream order preserves final-output quality under compact transform overhead.",
+      "notes": "These values are small-scale synthetic target anchors for the runnable gym, not paper-reported numbers. Paper-reported full-model references are listed separately in the reference-only experiments.",
+      "weight": 0.25,
       "primary_metric": "relative_mse",
       "metrics": {
         "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized final-output reconstruction error for the compact layer-wise target."},
@@ -128,12 +131,12 @@
     },
     "paper_qwen3_1p7b_perplexity_efficiency": {
       "description": "Paper-reported W4A16 Qwen3-1.7B perplexity and decoding-efficiency reference from Table 1 and Table 4. This is a reference-only target until the full LLM benchmark is run.",
-      "weight": 0.2,
+      "weight": 0.05,
       "primary_metric": "wikitext2_ppl",
       "metrics": {
         "wikitext2_ppl": {"higher_is_better": false, "coefficient": -1.0, "description": "WikiText2 perplexity from Table 1."},
         "c4_ppl": {"higher_is_better": false, "coefficient": -1.0, "description": "C4 perplexity from Table 1."},
-        "speedup_vs_fp16": {"higher_is_better": true, "coefficient": 0.5, "description": "Batch-1 decoding speedup over FP16 from Table 4."}
+        "speedup_vs_fp16": {"higher_is_better": true, "coefficient": 0.0, "description": "Batch-1 decoding speedup over FP16 from Table 4. This is retained as paper context only and is not scored because wall-clock throughput is hardware-dependent."}
       },
       "results": {
         "fp16": {
@@ -164,7 +167,7 @@
     },
     "paper_reasoning_average_accuracy": {
       "description": "Paper-reported average zero-shot reasoning accuracy across Table 2's MMLU-Pro, GPQA Diamond, AIME-24, and AIME-25 settings.",
-      "weight": 0.2,
+      "weight": 0.05,
       "primary_metric": "avg_accuracy",
       "metrics": {
         "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Average accuracy across all Table 2 reasoning cells."},

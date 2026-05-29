@@ -1,6 +1,6 @@
 # The system reads this file only after your turn ends.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "CPU test: verify updated reference-only paper targets and train/test scoring split with scripts/run.sh."
+notes: "Final verification passed; cleaned method-agnostic docs and scoring rubric. Workspace ready with synthetic-target limitation."
