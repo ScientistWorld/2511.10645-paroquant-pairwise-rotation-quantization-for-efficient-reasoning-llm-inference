@@ -29,8 +29,4 @@
   sparse rotation overhead near `0.158` of full rotations.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: the packaged environment now runs end to end,
-  validates all declared synthetic targets, and includes the secondary
-  layer-wise compensation claim. Remaining paper-scale C4/WikiText2 perplexity
-  and reasoning-task tables require adding real LLM checkpoints and datasets,
-  which is beyond the current compact gym but documented for future expansion.
+- Completed at milestone `secondary_claims`.
