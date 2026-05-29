@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -10,6 +9,12 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+from data.synthetic_paroquant import (
+    SyntheticConfig,
+    make_outlier_layerwise_problem,
+    make_outlier_linear_problem,
+)
 
 
 def round_ste(x: torch.Tensor) -> torch.Tensor:
@@ -211,19 +216,6 @@ class ExperimentConfig:
     batch_size: int = 128
 
 
-def make_outlier_problem(cfg: ExperimentConfig) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-    gen = torch.Generator().manual_seed(cfg.seed)
-    w = torch.randn(cfg.in_features, cfg.out_features, generator=gen) * 0.08
-    outlier_channels = torch.tensor([3, 17, 44, 65, 91, 118])
-    w[outlier_channels] *= torch.tensor([18.0, 13.0, 10.0, 16.0, 12.0, 15.0]).unsqueeze(1)
-    w[outlier_channels, ::7] += torch.randn(len(outlier_channels), math.ceil(cfg.out_features / 7), generator=gen) * 2.5
-    train_x = torch.randn(cfg.train_samples, cfg.in_features, generator=gen)
-    test_x = torch.randn(cfg.test_samples, cfg.in_features, generator=gen)
-    train_x[:, outlier_channels] *= 1.3
-    test_x[:, outlier_channels] *= 1.3
-    return w, train_x, train_x @ w, test_x
-
-
 def relative_mse(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
     return F.mse_loss(pred, target) / target.pow(2).mean().clamp_min(1e-8)
 
@@ -292,10 +284,70 @@ def evaluate_model(model: ParoQuantLinear, x: torch.Tensor, weight: torch.Tensor
         return metrics
 
 
-def run(cfg: ExperimentConfig, output_dir: Path) -> None:
-    torch.manual_seed(cfg.seed)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    weight, train_x, train_y, test_x = make_outlier_problem(cfg)
+def _synthetic_cfg(cfg: ExperimentConfig) -> SyntheticConfig:
+    return SyntheticConfig(
+        seed=cfg.seed,
+        in_features=cfg.in_features,
+        out_features=cfg.out_features,
+        group_size=cfg.group_size,
+        train_samples=cfg.train_samples,
+        test_samples=cfg.test_samples,
+    )
+
+
+def train_layerwise_variant(
+    name: str,
+    cfg: ExperimentConfig,
+    weights: list[torch.Tensor],
+    train_x: torch.Tensor,
+) -> list[ParoQuantLinear]:
+    """Algorithm A2 on a compact stack: each layer sees quantized previous outputs."""
+    models: list[ParoQuantLinear] = []
+    original_x = train_x
+    quantized_x = train_x
+    for layer_idx, weight in enumerate(weights):
+        original_y = original_x @ weight
+        layer_cfg = ExperimentConfig(**{**asdict(cfg), "seed": cfg.seed + 1009 * (layer_idx + 1)})
+        model = train_variant(name, layer_cfg, weight, quantized_x, original_y)
+        models.append(model)
+        with torch.no_grad():
+            quantized_x = model(quantized_x)
+            original_x = original_y
+    return models
+
+
+def evaluate_layerwise(models: list[ParoQuantLinear], x: torch.Tensor, weights: list[torch.Tensor]) -> dict[str, float]:
+    with torch.no_grad():
+        target = x
+        for weight in weights:
+            target = target @ weight
+        pred = x
+        weight_errors = []
+        max_channel_abs = []
+        valid_pairs = 0.0
+        full_rotation_param_ratio = []
+        for model in models:
+            pred = model(pred)
+            transformed = model.transformed_weight()
+            qtw = model.quantized_transformed_weight()
+            weight_errors.append(relative_mse(qtw, transformed))
+            channel_max = transformed.reshape(model.group_count, model.group_size, -1).abs().amax(dim=(0, 2))
+            max_channel_abs.append(channel_max.max())
+            constraints = model.constraint_metrics()
+            valid_pairs += constraints["valid_pairs"]
+            full_rotation_param_ratio.append(constraints["full_rotation_param_ratio"])
+        return {
+            "relative_mse": float(relative_mse(pred, target).item()),
+            "output_snr_db": float((10 * torch.log10(target.pow(2).mean() / F.mse_loss(pred, target).clamp_min(1e-12))).item()),
+            "weight_relative_mse": float(torch.stack(weight_errors).mean().item()),
+            "max_channel_abs": float(torch.stack(max_channel_abs).max().item()),
+            "full_rotation_param_ratio": float(sum(full_rotation_param_ratio) / len(full_rotation_param_ratio)),
+            "valid_pairs": float(valid_pairs),
+        }
+
+
+def run_linear(cfg: ExperimentConfig, output_dir: Path) -> dict[str, dict[str, float]]:
+    weight, train_x, train_y, test_x = make_outlier_linear_problem(_synthetic_cfg(cfg))
     results = {}
     for variant in ["rtn", "scaling_only", "paroquant"]:
         model = train_variant(variant, cfg, weight, train_x, train_y)
@@ -309,6 +361,34 @@ def run(cfg: ExperimentConfig, output_dir: Path) -> None:
             },
             output_dir / f"{variant}.pt",
         )
+    return results
+
+
+def run_layerwise(cfg: ExperimentConfig, output_dir: Path) -> dict[str, dict[str, float]]:
+    weights, train_x, test_x = make_outlier_layerwise_problem(_synthetic_cfg(cfg))
+    results = {}
+    for variant in ["rtn", "scaling_only", "paroquant"]:
+        models = train_layerwise_variant(variant, cfg, weights, train_x)
+        results[variant] = evaluate_layerwise(models, test_x, weights)
+        torch.save(
+            {
+                "state_dicts": [model.state_dict() for model in models],
+                "config": asdict(cfg),
+                "variant": variant,
+                "metrics": results[variant],
+            },
+            output_dir / f"{variant}.pt",
+        )
+    return results
+
+
+def run(cfg: ExperimentConfig, output_dir: Path) -> None:
+    torch.manual_seed(cfg.seed)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    if cfg.experiment == "outlier_decoder_layerwise":
+        results = run_layerwise(cfg, output_dir)
+    else:
+        results = run_linear(cfg, output_dir)
     payload = {
         "config": asdict(cfg),
         "results": results,
@@ -327,6 +407,7 @@ def main() -> None:
     parser.add_argument("--group-size", type=int, default=64)
     parser.add_argument("--pairs-per-rotation", type=int, default=32)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--experiment", default="outlier_linear_g64")
     args = parser.parse_args()
     cfg = ExperimentConfig(
         seed=args.seed,
@@ -337,6 +418,7 @@ def main() -> None:
         rotations=args.rotations,
         group_size=args.group_size,
         pairs_per_rotation=args.pairs_per_rotation,
+        experiment=args.experiment,
     )
     run(cfg, args.output_dir)
 

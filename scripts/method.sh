@@ -19,6 +19,7 @@ python method/paroquant.py \
   --rotations "${PAROQUANT_ROTATIONS:-8}" \
   --group-size "${PAROQUANT_GROUP_SIZE:-64}" \
   --pairs-per-rotation "${PAROQUANT_PAIRS_PER_ROTATION:-32}" \
-  --seed "${PAROQUANT_SEED:-0}"
+  --seed "${PAROQUANT_SEED:-0}" \
+  --experiment "${PAROQUANT_EXPERIMENT:-outlier_linear_g64}"
 
-bash scripts/evaluate.sh checkpoints/paroquant_small/metrics.json outlier_linear_g64
+bash scripts/evaluate.sh checkpoints/paroquant_small/metrics.json "${PAROQUANT_EXPERIMENT:-outlier_linear_g64}"

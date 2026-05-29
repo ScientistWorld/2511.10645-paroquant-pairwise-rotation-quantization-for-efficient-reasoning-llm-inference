@@ -2,7 +2,7 @@
   "experiments": {
     "outlier_linear_g64": {
       "description": "Small-scale transform-error reproduction for ParoQuant on an outlier-heavy linear layer with 4-bit group-wise quantization. The expected pattern follows the paper's transform ablations: ParoQuant should reduce quantization error relative to plain RTN and scaling-only quantization while using sparse pairwise rotations rather than a full dense rotation.",
-      "weight": 0.5,
+      "weight": 0.34,
       "primary_metric": "relative_mse",
       "metrics": {
         "relative_mse": {"higher_is_better": false, "coefficient": -1.0},
@@ -44,7 +44,7 @@
     },
     "outlier_linear_g64_seed1": {
       "description": "Second independent-seed transform-error reproduction for ParoQuant on the same outlier-heavy linear-layer protocol. This checks that the scaled pairwise rotation benefit is not a single random-seed accident.",
-      "weight": 0.5,
+      "weight": 0.33,
       "primary_metric": "relative_mse",
       "metrics": {
         "relative_mse": {"higher_is_better": false, "coefficient": -1.0},
@@ -81,6 +81,48 @@
           "max_channel_abs": 6.0,
           "full_rotation_param_ratio": 0.16,
           "valid_pairs": 512.0
+        }
+      }
+    },
+    "outlier_decoder_layerwise": {
+      "description": "Small-scale layer-wise ParoQuant reproduction on a two-layer outlier-heavy synthetic decoder stack. The target checks Algorithm A2's sequential optimization idea: later layers are calibrated on outputs from already-quantized preceding layers while preserving the sparse scaled pairwise rotation structure.",
+      "weight": 0.33,
+      "primary_metric": "relative_mse",
+      "metrics": {
+        "relative_mse": {"higher_is_better": false, "coefficient": -1.0},
+        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5},
+        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5},
+        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2},
+        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2},
+        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05}
+      },
+      "results": {
+        "rtn": {
+          "type": "baseline",
+          "relative_mse": 0.075,
+          "output_snr_db": 11.2,
+          "weight_relative_mse": 0.080,
+          "max_channel_abs": 8.0,
+          "full_rotation_param_ratio": 0.0,
+          "valid_pairs": 0.0
+        },
+        "scaling_only": {
+          "type": "baseline",
+          "relative_mse": 0.040,
+          "output_snr_db": 14.0,
+          "weight_relative_mse": 0.025,
+          "max_channel_abs": 10.0,
+          "full_rotation_param_ratio": 0.03,
+          "valid_pairs": 0.0
+        },
+        "paroquant": {
+          "type": "proposed",
+          "relative_mse": 0.020,
+          "output_snr_db": 17.0,
+          "weight_relative_mse": 0.020,
+          "max_channel_abs": 9.0,
+          "full_rotation_param_ratio": 0.16,
+          "valid_pairs": 1024.0
         }
       }
     }

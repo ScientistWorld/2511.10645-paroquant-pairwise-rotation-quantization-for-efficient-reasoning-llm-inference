@@ -32,4 +32,10 @@ python method/paroquant.py --output-dir checkpoints/paroquant_seed1_g64 \
   --rotations 8 --group-size 64 --pairs-per-rotation 32 --seed 1
 bash scripts/evaluate.sh checkpoints/paroquant_seed1_g64/metrics.json outlier_linear_g64_seed1 --append
 
+python method/paroquant.py --output-dir checkpoints/paroquant_layerwise \
+  --experiment outlier_decoder_layerwise \
+  --stage1-steps 240 --stage2-steps 160 --train-samples 512 --test-samples 512 \
+  --rotations 8 --group-size 64 --pairs-per-rotation 32 --seed 2
+bash scripts/evaluate.sh checkpoints/paroquant_layerwise/metrics.json outlier_decoder_layerwise --append
+
 python validate.py --compare

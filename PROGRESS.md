@@ -9,6 +9,8 @@
 - `scripts/reproduce.sh` runs the method and evaluator end to end.
 - CPU test jobs `dfe42d07-f4e` and `87e63d81-a09` completed successfully with the packaged container and wrote checkpoints plus `scoring/scores.json`.
 - Evaluation now supports appending multiple experiment artifacts into one `scores.json`, enabling a second independent-seed target for `core_claim_plus`.
+- Synthetic benchmark generation has been moved into `data/` so future methods can reuse the same problem setup without importing from `method/`.
+- A compact two-layer `outlier_decoder_layerwise` target has been added to exercise the paper's layer-wise compensation protocol on outputs from already-quantized preceding layers.
 
 ## Results
 
@@ -40,10 +42,11 @@ Job `79607e42-d2d` completed the expanded two-setting run:
 - `outlier_linear_g64_seed1`: ParoQuant `relative_mse` `0.00160` versus RTN `0.0642` and scaling-only `0.0281`.
 - Both ParoQuant runs report `full_rotation_param_ratio` about `0.158` and valid pair counts around `510`, preserving the sparse-transform constraint.
 
-This supports `core_claim_plus`: the core ParoQuant effect holds on an additional independent setting beyond the minimum target.
+This supports `core_claim_plus`: the core ParoQuant effect holds on an additional independent setting beyond the minimum target. A follow-up job is prepared to add the layer-wise target to `scores.json`.
 
 ## Remaining
 
+- Run the prepared `outlier_decoder_layerwise` target and keep it in `scores.json` if ParoQuant beats RTN and scaling-only.
 - Future expansion should add a real small LLM perplexity target using a cached open checkpoint and held-out language-model data.
 - Higher milestones should reproduce the paper's C4/WikiText2 perplexity tables and reasoning-task accuracy on at least one open checkpoint.
 
