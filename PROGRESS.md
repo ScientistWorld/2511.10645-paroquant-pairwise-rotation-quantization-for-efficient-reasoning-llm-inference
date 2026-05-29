@@ -12,6 +12,7 @@
 - Synthetic benchmark generation has been moved into `data/` so future methods can reuse the same problem setup without importing from `method/`.
 - A compact two-layer `outlier_decoder_layerwise` target has been added to exercise the paper's layer-wise compensation protocol on outputs from already-quantized preceding layers.
 - Continuation audit on 2026-05-29 confirmed syntax, reference validation, import separation, and artifact-based evaluation all pass.
+- Job `6531b54a-1fe` exposed a direct-script import bug in the container: `python method/paroquant.py` could not import the sibling `data/` package under Apptainer's clean environment. The method entrypoint now adds the workspace root to `sys.path` when run as a script.
 
 ## Results
 
@@ -51,6 +52,10 @@ in `reference.json`, `TARGETS.md`, and `EXPERIMENTS.md`, but the current
 test job reruns `scripts/run.sh` to regenerate `scores.json` with all three
 declared targets.
 
+Job `6531b54a-1fe` failed before training started with `ModuleNotFoundError:
+No module named 'data'`. No new scores or checkpoints were produced. The import
+path fix is committed and the same scoring job is being resubmitted.
+
 ## Remaining
 
 - Run the prepared `outlier_decoder_layerwise` target and keep it in `scores.json` if ParoQuant beats RTN and scaling-only.
@@ -62,6 +67,7 @@ declared targets.
 - The login-node Python environment does not have Torch, so local runtime smoke testing is limited to syntax validation.
 - First completed run showed ParoQuant worse than scaling-only, prompting a correction to inverse transform implementation.
 - The corrected run resolved the regression and supports `core_claim`.
+- Compute job `6531b54a-1fe` failed before running experiments because the direct method script did not include the workspace root on `sys.path`; fixed in `method/paroquant.py`.
 
 ## Deviations from Paper
 

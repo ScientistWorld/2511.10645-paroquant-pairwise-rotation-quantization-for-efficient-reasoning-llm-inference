@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Continuation audit found scores.json missing the declared layer-wise target; rerun scripts/run.sh to regenerate all three targets and validate."
+notes: "Fixed method/paroquant.py direct-script import path after job 6531b54a-1fe; rerun scripts/run.sh to regenerate all three target scores."
