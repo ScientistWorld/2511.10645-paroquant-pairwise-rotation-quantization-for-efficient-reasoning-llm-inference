@@ -15,7 +15,9 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-05-29 08:45] - none
+- Read the ParoQuant paper and identified the core algorithm: scaled pairwise rotation, Algorithm A1 independent pair selection, group-wise INT4 quantization, layer-wise transform optimization, and QAT-like quantizer refinement.
+- Implemented a runnable small-scale ParoQuant reproduction target, but no scheduled job has completed yet, so no milestone above `none` is claimed.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

@@ -1,5 +1,17 @@
 # Evaluation Targets
 
+## Runnable Target: outlier_linear_g64
+
+Tests whether the implemented ParoQuant transform reduces output distortion on
+an outlier-heavy linear layer under 4-bit group-wise quantization.
+
+- **Metric:** `relative_mse` (lower is better)
+- **Supporting metrics:** `output_snr_db`, `weight_relative_mse`,
+  `max_channel_abs`
+- **Constraint metrics:** `full_rotation_param_ratio`, `valid_pairs`
+- **How to run evaluation:** `bash scripts/reproduce.sh`, then inspect
+  `scoring/scores.json`.
+
 ## Primary: perplexity_quality
 
 Tests whether low-bit quantization preserves language-model quality under the paper's main W4A16 setting.

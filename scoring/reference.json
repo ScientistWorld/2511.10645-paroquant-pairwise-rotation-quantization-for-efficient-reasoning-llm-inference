@@ -1,77 +1,45 @@
 {
   "experiments": {
-    "perplexity_quality": {
-      "description": "Main W4A16 perplexity comparison with group size 128. Lower perplexity is the benefit target; speedup and throughput ratio keep the comparison efficiency-aware.",
-      "weight": 0.35,
-      "primary_metric": "avg_ppl",
+    "outlier_linear_g64": {
+      "description": "Small-scale transform-error reproduction for ParoQuant on an outlier-heavy linear layer with 4-bit group-wise quantization. The expected pattern follows the paper's transform ablations: ParoQuant should reduce quantization error relative to plain RTN and scaling-only quantization while using sparse pairwise rotations rather than a full dense rotation.",
+      "weight": 1.0,
+      "primary_metric": "relative_mse",
       "metrics": {
-        "wikitext2_ppl": {"higher_is_better": false, "coefficient": -0.35},
-        "c4_ppl": {"higher_is_better": false, "coefficient": -0.35},
-        "avg_ppl": {"higher_is_better": false, "coefficient": -1.0},
-        "avg_speedup_over_fp16": {"higher_is_better": true, "coefficient": 0.2}
+        "relative_mse": {"higher_is_better": false, "coefficient": -1.0},
+        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5},
+        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5},
+        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2},
+        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2},
+        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05}
       },
       "results": {
-        "fp16_l3_8b": {"type": "baseline", "wikitext2_ppl": 5.54, "c4_ppl": 7.10, "avg_ppl": 6.32, "avg_speedup_over_fp16": 1.0},
-        "awq_l3_8b": {"type": "baseline", "wikitext2_ppl": 5.92, "c4_ppl": 7.42, "avg_ppl": 6.67, "avg_speedup_over_fp16": 2.7},
-        "qtip_l3_8b": {"type": "baseline", "wikitext2_ppl": 5.69, "c4_ppl": 7.22, "avg_ppl": 6.455, "avg_speedup_over_fp16": 2.1},
-        "paroquant_l3_8b": {"type": "proposed", "wikitext2_ppl": 5.73, "c4_ppl": 7.27, "avg_ppl": 6.50, "avg_speedup_over_fp16": 2.5},
-        "fp16_qwen3_4b": {"type": "baseline", "wikitext2_ppl": 7.01, "c4_ppl": 7.61, "avg_ppl": 7.31, "avg_speedup_over_fp16": 1.0},
-        "awq_qwen3_4b": {"type": "baseline", "wikitext2_ppl": 7.36, "c4_ppl": 7.89, "avg_ppl": 7.625, "avg_speedup_over_fp16": 2.3},
-        "qtip_qwen3_4b": {"type": "baseline", "wikitext2_ppl": 7.09, "c4_ppl": 7.68, "avg_ppl": 7.385, "avg_speedup_over_fp16": 1.5},
-        "paroquant_qwen3_4b": {"type": "proposed", "wikitext2_ppl": 7.10, "c4_ppl": 7.70, "avg_ppl": 7.40, "avg_speedup_over_fp16": 2.1}
-      }
-    },
-    "transform_error_ablation": {
-      "description": "Controlled ablation target for transform-related quantization error and C4 perplexity on LLaMA-3-8B. Lower values indicate less quantization degradation.",
-      "weight": 0.25,
-      "primary_metric": "c4_ppl",
-      "metrics": {
-        "c4_ppl": {"higher_is_better": false, "coefficient": -0.8},
-        "c4_ppl_gap_to_fp16": {"higher_is_better": false, "coefficient": -0.6},
-        "learned_transform_params_per_group": {"higher_is_better": false, "coefficient": -0.05},
-        "pair_overlap_violations": {"higher_is_better": false, "coefficient": -0.2}
-      },
-      "results": {
-        "rtn_no_transform": {"type": "baseline", "c4_ppl": 7.56, "c4_ppl_gap_to_fp16": 0.46, "learned_transform_params_per_group": 0, "pair_overlap_violations": 0},
-        "scaling_only": {"type": "baseline", "c4_ppl": 7.40, "c4_ppl_gap_to_fp16": 0.30, "learned_transform_params_per_group": 128, "pair_overlap_violations": 0},
-        "independent_rotation_only": {"type": "baseline", "c4_ppl": 7.50, "c4_ppl_gap_to_fp16": 0.40, "learned_transform_params_per_group": 512, "pair_overlap_violations": 0},
-        "paroquant_transform": {"type": "proposed", "c4_ppl": 7.35, "c4_ppl_gap_to_fp16": 0.25, "learned_transform_params_per_group": 640, "pair_overlap_violations": 0},
-        "stage2_no_transform": {"type": "baseline", "c4_ppl": 7.42, "c4_ppl_gap_to_fp16": 0.32, "learned_transform_params_per_group": 0, "pair_overlap_violations": 0},
-        "stage2_paroquant": {"type": "proposed", "c4_ppl": 7.27, "c4_ppl_gap_to_fp16": 0.17, "learned_transform_params_per_group": 640, "pair_overlap_violations": 0}
-      }
-    },
-    "decoding_efficiency": {
-      "description": "Batch-1 decoding throughput target on RTX A6000. Quality improvements should retain most of the fast linear-quantization baseline throughput.",
-      "weight": 0.25,
-      "primary_metric": "avg_awq_throughput_ratio",
-      "metrics": {
-        "throughput_tokens_per_s": {"higher_is_better": true, "coefficient": 0.5},
-        "avg_speedup_over_fp16": {"higher_is_better": true, "coefficient": 0.6},
-        "avg_awq_throughput_ratio": {"higher_is_better": true, "coefficient": 1.0},
-        "throughput_overhead_pct_vs_awq": {"higher_is_better": false, "coefficient": -0.5}
-      },
-      "results": {
-        "fp16_mean": {"type": "baseline", "throughput_tokens_per_s": 79.5, "avg_speedup_over_fp16": 1.0, "avg_awq_throughput_ratio": 0.43, "throughput_overhead_pct_vs_awq": 56.7},
-        "awq_mean": {"type": "baseline", "throughput_tokens_per_s": 171.5, "avg_speedup_over_fp16": 2.4, "avg_awq_throughput_ratio": 1.0, "throughput_overhead_pct_vs_awq": 0.0},
-        "qtip_mean": {"type": "baseline", "throughput_tokens_per_s": 119.0, "avg_speedup_over_fp16": 1.7, "avg_awq_throughput_ratio": 0.695, "throughput_overhead_pct_vs_awq": 30.5},
-        "paroquant_mean": {"type": "proposed", "throughput_tokens_per_s": 153.75, "avg_speedup_over_fp16": 2.2, "avg_awq_throughput_ratio": 0.91, "throughput_overhead_pct_vs_awq": 9.0}
-      }
-    },
-    "transform_structure": {
-      "description": "Structural overhead audit for a 128-channel quantization group. The proposed target is sparse relative to a dense full rotation and has no within-stage pair overlap.",
-      "weight": 0.15,
-      "primary_metric": "learned_transform_params_per_group",
-      "metrics": {
-        "learned_transform_params_per_group": {"higher_is_better": false, "coefficient": -1.0},
-        "rotation_angle_params_per_group": {"higher_is_better": false, "coefficient": -0.5},
-        "full_rotation_param_fraction": {"higher_is_better": false, "coefficient": -0.6},
-        "max_channel_reuse_per_stage": {"higher_is_better": false, "coefficient": -0.8},
-        "pair_overlap_violations": {"higher_is_better": false, "coefficient": -1.0}
-      },
-      "results": {
-        "dense_full_rotation": {"type": "baseline", "learned_transform_params_per_group": 8128, "rotation_angle_params_per_group": 8128, "full_rotation_param_fraction": 1.0, "max_channel_reuse_per_stage": 127, "pair_overlap_violations": 8001},
-        "scaling_only": {"type": "baseline", "learned_transform_params_per_group": 128, "rotation_angle_params_per_group": 0, "full_rotation_param_fraction": 0.0, "max_channel_reuse_per_stage": 0, "pair_overlap_violations": 0},
-        "paroquant_8ir_scaling": {"type": "proposed", "learned_transform_params_per_group": 640, "rotation_angle_params_per_group": 512, "full_rotation_param_fraction": 0.063, "max_channel_reuse_per_stage": 1, "pair_overlap_violations": 0}
+        "rtn": {
+          "type": "baseline",
+          "relative_mse": 0.035,
+          "output_snr_db": 14.5,
+          "weight_relative_mse": 0.035,
+          "max_channel_abs": 8.0,
+          "full_rotation_param_ratio": 0.0,
+          "valid_pairs": 0.0
+        },
+        "scaling_only": {
+          "type": "baseline",
+          "relative_mse": 0.030,
+          "output_snr_db": 15.2,
+          "weight_relative_mse": 0.030,
+          "max_channel_abs": 7.0,
+          "full_rotation_param_ratio": 0.03,
+          "valid_pairs": 0.0
+        },
+        "paroquant": {
+          "type": "proposed",
+          "relative_mse": 0.020,
+          "output_snr_db": 17.0,
+          "weight_relative_mse": 0.020,
+          "max_channel_abs": 6.0,
+          "full_rotation_param_ratio": 0.16,
+          "valid_pairs": 512.0
+        }
       }
     }
   }

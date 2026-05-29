@@ -17,4 +17,16 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+PAROQUANT_STAGE1_STEPS="${PAROQUANT_STAGE1_STEPS:-120}" \
+PAROQUANT_STAGE2_STEPS=0 \
+PAROQUANT_ROTATIONS=1 \
+python method/paroquant.py \
+  --output-dir checkpoints/paroquant_baseline \
+  --stage1-steps "${PAROQUANT_STAGE1_STEPS:-120}" \
+  --stage2-steps 0 \
+  --train-samples "${PAROQUANT_TRAIN_SAMPLES:-512}" \
+  --test-samples "${PAROQUANT_TEST_SAMPLES:-512}" \
+  --rotations 1 \
+  --seed "${PAROQUANT_SEED:-0}"
+
+bash scripts/evaluate.sh checkpoints/paroquant_baseline/metrics.json outlier_linear_g64

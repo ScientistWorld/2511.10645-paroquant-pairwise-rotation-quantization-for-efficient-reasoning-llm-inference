@@ -29,3 +29,12 @@ Evaluate all methods with the same pretrained model checkpoint, tokenizer, calib
 For throughput, run decoding at batch size 1 with the same prompt length, generation length, hardware class, software stack, and kernel options across methods. Report raw tokens per second and relative speedups. For stochastic evaluations or small reasoning benchmarks, average over the same seeds when applicable; the paper used seeds 42, 0, and 1 for GPQA and AIME and seed 42 for MMLU-Pro.
 
 Evaluation code must remain method-agnostic. It may inspect model outputs, quantized weights, timing, and submitted transform metadata, but it must not import the reproduced method implementation.
+
+## Packaged Small-Scale Evaluation
+
+The first runnable reproduction uses `outlier_linear_g64`, a compact
+outlier-heavy linear-layer benchmark. It reports `relative_mse`,
+`output_snr_db`, `weight_relative_mse`, `max_channel_abs`, and sparse-transform
+constraint metrics. This does not replace the paper's full LLM perplexity
+tables, but it tests the core computational claim under the same W4A16
+group-wise quantization procedure.
