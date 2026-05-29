@@ -1,50 +1,33 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: perplexity_quality
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+Tests whether low-bit quantization preserves language-model quality under the paper's main W4A16 setting.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+- **Metric:** `avg_ppl` (lower is better)
+- **Supporting metrics:** `wikitext2_ppl`, `c4_ppl` (lower is better)
+- **How to run evaluation:** quantize the fixed model checkpoints at 4-bit weight-only precision with group size 128, then evaluate held-out WikiText2 and C4 perplexity with the paper's context-length settings.
 
-Three kinds of targets:
+## Primary: transform_error_ablation
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+Tests whether the quantized model's benefit is reflected in lower quantization degradation under controlled ablation settings, not just in a single headline comparison.
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+- **Metric:** `c4_ppl` (lower is better)
+- **Supporting metric:** `c4_ppl_gap_to_fp16` (lower is better)
+- **How to run evaluation:** compare ablated quantized variants under the same model, calibration, and evaluation setup, then report held-out C4 perplexity and the gap from the FP16 model.
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+## Constraint: decoding_efficiency
 
-Example for a steganography paper:
+Tests whether quality gains preserve the intended inference-efficiency regime.
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
+- **Metric:** `avg_awq_throughput_ratio` (higher is better)
+- **Supporting metrics:** `avg_speedup_over_fp16`, `throughput_tokens_per_s`, `throughput_overhead_pct_vs_awq` (higher speed is better, lower overhead is better)
+- **How to run evaluation:** decode at batch size 1 on the same hardware/software setup for FP16, the fast linear-quantization baseline, and the submitted method.
 
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
+## Constraint: transform_structure
 
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
+Tests whether a submitted method keeps transform state and online dependencies lightweight enough to be comparable to the paper's efficiency claim.
 
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+- **Metric:** `learned_transform_params_per_group` (lower is better)
+- **Supporting metrics:** `max_channel_reuse_per_stage`, `pair_overlap_violations`, `full_rotation_param_fraction` (lower is better)
+- **How to run evaluation:** inspect submitted quantized artifacts or metadata for each quantization group and transform stage. Count learned transform parameters, channel reuse within each online stage, and overlapping pair violations.
