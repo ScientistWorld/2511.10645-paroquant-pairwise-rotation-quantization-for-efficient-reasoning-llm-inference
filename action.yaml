@@ -1,6 +1,6 @@
 # The system reads this file only after your turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Packaging audit passed: no external downloads are required, download.sh is idempotent, and no committed code references shared/ paths."
+notes: "CPU test: verify updated reference-only paper targets and train/test scoring split with scripts/run.sh."
