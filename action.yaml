@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Audit restored core_claim and this CPU test job attempts core_claim_plus by rerunning the original outlier-linear target plus a second independent seed, then appending both experiments into scoring/scores.json."
+milestone: core_claim_plus
+notes: "Job 79607e42-d2d succeeded. The second independent-seed target also supports ParoQuant: relative_mse 0.00160 vs RTN 0.0642 and scaling-only 0.0281, with sparse transform ratio about 0.158. Environment packaged and validated."

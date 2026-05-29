@@ -34,9 +34,16 @@ pairwise rotation transform substantially reduces 4-bit quantization output
 error compared with RTN and scaling-only baselines while reporting sparse
 transform overhead constraints.
 
+Job `79607e42-d2d` completed the expanded two-setting run:
+
+- `outlier_linear_g64`: reproduced the prior result with ParoQuant `relative_mse` `0.00133` versus RTN `0.0559` and scaling-only `0.0219`.
+- `outlier_linear_g64_seed1`: ParoQuant `relative_mse` `0.00160` versus RTN `0.0642` and scaling-only `0.0281`.
+- Both ParoQuant runs report `full_rotation_param_ratio` about `0.158` and valid pair counts around `510`, preserving the sparse-transform constraint.
+
+This supports `core_claim_plus`: the core ParoQuant effect holds on an additional independent setting beyond the minimum target.
+
 ## Remaining
 
-- Submitted next job should run both the original seed and `outlier_linear_g64_seed1`. If the second seed also shows ParoQuant beating RTN and scaling-only under the same sparse-transform constraints, update the milestone to `core_claim_plus`.
 - Future expansion should add a real small LLM perplexity target using a cached open checkpoint and held-out language-model data.
 - Higher milestones should reproduce the paper's C4/WikiText2 perplexity tables and reasoning-task accuracy on at least one open checkpoint.
 
