@@ -1,6 +1,6 @@
 # The system reads this file only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run checkpoint-based evaluate_{train,test}.sh on deterministic visible/held-out synthetic input slices; populate scores_train/test."
+notes: "Checkpoint-based split; 54 train metrics, 54 test metrics; relative-MSE train/test gaps <=3% on linear slices and about +12% for layerwise ParoQuant; no nulls or paper-agreement metrics."
