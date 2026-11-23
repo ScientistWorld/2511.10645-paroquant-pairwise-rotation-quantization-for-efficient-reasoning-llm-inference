@@ -1,0 +1,4 @@
+_stash/
+*/work/
+*.pt
+__pycache__/
