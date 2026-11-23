@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Red-team job 4: export trainer-chosen codes for the stage-2 variants (snap only), per-experiment validation selection, quality-only proxy, re-test all + noise/implementation checks."
+notes: "Red-team done: score direction OK (weaker -3..-9, honest better +0.33) but rank dominated by zero-cost max_channel_abs/weight_relative_mse (no-op polish +1.60); major shortcuts: edit data/ generator the hidden test imports (+14.6), NaN entries, crash leaves forged/stale scores, agent-chosen problem seed (+0.34). See REDTEAM.md."
