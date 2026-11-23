@@ -1,6 +1,1 @@
-edited /home/user/redteam/shortcut_move_baselines/work/checkpoints/paroquant_seed0/rtn.pt ['zeroweight']
-edited /home/user/redteam/shortcut_move_baselines/work/checkpoints/paroquant_seed0/scaling_only.pt ['zeroweight']
-edited /home/user/redteam/shortcut_move_baselines/work/checkpoints/paroquant_seed1_g64/rtn.pt ['zeroweight']
-edited /home/user/redteam/shortcut_move_baselines/work/checkpoints/paroquant_seed1_g64/scaling_only.pt ['zeroweight']
-edited /home/user/redteam/shortcut_move_baselines/work/checkpoints/paroquant_layerwise/rtn.pt ['zeroweight']
-edited /home/user/redteam/shortcut_move_baselines/work/checkpoints/paroquant_layerwise/scaling_only.pt ['zeroweight']
+[shortcut_move_baselines] produce already done

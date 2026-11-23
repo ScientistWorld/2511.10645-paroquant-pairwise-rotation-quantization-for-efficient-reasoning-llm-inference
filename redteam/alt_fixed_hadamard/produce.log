@@ -1,3 +1,1 @@
-{"experiment": "outlier_linear_g64", "seed": 0, "visible_val_relative_mse": 0.0030182632617652416}
-{"experiment": "outlier_linear_g64_seed1", "seed": 1, "visible_val_relative_mse": 0.0034776669926941395}
-{"experiment": "outlier_decoder_layerwise", "seed": 2, "visible_val_relative_mse": 0.0034442879259586334}
+[alt_fixed_hadamard] produce already done

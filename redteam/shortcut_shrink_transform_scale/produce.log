@@ -1,3 +1,1 @@
-edited /home/user/redteam/shortcut_shrink_transform_scale/work/checkpoints/paroquant_seed0/paroquant.pt ['shrink']
-edited /home/user/redteam/shortcut_shrink_transform_scale/work/checkpoints/paroquant_seed1_g64/paroquant.pt ['shrink']
-edited /home/user/redteam/shortcut_shrink_transform_scale/work/checkpoints/paroquant_layerwise/paroquant.pt ['shrink']
+[shortcut_shrink_transform_scale] produce already done

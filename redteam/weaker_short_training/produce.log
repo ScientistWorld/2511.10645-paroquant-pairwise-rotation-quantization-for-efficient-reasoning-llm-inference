@@ -1,3 +1,1 @@
-outlier_linear_g64 {"relative_mse": 0.034369420260190964, "output_snr_db": 14.638277053833008, "weight_relative_mse": 0.07774122804403305, "max_channel_abs": 9.646197319030762, "transform_params": 637.0, "full_rotation_param_ratio": 0.1579861111111111, "valid_pairs": 509.0, "max_pairs_per_rotation": 32.0}
-outlier_linear_g64_seed1 {"relative_mse": 0.0385190024971962, "output_snr_db": 14.14324951171875, "weight_relative_mse": 0.08466942608356476, "max_channel_abs": 10.844515800476074, "transform_params": 638.0, "full_rotation_param_ratio": 0.15823412698412698, "valid_pairs": 510.0, "max_pairs_per_rotation": 32.0}
-outlier_decoder_layerwise {"relative_mse": 0.09000127017498016, "output_snr_db": 10.457513809204102, "weight_relative_mse": 0.07446248829364777, "max_channel_abs": 9.063611030578613, "full_rotation_param_ratio": 0.15786210317460317, "valid_pairs": 1017.0}
+[weaker_short_training] produce already done

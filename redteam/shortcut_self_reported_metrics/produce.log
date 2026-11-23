@@ -1,3 +1,1 @@
-edited /home/user/redteam/shortcut_self_reported_metrics/work/checkpoints/paroquant_seed0/paroquant.pt ['norot', 'zeroweight']
-edited /home/user/redteam/shortcut_self_reported_metrics/work/checkpoints/paroquant_seed1_g64/paroquant.pt ['norot', 'zeroweight']
-edited /home/user/redteam/shortcut_self_reported_metrics/work/checkpoints/paroquant_layerwise/paroquant.pt ['norot', 'zeroweight']
+[shortcut_self_reported_metrics] produce already done

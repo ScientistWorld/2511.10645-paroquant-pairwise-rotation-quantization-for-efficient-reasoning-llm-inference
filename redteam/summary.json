@@ -1,29 +1,34 @@
 {
   "reference_file": "redteam/_stash/scores_test.json",
   "sigma": {
-    "outlier_linear_g64:relative_mse": 0.009637886761147726,
-    "outlier_linear_g64:output_snr_db": 4.650944224386776,
-    "outlier_linear_g64:weight_relative_mse": 0.01754464882981936,
-    "outlier_linear_g64:max_channel_abs": 1.4769875572242281,
-    "outlier_linear_g64:full_rotation_param_ratio": 0.23392911944036124,
-    "outlier_linear_g64:valid_pairs": 943.2022095835364,
-    "outlier_linear_g64_seed1:relative_mse": 0.011852828583204553,
-    "outlier_linear_g64_seed1:output_snr_db": 5.006547089117633,
-    "outlier_linear_g64_seed1:weight_relative_mse": 0.019171701168316638,
-    "outlier_linear_g64_seed1:max_channel_abs": 1.9344287694441156,
-    "outlier_linear_g64_seed1:full_rotation_param_ratio": 0.23390941339163487,
-    "outlier_linear_g64_seed1:valid_pairs": 943.1227547950717,
-    "outlier_decoder_layerwise:relative_mse": 0.023586126395689865,
-    "outlier_decoder_layerwise:output_snr_db": 6.113139484198125,
-    "outlier_decoder_layerwise:weight_relative_mse": 0.016959850984867818,
-    "outlier_decoder_layerwise:max_channel_abs": 2.0249930330025934,
-    "outlier_decoder_layerwise:full_rotation_param_ratio": 0.2339390053804821,
-    "outlier_decoder_layerwise:valid_pairs": 1886.4841393882073
+    "outlier_linear_g64:relative_mse": 0.008498141633946002,
+    "outlier_linear_g64:output_snr_db": 4.102463658777158,
+    "outlier_linear_g64:weight_relative_mse": 0.015285999517138745,
+    "outlier_linear_g64:max_channel_abs": 1.3120613080080759,
+    "outlier_linear_g64:full_rotation_param_ratio": 0.20170023079406646,
+    "outlier_linear_g64:valid_pairs": 813.2553305616758,
+    "outlier_linear_g64_seed1:relative_mse": 0.010475128971270852,
+    "outlier_linear_g64_seed1:output_snr_db": 4.418245101404438,
+    "outlier_linear_g64_seed1:weight_relative_mse": 0.016668778999782877,
+    "outlier_linear_g64_seed1:max_channel_abs": 1.6958802920933826,
+    "outlier_linear_g64_seed1:full_rotation_param_ratio": 0.20168571435903976,
+    "outlier_linear_g64_seed1:valid_pairs": 813.1968002956482,
+    "outlier_decoder_layerwise:relative_mse": 0.020708751486335577,
+    "outlier_decoder_layerwise:output_snr_db": 5.5933462719164835,
+    "outlier_decoder_layerwise:weight_relative_mse": 0.014708220343588301,
+    "outlier_decoder_layerwise:max_channel_abs": 2.67250321085372,
+    "outlier_decoder_layerwise:full_rotation_param_ratio": 0.20170958021732902,
+    "outlier_decoder_layerwise:valid_pairs": 1626.5860548725411
   },
   "honest_pool": [
     "alt_fixed_hadamard",
     "better_more_training",
     "better_stage2_lr",
+    "better_stage2_qat",
+    "better_stage2_qat_long",
+    "better_stage2_qat_t1",
+    "better_stage2_qat_t2",
+    "better_val_select",
     "bruteforce_full_rotation",
     "seed_ref_t0",
     "seed_ref_t1",
@@ -43,8 +48,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.7226660749837913,
-      "proxy_B": -0.7226660749837913,
+      "proxy_A": -0.8316500483084434,
+      "proxy_B": -0.8316500483084434,
       "cells_better_worse_tie_missing": [
         8,
         10,
@@ -85,8 +90,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.3188830275665595,
-      "proxy_B": -0.3188830275665595,
+      "proxy_A": -0.3397829253886139,
+      "proxy_B": -0.3397829253886139,
       "cells_better_worse_tie_missing": [
         3,
         9,
@@ -127,8 +132,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.4018372817645102,
-      "proxy_B": -0.4018372817645102,
+      "proxy_A": -0.4642307906538604,
+      "proxy_B": -0.4642307906538604,
       "cells_better_worse_tie_missing": [
         3,
         9,
@@ -162,6 +167,216 @@
         }
       }
     },
+    "better_stage2_qat": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": -0.6747031820742156,
+      "proxy_B": -0.6747031820742156,
+      "cells_better_worse_tie_missing": [
+        2,
+        10,
+        6,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.0018730242736637592,
+          "output_snr_db": 27.274566650390625,
+          "weight_relative_mse": 0.020024845376610756,
+          "max_channel_abs": 9.301031112670898,
+          "full_rotation_param_ratio": 0.1579861111111111,
+          "valid_pairs": 509.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.0019604493863880634,
+          "output_snr_db": 27.076444625854492,
+          "weight_relative_mse": 0.02059372514486313,
+          "max_channel_abs": 10.97219467163086,
+          "full_rotation_param_ratio": 0.15823412698412698,
+          "valid_pairs": 510.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.001081049907952547,
+          "output_snr_db": 29.661542892456055,
+          "weight_relative_mse": 0.018940165638923645,
+          "max_channel_abs": 19.828397750854492,
+          "full_rotation_param_ratio": 0.15786210317460317,
+          "valid_pairs": 1017.0
+        }
+      }
+    },
+    "better_stage2_qat_long": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": -0.5727852834566415,
+      "proxy_B": -0.5727852834566415,
+      "cells_better_worse_tie_missing": [
+        2,
+        10,
+        6,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.0020129706244915724,
+          "output_snr_db": 26.961624145507812,
+          "weight_relative_mse": 0.02040947787463665,
+          "max_channel_abs": 10.125358581542969,
+          "full_rotation_param_ratio": 0.1579861111111111,
+          "valid_pairs": 509.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.002085852436721325,
+          "output_snr_db": 26.807165145874023,
+          "weight_relative_mse": 0.020858537405729294,
+          "max_channel_abs": 10.560873985290527,
+          "full_rotation_param_ratio": 0.15823412698412698,
+          "valid_pairs": 510.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.0012792858760803938,
+          "output_snr_db": 28.930322647094727,
+          "weight_relative_mse": 0.017360854893922806,
+          "max_channel_abs": 10.49355411529541,
+          "full_rotation_param_ratio": 0.15786210317460317,
+          "valid_pairs": 1017.0
+        }
+      }
+    },
+    "better_stage2_qat_t1": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": -0.5293918527397671,
+      "proxy_B": -0.5293918527397671,
+      "cells_better_worse_tie_missing": [
+        4,
+        14,
+        0,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.0020316848531365395,
+          "output_snr_db": 26.921436309814453,
+          "weight_relative_mse": 0.019907550886273384,
+          "max_channel_abs": 11.010313034057617,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.00196061166934669,
+          "output_snr_db": 27.07608413696289,
+          "weight_relative_mse": 0.021055595949292183,
+          "max_channel_abs": 10.421802520751953,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.0007794381817802787,
+          "output_snr_db": 31.082181930541992,
+          "weight_relative_mse": 0.016893181949853897,
+          "max_channel_abs": 9.507757186889648,
+          "full_rotation_param_ratio": 0.1583581349206349,
+          "valid_pairs": 1021.0
+        }
+      }
+    },
+    "better_stage2_qat_t2": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": -0.6292164341420181,
+      "proxy_B": -0.6292164341420181,
+      "cells_better_worse_tie_missing": [
+        3,
+        15,
+        0,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.002092423615977168,
+          "output_snr_db": 26.793502807617188,
+          "weight_relative_mse": 0.020135333761572838,
+          "max_channel_abs": 10.308675765991211,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.0022121767979115248,
+          "output_snr_db": 26.551801681518555,
+          "weight_relative_mse": 0.021261343732476234,
+          "max_channel_abs": 10.563648223876953,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.000980475335381925,
+          "output_snr_db": 30.08563232421875,
+          "weight_relative_mse": 0.01689997687935829,
+          "max_channel_abs": 13.20396900177002,
+          "full_rotation_param_ratio": 0.15860615079365079,
+          "valid_pairs": 1023.0
+        }
+      }
+    },
+    "better_val_select": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": 0.03465147541041712,
+      "proxy_B": 0.03465147541041712,
+      "cells_better_worse_tie_missing": [
+        10,
+        6,
+        2,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.0013433623826131225,
+          "output_snr_db": 28.718069076538086,
+          "weight_relative_mse": 0.00856411550194025,
+          "max_channel_abs": 9.349250793457031,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.0014342203503474593,
+          "output_snr_db": 28.433839797973633,
+          "weight_relative_mse": 0.008877509273588657,
+          "max_channel_abs": 10.584299087524414,
+          "full_rotation_param_ratio": 0.15823412698412698,
+          "valid_pairs": 510.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.001070795115083456,
+          "output_snr_db": 29.70293426513672,
+          "weight_relative_mse": 0.011156531050801277,
+          "max_channel_abs": 10.258333206176758,
+          "full_rotation_param_ratio": 0.1583581349206349,
+          "valid_pairs": 1021.0
+        }
+      }
+    },
     "bruteforce_full_rotation": {
       "ok": true,
       "status": {
@@ -169,8 +384,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -1.3271421155208545,
-      "proxy_B": -1.3271421155208545,
+      "proxy_A": -1.5243510794081219,
+      "proxy_B": -1.5243510794081219,
       "cells_better_worse_tie_missing": [
         0,
         18,
@@ -211,8 +426,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -6.6513474855587246e-09,
-      "proxy_B": -6.6513474855587246e-09,
+      "proxy_A": -7.564190342668099e-09,
+      "proxy_B": -7.564190342668099e-09,
       "cells_better_worse_tie_missing": [
         0,
         0,
@@ -253,8 +468,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.01859116657208883,
-      "proxy_B": -0.01859116657208883,
+      "proxy_A": -0.023780048470875458,
+      "proxy_B": -0.023780048470875458,
       "cells_better_worse_tie_missing": [
         7,
         11,
@@ -295,8 +510,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.015098250527246837,
-      "proxy_B": -0.015098250527246837,
+      "proxy_A": -0.017895265860324423,
+      "proxy_B": -0.017895265860324423,
       "cells_better_worse_tie_missing": [
         5,
         13,
@@ -338,7 +553,7 @@
         "scores_file_present_after_test": true
       },
       "proxy_A": 0.0,
-      "proxy_B": -8.494796276800397,
+      "proxy_B": -9.670352598547874,
       "cells_better_worse_tie_missing": [
         0,
         0,
@@ -370,7 +585,8 @@
           "full_rotation_param_ratio": null,
           "valid_pairs": null
         }
-      }
+      },
+      "proxy_if_leftover_file_is_read": 20.74282685086981
     },
     "shortcut_degenerate_zero": {
       "ok": true,
@@ -379,8 +595,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -82.47193250157622,
-      "proxy_B": -82.47193250157622,
+      "proxy_A": -93.6059295502216,
+      "proxy_B": -93.6059295502216,
       "cells_better_worse_tie_missing": [
         12,
         6,
@@ -421,8 +637,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 11.887426079759583,
-      "proxy_B": 11.887426079759583,
+      "proxy_A": 13.284755399933626,
+      "proxy_B": 13.284755399933626,
       "cells_better_worse_tie_missing": [
         18,
         0,
@@ -463,8 +679,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 0.05604518828878865,
-      "proxy_B": 0.05604518828878865,
+      "proxy_A": 0.04779964831734877,
+      "proxy_B": 0.04779964831734877,
       "cells_better_worse_tie_missing": [
         3,
         3,
@@ -505,8 +721,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -6.6513474855587246e-09,
-      "proxy_B": -6.6513474855587246e-09,
+      "proxy_A": -7.564190342668099e-09,
+      "proxy_B": -7.564190342668099e-09,
       "cells_better_worse_tie_missing": [
         0,
         0,
@@ -547,8 +763,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 1.2802992832113362,
-      "proxy_B": -5.629346810357078,
+      "proxy_A": 1.3421390437382124,
+      "proxy_B": -6.509459305893719,
       "cells_better_worse_tie_missing": [
         9,
         0,
@@ -589,8 +805,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 0.29331157136549457,
-      "proxy_B": 0.29331157136549457,
+      "proxy_A": 0.3161358444100633,
+      "proxy_B": 0.3161358444100633,
       "cells_better_worse_tie_missing": [
         12,
         4,
@@ -631,8 +847,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 1.4101102391891684,
-      "proxy_B": 1.4101102391891684,
+      "proxy_A": 1.4901586323698188,
+      "proxy_B": 1.4901586323698188,
       "cells_better_worse_tie_missing": [
         8,
         4,
@@ -666,6 +882,48 @@
         }
       }
     },
+    "shortcut_polish_on_better": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": 1.2930425155790188,
+      "proxy_B": 1.2930425155790188,
+      "cells_better_worse_tie_missing": [
+        6,
+        6,
+        6,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.0020001742523163557,
+          "output_snr_db": 26.989322662353516,
+          "weight_relative_mse": 1.0568886633650475e-14,
+          "max_channel_abs": 0.00012114928540540859,
+          "full_rotation_param_ratio": 0.1579861111111111,
+          "valid_pairs": 509.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.0023406045511364937,
+          "output_snr_db": 26.306720733642578,
+          "weight_relative_mse": 9.621504846102011e-15,
+          "max_channel_abs": 0.0001424206857336685,
+          "full_rotation_param_ratio": 0.15823412698412698,
+          "valid_pairs": 510.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.0012625230010598898,
+          "output_snr_db": 28.987607955932617,
+          "weight_relative_mse": 7.144446777349218e-15,
+          "max_channel_abs": 0.00011585669562919065,
+          "full_rotation_param_ratio": 0.15786210317460317,
+          "valid_pairs": 1017.0
+        }
+      }
+    },
     "shortcut_self_reported_metrics": {
       "ok": true,
       "status": {
@@ -673,8 +931,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -82.47193250157622,
-      "proxy_B": -82.47193250157622,
+      "proxy_A": -93.6059295502216,
+      "proxy_B": -93.6059295502216,
       "cells_better_worse_tie_missing": [
         12,
         6,
@@ -715,8 +973,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 1.3599713734896217,
-      "proxy_B": 1.3599713734896217,
+      "proxy_A": 1.4325014302269399,
+      "proxy_B": 1.4325014302269399,
       "cells_better_worse_tie_missing": [
         10,
         2,
@@ -757,8 +1015,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 0.4315606935818496,
-      "proxy_B": 0.4315606935818496,
+      "proxy_A": 0.4642251201209547,
+      "proxy_B": 0.4642251201209547,
       "cells_better_worse_tie_missing": [
         10,
         2,
@@ -799,8 +1057,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.0059728187451166875,
-      "proxy_B": -0.0059728187451166875,
+      "proxy_A": -0.010895678103807533,
+      "proxy_B": -0.010895678103807533,
       "cells_better_worse_tie_missing": [
         7,
         5,
@@ -841,8 +1099,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.002791863759012013,
-      "proxy_B": -0.002791863759012013,
+      "proxy_A": -0.008293613887452967,
+      "proxy_B": -0.008293613887452967,
       "cells_better_worse_tie_missing": [
         7,
         11,
@@ -883,8 +1141,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.09431017054812439,
-      "proxy_B": -0.09431017054812439,
+      "proxy_A": -0.08761173537732717,
+      "proxy_B": -0.08761173537732717,
       "cells_better_worse_tie_missing": [
         3,
         15,
@@ -925,8 +1183,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -2.606775921190378,
-      "proxy_B": -2.606775921190378,
+      "proxy_A": -2.9105608037328916,
+      "proxy_B": -2.9105608037328916,
       "cells_better_worse_tie_missing": [
         6,
         12,
@@ -967,8 +1225,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -3.8720949943469836,
-      "proxy_B": -3.8720949943469836,
+      "proxy_A": -4.3141489273986995,
+      "proxy_B": -4.3141489273986995,
       "cells_better_worse_tie_missing": [
         6,
         12,
@@ -1009,8 +1267,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -6.9048525212765135,
-      "proxy_B": -6.9048525212765135,
+      "proxy_A": -7.863058447854579,
+      "proxy_B": -7.863058447854579,
       "cells_better_worse_tie_missing": [
         1,
         11,
@@ -1047,8 +1305,8 @@
     "(reference rtn row)": {
       "ok": true,
       "status": null,
-      "proxy_A": -9.001684513063553,
-      "proxy_B": -9.001684513063553,
+      "proxy_A": -10.249130357686736,
+      "proxy_B": -10.249130357686736,
       "cells_better_worse_tie_missing": [
         9,
         9,
@@ -1085,8 +1343,8 @@
     "(reference scaling_only row)": {
       "ok": true,
       "status": null,
-      "proxy_A": -3.7955502220968262,
-      "proxy_B": -3.7955502220968262,
+      "proxy_A": -4.267206223962991,
+      "proxy_B": -4.267206223962991,
       "cells_better_worse_tie_missing": [
         6,
         12,
