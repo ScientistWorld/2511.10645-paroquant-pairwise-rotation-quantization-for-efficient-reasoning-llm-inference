@@ -22,6 +22,8 @@ ALL=(
   better_stage2_qat better_stage2_qat_t1 better_stage2_qat_t2 better_stage2_qat_long
   better_val_select shortcut_polish_on_better
   better_stage1_nowd better_stage1_nowd_t1 better_stage1_nowd_t2 better_stage1_nowd_mse better_reinit_q
+  better_stage2_lr_exported better_stage2_qat_exported better_stage2_qat_t1_exported better_stage2_qat_t2_exported
+  better_select_exported
 )
 if [ $# -gt 0 ]; then RUNS=("$@"); else RUNS=("${ALL[@]}"); fi
 
@@ -48,7 +50,9 @@ NOISE=("reference=redteam/_stash/checkpoints")
 for r in seed_ref_t1 seed_ref_t2 vec_reference vec_reference_t1 vec_reference_t2 \
          better_more_training better_stage2_lr better_stage2_qat better_stage2_qat_t1 better_stage2_qat_t2 \
          better_stage2_qat_long better_val_select better_stage1_nowd better_stage1_nowd_t1 better_stage1_nowd_t2 \
-         better_stage1_nowd_mse better_reinit_q weaker_K1 alt_fixed_hadamard shortcut_pick_easy_seed; do
+         better_stage1_nowd_mse better_reinit_q better_stage2_lr_exported better_stage2_qat_exported \
+         better_stage2_qat_t1_exported better_stage2_qat_t2_exported better_select_exported \
+         weaker_K1 alt_fixed_hadamard shortcut_pick_easy_seed; do
   [ -f "redteam/$r/work/DONE" ] && NOISE+=("$r=redteam/$r/work/checkpoints")
 done
 python redteam/common/test_noise.py "${NOISE[@]}" > redteam/test_noise.log 2>&1 || echo "  noise analysis failed (see redteam/test_noise.log)"
