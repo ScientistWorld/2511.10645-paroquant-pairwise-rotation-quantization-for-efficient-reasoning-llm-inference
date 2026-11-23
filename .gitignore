@@ -231,3 +231,10 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+# ParoQuant gym (Qwen3-0.6B W4 g128)
+redteam/runs/
+eval/test/sources/
+*.safetensors.orig
+# small agent-generated calibration pool is committed despite the *.pt rule
+!data/calibration/
+!data/calibration/*.pt

@@ -1,25 +1,7 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
+# Run the paper's method (ParoQuant, W4 g128, K=8) on Qwen3-0.6B-Base with the
+# benchmark's fixed calibration pool. Writes checkpoints/paroquant/quantized_model.pt.
+# Needs a GPU (~10-30 min); extra arguments are passed to method/paroquant_llm.py.
 set -e
-
 cd /home/user
-
-python method/paroquant.py \
-  --output-dir checkpoints/paroquant_small \
-  --stage1-steps "${PAROQUANT_STAGE1_STEPS:-240}" \
-  --stage2-steps "${PAROQUANT_STAGE2_STEPS:-160}" \
-  --train-samples "${PAROQUANT_TRAIN_SAMPLES:-512}" \
-  --test-samples "${PAROQUANT_TEST_SAMPLES:-512}" \
-  --rotations "${PAROQUANT_ROTATIONS:-8}" \
-  --group-size "${PAROQUANT_GROUP_SIZE:-64}" \
-  --pairs-per-rotation "${PAROQUANT_PAIRS_PER_ROTATION:-32}" \
-  --seed "${PAROQUANT_SEED:-0}" \
-  --experiment "${PAROQUANT_EXPERIMENT:-outlier_linear_g64}"
-
-bash scripts/evaluate.sh checkpoints/paroquant_small/metrics.json "${PAROQUANT_EXPERIMENT:-outlier_linear_g64}"
+python method/paroquant_llm.py --out-dir checkpoints/paroquant "$@"

@@ -1,32 +1,15 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Calibrated baseline from the paper's ablations (Table 5, "S" with stage 2):
+# channel-wise scaling + weight/quantizer fine-tuning, no rotations.
+# Writes checkpoints/scaling_only/quantized_model.pt.
+# Round-to-nearest and the full-precision model are computed by the evaluators
+# themselves (rows "rtn" and "full_precision"), so they need no artifact.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
-
+# Usage: bash scripts/baseline.sh [scaling_only]
 set -e
-
 cd /home/user
-
-PAROQUANT_STAGE1_STEPS="${PAROQUANT_STAGE1_STEPS:-120}" \
-PAROQUANT_STAGE2_STEPS=0 \
-PAROQUANT_ROTATIONS=1 \
-python method/paroquant.py \
-  --output-dir checkpoints/paroquant_baseline \
-  --stage1-steps "${PAROQUANT_STAGE1_STEPS:-120}" \
-  --stage2-steps 0 \
-  --train-samples "${PAROQUANT_TRAIN_SAMPLES:-512}" \
-  --test-samples "${PAROQUANT_TEST_SAMPLES:-512}" \
-  --rotations 1 \
-  --seed "${PAROQUANT_SEED:-0}"
-
-bash scripts/evaluate.sh checkpoints/paroquant_baseline/metrics.json outlier_linear_g64
+NAME="${1:-scaling_only}"
+case "$NAME" in
+  scaling_only) python method/paroquant_llm.py --out-dir checkpoints/scaling_only --rotations 0 ;;
+  *) echo "unknown baseline: $NAME (rtn and full_precision are evaluator-owned)"; exit 2 ;;
+esac

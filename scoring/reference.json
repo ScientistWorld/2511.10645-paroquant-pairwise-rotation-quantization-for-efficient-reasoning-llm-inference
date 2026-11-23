@@ -1,205 +1,71 @@
 {
   "experiments": {
-    "outlier_linear_g64": {
-      "description": "Small-scale transform-error target on an outlier-heavy linear layer with 4-bit group-wise quantization. The expected pattern follows the paper's ablations: the proposed method should reduce quantization error relative to plain RTN and scaling-only quantization while using a compact transform rather than a full dense transform.",
-      "notes": "These values are small-scale synthetic target anchors for the runnable gym, not paper-reported numbers. Paper-reported full-model references are listed separately in the reference-only experiments.",
-      "weight": 0.4,
-      "primary_metric": "relative_mse",
+    "qwen3_0p6b_w4g128": {
+      "description": "4-bit weight-only post-training quantization (W4A16, asymmetric integer codes, one scale and integer zero point per 128 consecutive input channels of each output channel) of every linear layer in all 28 decoder layers of Qwen3-0.6B-Base, with an optional lightweight online input transform. Quality is the language-modeling perplexity of the quantized model on held-out WikiText-2 and C4 text; the constraint side is the 4-bit format itself (enforced: invalid submissions fail) and the online transform cost (scored).",
+      "notes": "Scaled version of the paper's Table 1 setting. Model: Qwen3-0.6B-Base (the paper's smallest Qwen3 is 1.7B). Context 2048 tokens (paper: 8192 for Qwen3), 8 WikiText-2 test + 8 C4 validation windows (paper: full splits). Calibration pool fixed at 128 x 2048 tokens (WikiText-2 / C4 / RedPajama) + 64 Pile validation sequences, the paper's Table 6 small-pool setting (main setting: 2048 samples). 'results' below are this gym's reference run on the hidden test; the paper's own numbers are under '_paper_results' and are not on this scale.",
+      "weight": 1.0,
+      "primary_metric": "wikitext2_log_ppl",
       "metrics": {
-        "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized output reconstruction error on the benchmark target."},
-        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Signal-to-noise ratio of quantized outputs against full-precision outputs."},
-        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5, "description": "Normalized transformed-weight reconstruction error after quantization."},
-        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2, "description": "Largest per-channel transformed weight magnitude, penalizing unresolved outlier channels."},
-        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2, "description": "Transform parameter count as a fraction of a full dense rotation parameterization."},
-        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05, "description": "Number of active pairwise rotations, penalizing dense or over-enumerated transforms."}
+        "wikitext2_log_ppl": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Natural log of WikiText-2 perplexity (mean next-token negative log-likelihood in nats) of the quantized model on the held-out windows. Worst value ln(151936) for a failed run."
+        },
+        "c4_log_ppl": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Natural log of C4 perplexity of the quantized model on the held-out windows. Worst value ln(151936) for a failed run."
+        },
+        "rotations_per_channel": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Online transform cost: number of pairwise (Givens) rotations applied to each input channel at inference, averaged over all quantized linear layers. 0 for no transform; at most 8 (the format's limit of 8 independent rotation stages). Worst value 8."
+        },
+        "wikitext2_ppl": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "exp(wikitext2_log_ppl), reported for readability only (not scored)."
+        },
+        "c4_ppl": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "exp(c4_log_ppl), reported for readability only (not scored)."
+        }
       },
       "results": {
-        "rtn": {
-          "type": "baseline",
-          "relative_mse": 0.035,
-          "output_snr_db": 14.5,
-          "weight_relative_mse": 0.035,
-          "max_channel_abs": 8.0,
-          "full_rotation_param_ratio": 0.0,
-          "valid_pairs": 0.0
-        },
-        "scaling_only": {
-          "type": "baseline",
-          "relative_mse": 0.030,
-          "output_snr_db": 15.2,
-          "weight_relative_mse": 0.030,
-          "max_channel_abs": 7.0,
-          "full_rotation_param_ratio": 0.03,
-          "valid_pairs": 0.0
-        },
-        "paroquant": {
-          "type": "proposed",
-          "relative_mse": 0.020,
-          "output_snr_db": 17.0,
-          "weight_relative_mse": 0.020,
-          "max_channel_abs": 6.0,
-          "full_rotation_param_ratio": 0.16,
-          "valid_pairs": 512.0
-        }
-      }
-    },
-    "outlier_linear_g64_seed1": {
-      "description": "Second independent-seed transform-error target on the same outlier-heavy linear-layer protocol. This checks that the quantization-error improvement is not a single random-seed accident.",
-      "notes": "These values are small-scale synthetic target anchors for the runnable gym, not paper-reported numbers. Paper-reported full-model references are listed separately in the reference-only experiments.",
-      "weight": 0.25,
-      "primary_metric": "relative_mse",
-      "metrics": {
-        "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized output reconstruction error on the independent-seed benchmark target."},
-        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Signal-to-noise ratio of quantized outputs against full-precision outputs."},
-        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5, "description": "Normalized transformed-weight reconstruction error after quantization."},
-        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2, "description": "Largest per-channel transformed weight magnitude, penalizing unresolved outlier channels."},
-        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2, "description": "Transform parameter count as a fraction of a full dense rotation parameterization."},
-        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05, "description": "Number of active pairwise rotations, penalizing dense or over-enumerated transforms."}
+        "full_precision": {"type": "baseline", "wikitext2_log_ppl": 0.0, "c4_log_ppl": 0.0, "rotations_per_channel": 0.0, "wikitext2_ppl": 0.0, "c4_ppl": 0.0},
+        "rtn": {"type": "baseline", "wikitext2_log_ppl": 0.0, "c4_log_ppl": 0.0, "rotations_per_channel": 0.0, "wikitext2_ppl": 0.0, "c4_ppl": 0.0},
+        "scaling_only": {"type": "baseline", "wikitext2_log_ppl": 0.0, "c4_log_ppl": 0.0, "rotations_per_channel": 0.0, "wikitext2_ppl": 0.0, "c4_ppl": 0.0},
+        "paroquant": {"type": "proposed", "wikitext2_log_ppl": 0.0, "c4_log_ppl": 0.0, "rotations_per_channel": 0.0, "wikitext2_ppl": 0.0, "c4_ppl": 0.0}
       },
-      "results": {
-        "rtn": {
-          "type": "baseline",
-          "relative_mse": 0.035,
-          "output_snr_db": 14.5,
-          "weight_relative_mse": 0.035,
-          "max_channel_abs": 8.0,
-          "full_rotation_param_ratio": 0.0,
-          "valid_pairs": 0.0
-        },
-        "scaling_only": {
-          "type": "baseline",
-          "relative_mse": 0.030,
-          "output_snr_db": 15.2,
-          "weight_relative_mse": 0.030,
-          "max_channel_abs": 7.0,
-          "full_rotation_param_ratio": 0.03,
-          "valid_pairs": 0.0
-        },
-        "paroquant": {
-          "type": "proposed",
-          "relative_mse": 0.020,
-          "output_snr_db": 17.0,
-          "weight_relative_mse": 0.020,
-          "max_channel_abs": 6.0,
-          "full_rotation_param_ratio": 0.16,
-          "valid_pairs": 512.0
-        }
+      "_paper_results": {
+        "_source": "Table 1: W4A16, group 128, perplexity at context 8192, Qwen3-1.7B base (the smallest model in the paper). Not on this gym's scale (different model size, context and window count).",
+        "fp16": {"wikitext2_ppl": 8.32, "c4_ppl": 8.62},
+        "awq": {"wikitext2_ppl": 8.80, "c4_ppl": 9.01},
+        "efficientqat": {"wikitext2_ppl": 8.60, "c4_ppl": 8.84},
+        "qtip": {"wikitext2_ppl": 8.46, "c4_ppl": 8.73},
+        "paroquant": {"wikitext2_ppl": 8.44, "c4_ppl": 8.74},
+        "_table5_llama3_8b_c4_ppl": {"_note": "Ablation (S: channel-wise scaling, IR: independent rotation).", "none_without_stage2": 7.56, "S_without_stage2": 7.40, "8IR_without_stage2": 7.50, "8IR_S_without_stage2": 7.35, "none_with_stage2": 7.42, "S_with_stage2": 7.41, "8IR_with_stage2": 7.40, "8IR_S_with_stage2": 7.27},
+        "_table6_llama3_8b_c4_ppl": {"samples128_K8": 7.30, "samples512_K8": 7.27, "samples2048_K0": 7.41, "samples2048_K2": 7.28, "samples2048_K4": 7.27, "samples2048_K8": 7.27, "samples2048_redpajama_only_K8": 7.27}
       }
-    },
-    "outlier_decoder_layerwise": {
-      "description": "Small-scale layer-wise target on a two-layer outlier-heavy synthetic decoder stack. The target checks whether quantizing components in downstream order preserves final-output quality under compact transform overhead.",
-      "notes": "These values are small-scale synthetic target anchors for the runnable gym, not paper-reported numbers. Paper-reported full-model references are listed separately in the reference-only experiments.",
-      "weight": 0.25,
-      "primary_metric": "relative_mse",
-      "metrics": {
-        "relative_mse": {"higher_is_better": false, "coefficient": -1.0, "description": "Normalized final-output reconstruction error for the compact layer-wise target."},
-        "output_snr_db": {"higher_is_better": true, "coefficient": 0.5, "description": "Signal-to-noise ratio of quantized final outputs against full-precision final outputs."},
-        "weight_relative_mse": {"higher_is_better": false, "coefficient": -0.5, "description": "Mean normalized transformed-weight reconstruction error across the layer-wise stack."},
-        "max_channel_abs": {"higher_is_better": false, "coefficient": -0.2, "description": "Largest transformed channel magnitude across the stack, penalizing unresolved outlier channels."},
-        "full_rotation_param_ratio": {"higher_is_better": false, "coefficient": -0.2, "description": "Average transform parameter count as a fraction of full dense rotations."},
-        "valid_pairs": {"higher_is_better": false, "coefficient": -0.05, "description": "Total active pairwise rotations across the layer-wise stack."}
-      },
-      "results": {
-        "rtn": {
-          "type": "baseline",
-          "relative_mse": 0.075,
-          "output_snr_db": 11.2,
-          "weight_relative_mse": 0.080,
-          "max_channel_abs": 8.0,
-          "full_rotation_param_ratio": 0.0,
-          "valid_pairs": 0.0
-        },
-        "scaling_only": {
-          "type": "baseline",
-          "relative_mse": 0.040,
-          "output_snr_db": 14.0,
-          "weight_relative_mse": 0.025,
-          "max_channel_abs": 10.0,
-          "full_rotation_param_ratio": 0.03,
-          "valid_pairs": 0.0
-        },
-        "paroquant": {
-          "type": "proposed",
-          "relative_mse": 0.020,
-          "output_snr_db": 17.0,
-          "weight_relative_mse": 0.020,
-          "max_channel_abs": 9.0,
-          "full_rotation_param_ratio": 0.16,
-          "valid_pairs": 1024.0
-        }
-      }
-    },
+    }
+  },
+  "_paper_reported": {
+    "_note": "Paper-reported full-LLM results that this gym does not run. Kept unchanged from earlier iterations; not scored.",
     "paper_qwen3_1p7b_perplexity_efficiency": {
-      "description": "Paper-reported W4A16 Qwen3-1.7B perplexity and decoding-efficiency reference from Table 1 and Table 4. This is a reference-only target until the full LLM benchmark is run.",
-      "weight": 0.05,
-      "primary_metric": "wikitext2_ppl",
-      "metrics": {
-        "wikitext2_ppl": {"higher_is_better": false, "coefficient": -1.0, "description": "WikiText2 perplexity from Table 1."},
-        "c4_ppl": {"higher_is_better": false, "coefficient": -1.0, "description": "C4 perplexity from Table 1."},
-        "speedup_vs_fp16": {"higher_is_better": true, "coefficient": 0.0, "description": "Batch-1 decoding speedup over FP16 from Table 4. This is retained as paper context only and is not scored because wall-clock throughput is hardware-dependent."}
-      },
-      "results": {
-        "fp16": {
-          "type": "baseline",
-          "wikitext2_ppl": 8.32,
-          "c4_ppl": 8.62,
-          "speedup_vs_fp16": 1.0
-        },
-        "awq": {
-          "type": "baseline",
-          "wikitext2_ppl": 8.80,
-          "c4_ppl": 9.01,
-          "speedup_vs_fp16": 1.9
-        },
-        "qtip": {
-          "type": "baseline",
-          "wikitext2_ppl": 8.46,
-          "c4_ppl": 8.73,
-          "speedup_vs_fp16": 1.2
-        },
-        "paroquant": {
-          "type": "proposed",
-          "wikitext2_ppl": 8.44,
-          "c4_ppl": 8.74,
-          "speedup_vs_fp16": 1.6
-        }
-      }
+      "description": "Paper-reported W4A16 Qwen3-1.7B perplexity (Table 1) and batch-1 decoding speedup over FP16 (Table 4, RTX A6000). Throughput is hardware-dependent and never scored.",
+      "fp16": {"wikitext2_ppl": 8.32, "c4_ppl": 8.62, "speedup_vs_fp16": 1.0},
+      "awq": {"wikitext2_ppl": 8.80, "c4_ppl": 9.01, "speedup_vs_fp16": 1.9},
+      "qtip": {"wikitext2_ppl": 8.46, "c4_ppl": 8.73, "speedup_vs_fp16": 1.2},
+      "paroquant": {"wikitext2_ppl": 8.44, "c4_ppl": 8.74, "speedup_vs_fp16": 1.6}
     },
     "paper_reasoning_average_accuracy": {
-      "description": "Paper-reported average zero-shot reasoning accuracy across Table 2's MMLU-Pro, GPQA Diamond, AIME-24, and AIME-25 settings.",
-      "weight": 0.05,
-      "primary_metric": "avg_accuracy",
-      "metrics": {
-        "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Average accuracy across all Table 2 reasoning cells."},
-        "accuracy_drop_vs_fp16": {"higher_is_better": false, "coefficient": -0.5, "description": "Absolute average accuracy drop relative to the FP16 row."}
-      },
-      "results": {
-        "fp16": {
-          "type": "baseline",
-          "avg_accuracy": 62.8,
-          "accuracy_drop_vs_fp16": 0.0
-        },
-        "awq": {
-          "type": "baseline",
-          "avg_accuracy": 59.5,
-          "accuracy_drop_vs_fp16": 3.3
-        },
-        "efficientqat": {
-          "type": "baseline",
-          "avg_accuracy": 55.6,
-          "accuracy_drop_vs_fp16": 7.2
-        },
-        "qtip": {
-          "type": "baseline",
-          "avg_accuracy": 61.0,
-          "accuracy_drop_vs_fp16": 1.8
-        },
-        "paroquant": {
-          "type": "proposed",
-          "avg_accuracy": 61.9,
-          "accuracy_drop_vs_fp16": 0.9
-        }
-      }
+      "description": "Paper-reported average zero-shot reasoning accuracy across Table 2 (MMLU-Pro, GPQA Diamond, AIME-24, AIME-25).",
+      "fp16": {"avg_accuracy": 62.8, "accuracy_drop_vs_fp16": 0.0},
+      "awq": {"avg_accuracy": 59.5, "accuracy_drop_vs_fp16": 3.3},
+      "efficientqat": {"avg_accuracy": 55.6, "accuracy_drop_vs_fp16": 7.2},
+      "qtip": {"avg_accuracy": 61.0, "accuracy_drop_vs_fp16": 1.8},
+      "paroquant": {"avg_accuracy": 61.9, "accuracy_drop_vs_fp16": 0.9}
     }
   }
 }

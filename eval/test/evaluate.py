@@ -1,412 +1,415 @@
+"""Hidden-test evaluator: perplexity of 4-bit quantized Qwen3-0.6B-Base submissions.
+
+Self-contained on purpose: it imports nothing from data/, method/ or eval/train/.
+Everything on the far side of the comparison is fixed here: the model checksum and
+architecture, the held-out token windows (test_windows.json), the quantization
+format and its limits, the eval-owned baselines (full precision, RTN) and the
+worst values a failed submission receives.
+
+Usage (no arguments scores every method on disk):
+    python eval/test/evaluate.py
+Each directory ``checkpoints/<method>/`` holding ``quantized_model.pt`` is one method.
+"""
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
-import random
+import os
+import struct
 import sys
-from dataclasses import dataclass
+import time
+import traceback
 from pathlib import Path
 
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
 
-if __package__ in (None, ""):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-
-from data.synthetic_paroquant import make_outlier_weight
-
-
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
 SLICE = "test"
-INPUT_SEED_OFFSET = 30_000
+WINDOWS_PATH = HERE / "test_windows.json"
+DEFAULT_OUTPUT = ROOT / "scoring" / "scores_test.json"
+DEFAULT_METHODS_ROOT = ROOT / "checkpoints"
+MODEL_PATH = ROOT / "data" / "downloads" / "qwen3-0.6b-base" / "model.safetensors"
+MODEL_SHA256 = "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+EXPERIMENT = "qwen3_0p6b_w4g128"
+SUBMISSION_FILE = "quantized_model.pt"
+RESERVED = ("full_precision", "rtn")
 
-DEFAULT_SUITE = (
-    ("outlier_linear_g64", Path("paroquant_seed0")),
-    ("outlier_linear_g64_seed1", Path("paroquant_seed1_g64")),
-    ("outlier_decoder_layerwise", Path("paroquant_layerwise")),
-)
-
-METRICS = (
-    "relative_mse",
-    "output_snr_db",
-    "weight_relative_mse",
-    "max_channel_abs",
-    "full_rotation_param_ratio",
-    "valid_pairs",
-)
-
-REQUIRED_CONFIG = {
-    "bits": 4,
-    "group_size": 64,
-    "in_features": 128,
-    "out_features": 128,
+# Fixed Qwen3-0.6B-Base architecture (not read from the workspace copy of config.json).
+CFG = {
+    "hidden_size": 1024,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "intermediate_size": 3072,
+    "rms_norm_eps": 1e-6,
+    "rope_theta": 1_000_000.0,
+    "vocab_size": 151936,
 }
+LINEAR_NAMES = (
+    "self_attn.q_proj",
+    "self_attn.k_proj",
+    "self_attn.v_proj",
+    "self_attn.o_proj",
+    "mlp.gate_proj",
+    "mlp.up_proj",
+    "mlp.down_proj",
+)
+
+# Quantization contract.
+BITS = 4
+QMAX = 2**BITS - 1
+GROUP = 128
+MAX_ROTATION_STAGES = 8
+
+WORST_LOG_PPL = math.log(CFG["vocab_size"])  # uniform prediction over the vocabulary
+WORST = {
+    "wikitext2_log_ppl": WORST_LOG_PPL,
+    "c4_log_ppl": WORST_LOG_PPL,
+    "wikitext2_ppl": float(CFG["vocab_size"]),
+    "c4_ppl": float(CFG["vocab_size"]),
+    "rotations_per_channel": float(MAX_ROTATION_STAGES),
+}
+METRICS = tuple(WORST)
 
 
-@dataclass
-class BenchmarkConfig:
-    experiment: str
-    seed: int
-    in_features: int
-    out_features: int
-    group_size: int
-    bits: int
-    rotations: int
-    pairs_per_rotation: int
-    train_samples: int
-    test_samples: int
+# ----------------------------------------------------------------------------- model
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 24), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def _outlier_channels(in_features: int) -> torch.Tensor:
-    base = torch.tensor([3, 17, 44, 65, 91, 118])
-    return base[base < in_features]
+def load_model(device: torch.device) -> dict[str, torch.Tensor]:
+    digest = _sha256(MODEL_PATH)
+    if digest != MODEL_SHA256:
+        raise RuntimeError(f"model checksum mismatch: {digest}")
+    dtypes = {"BF16": torch.bfloat16, "F16": torch.float16, "F32": torch.float32}
+    with open(MODEL_PATH, "rb") as f:
+        n = struct.unpack("<Q", f.read(8))[0]
+        header = json.loads(f.read(n))
+        data = bytearray(MODEL_PATH.stat().st_size - 8 - n)
+        f.readinto(data)
+    sd = {}
+    for name, meta in header.items():
+        if name == "__metadata__":
+            continue
+        dt = dtypes[meta["dtype"]]
+        a, b = meta["data_offsets"]
+        sd[name] = torch.frombuffer(data, dtype=dt, count=(b - a) // dt.itemsize, offset=a).reshape(meta["shape"]).to(device, torch.float32)
+    del data
+    sd.setdefault("lm_head.weight", sd["model.embed_tokens.weight"])
+    return sd
 
 
-def round_ste(x: torch.Tensor) -> torch.Tensor:
-    return (torch.round(x) - x).detach() + x
+def _rms(x, w):
+    return w * (x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + CFG["rms_norm_eps"]))
 
 
-def select_independent_pairs(group_size: int, rotations: int, pairs_per_rotation: int, seed: int) -> torch.Tensor:
-    rng = random.Random(seed)
-    all_pairs = [(i, j) for i in range(group_size) for j in range(i + 1, group_size)]
-    rng.shuffle(all_pairs)
-    available = torch.ones(group_size, group_size, dtype=torch.bool)
-    available.fill_diagonal_(False)
-    selected: list[list[tuple[int, int]]] = []
-
-    for _ in range(rotations):
-        rot_available = available.clone()
-        rot_pairs: list[tuple[int, int]] = []
-        for i, j in all_pairs:
-            if len(rot_pairs) == pairs_per_rotation:
-                break
-            if not bool(rot_available[i, j]):
-                continue
-            rot_pairs.append((i, j))
-            rot_available[i, :] = False
-            rot_available[:, i] = False
-            rot_available[j, :] = False
-            rot_available[:, j] = False
-            available[i, j] = False
-            available[j, i] = False
-        selected.append(rot_pairs)
-
-    max_pairs = max(len(p) for p in selected)
-    pair_tensor = torch.full((rotations, max_pairs, 2), -1, dtype=torch.long)
-    for r, pairs in enumerate(selected):
-        for p, (i, j) in enumerate(pairs):
-            pair_tensor[r, p, 0] = i
-            pair_tensor[r, p, 1] = j
-    return pair_tensor
+def _rot_half(x):
+    h = x.shape[-1] // 2
+    return torch.cat((-x[..., h:], x[..., :h]), dim=-1)
 
 
-def initialize_qparams(weight: torch.Tensor, bits: int, group_size: int) -> tuple[torch.Tensor, torch.Tensor]:
-    groups = weight.reshape(weight.shape[0] // group_size, group_size, weight.shape[1])
-    w_min = groups.amin(dim=(1, 2))
-    w_max = groups.amax(dim=(1, 2))
-    qmax = 2**bits - 1
-    scale = (w_max - w_min).clamp_min(1e-6) / qmax
-    zero = torch.round(-w_min / scale).clamp(0, qmax)
-    return scale, zero
+@torch.no_grad()
+def window_nll(tokens: torch.Tensor, sd: dict, weights: dict) -> torch.Tensor:
+    """Summed next-token NLL (nats) per window; ``weights[(layer, name)]`` are the linear weights."""
+    dev = sd["model.embed_tokens.weight"].device
+    tokens = tokens.to(dev)
+    bsz, seq = tokens.shape
+    nh, nkv, hd = CFG["num_attention_heads"], CFG["num_key_value_heads"], CFG["head_dim"]
+    inv = 1.0 / (CFG["rope_theta"] ** (torch.arange(0, hd, 2, device=dev, dtype=torch.float32) / hd))
+    fr = torch.outer(torch.arange(seq, device=dev, dtype=torch.float32), inv)
+    emb = torch.cat((fr, fr), -1)
+    cos, sin = emb.cos(), emb.sin()
+    h = sd["model.embed_tokens.weight"][tokens]
+    for l in range(CFG["num_hidden_layers"]):
+        p = f"model.layers.{l}."
+        x = _rms(h, sd[p + "input_layernorm.weight"])
+        q = F.linear(x, weights[(l, "self_attn.q_proj")]).view(bsz, seq, nh, hd)
+        k = F.linear(x, weights[(l, "self_attn.k_proj")]).view(bsz, seq, nkv, hd)
+        v = F.linear(x, weights[(l, "self_attn.v_proj")]).view(bsz, seq, nkv, hd)
+        q = _rms(q, sd[p + "self_attn.q_norm.weight"]).transpose(1, 2)
+        k = _rms(k, sd[p + "self_attn.k_norm.weight"]).transpose(1, 2)
+        v = v.transpose(1, 2)
+        q = q * cos + _rot_half(q) * sin
+        k = k * cos + _rot_half(k) * sin
+        k = k.repeat_interleave(nh // nkv, dim=1)
+        v = v.repeat_interleave(nh // nkv, dim=1)
+        a = F.scaled_dot_product_attention(q, k, v, is_causal=True).transpose(1, 2).reshape(bsz, seq, nh * hd)
+        h = h + F.linear(a, weights[(l, "self_attn.o_proj")])
+        x = _rms(h, sd[p + "post_attention_layernorm.weight"])
+        g = F.linear(x, weights[(l, "mlp.gate_proj")])
+        u = F.linear(x, weights[(l, "mlp.up_proj")])
+        h = h + F.linear(F.silu(g) * u, weights[(l, "mlp.down_proj")])
+    h = _rms(h, sd["model.norm.weight"])[:, :-1]
+    tgt = tokens[:, 1:]
+    total = torch.zeros(bsz, dtype=torch.float64, device=dev)
+    for s in range(0, seq - 1, 256):
+        lp = torch.log_softmax(F.linear(h[:, s : s + 256], sd["lm_head.weight"]), dim=-1)
+        total += -lp.gather(-1, tgt[:, s : s + 256, None]).squeeze(-1).double().sum(1)
+    return total.cpu()
 
 
-def fake_quantize_groupwise(weight: torch.Tensor, scale: torch.Tensor, zero: torch.Tensor, bits: int, group_size: int) -> torch.Tensor:
-    qmax = 2**bits - 1
-    groups = weight.reshape(weight.shape[0] // group_size, group_size, weight.shape[1])
-    s = scale.view(-1, 1, 1).clamp_min(1e-8)
-    z = zero.view(-1, 1, 1)
-    q = torch.clamp(round_ste(groups / s + z), 0, qmax)
-    return ((q - z) * s).reshape_as(weight)
-
-
-def apply_forward_transform(weight: torch.Tensor, log_alpha: torch.Tensor, theta: torch.Tensor, pairs: torch.Tensor) -> torch.Tensor:
-    group_count, group_size = log_alpha.shape
-    out_features = weight.shape[1]
-    w = weight.reshape(group_count, group_size, out_features)
-    w = w * torch.exp(log_alpha).unsqueeze(-1)
-    for r in range(pairs.shape[1]):
-        rot_pairs = pairs[:, r]
-        rot_theta = theta[:, r]
-        for p in range(pairs.shape[2]):
-            ij = rot_pairs[:, p]
-            valid = ij[:, 0] >= 0
-            if not bool(valid.any()):
-                continue
-            g_idx = torch.arange(group_count, device=weight.device)[valid]
-            i = ij[valid, 0]
-            j = ij[valid, 1]
-            c = torch.cos(rot_theta[valid, p]).view(-1, 1)
-            s = torch.sin(rot_theta[valid, p]).view(-1, 1)
-            wi = w[g_idx, i, :].clone()
-            wj = w[g_idx, j, :].clone()
-            w[g_idx, i, :] = c * wi - s * wj
-            w[g_idx, j, :] = s * wi + c * wj
-    return w.reshape_as(weight)
-
-
-def apply_inverse_transform(x: torch.Tensor, log_alpha: torch.Tensor, theta: torch.Tensor, pairs: torch.Tensor) -> torch.Tensor:
-    original_shape = x.shape
-    group_count, group_size = log_alpha.shape
-    y = x.reshape(-1, group_count, group_size)
-    y = y / torch.exp(log_alpha).unsqueeze(0).clamp_min(1e-8)
-    for r in range(pairs.shape[1]):
-        rot_pairs = pairs[:, r]
-        rot_theta = theta[:, r]
-        for p in range(pairs.shape[2]):
-            ij = rot_pairs[:, p]
-            valid = ij[:, 0] >= 0
-            if not bool(valid.any()):
-                continue
-            g_idx = torch.arange(group_count, device=x.device)[valid]
-            i = ij[valid, 0]
-            j = ij[valid, 1]
-            c = torch.cos(rot_theta[valid, p]).view(1, -1)
-            s = torch.sin(rot_theta[valid, p]).view(1, -1)
-            yi = y[:, g_idx, i].clone()
-            yj = y[:, g_idx, j].clone()
-            y[:, g_idx, i] = c * yi - s * yj
-            y[:, g_idx, j] = s * yi + c * yj
-    return y.reshape(original_shape)
-
-
-class ParoQuantLinear(nn.Module):
-    def __init__(
-        self,
-        weight: torch.Tensor,
-        bits: int,
-        group_size: int,
-        rotations: int,
-        pairs_per_rotation: int,
-        seed: int,
-        enable_rotation: bool,
-        enable_scaling: bool,
-    ) -> None:
-        super().__init__()
-        self.bits = bits
-        self.group_size = group_size
-        self.group_count = weight.shape[0] // group_size
-        self.enable_rotation = enable_rotation
-        self.enable_scaling = enable_scaling
-        self.weight = nn.Parameter(weight.clone())
-        scale, zero = initialize_qparams(weight, bits, group_size)
-        self.log_scale = nn.Parameter(scale.log())
-        self.zero = nn.Parameter(zero.clone())
-        self.log_alpha = nn.Parameter(torch.zeros(self.group_count, group_size))
-        pair_blocks = [select_independent_pairs(group_size, rotations, pairs_per_rotation, seed + g) for g in range(self.group_count)]
-        max_pairs = max(p.shape[1] for p in pair_blocks)
-        pairs = torch.full((self.group_count, rotations, max_pairs, 2), -1, dtype=torch.long)
-        for g, block in enumerate(pair_blocks):
-            pairs[g, :, : block.shape[1], :] = block
-        self.register_buffer("pairs", pairs)
-        self.theta = nn.Parameter(torch.zeros(self.group_count, rotations, max_pairs))
-
-    def transformed_weight(self) -> torch.Tensor:
-        alpha = self.log_alpha if self.enable_scaling else torch.zeros_like(self.log_alpha)
-        theta = self.theta if self.enable_rotation else torch.zeros_like(self.theta)
-        return apply_forward_transform(self.weight, alpha, theta, self.pairs)
-
-    def quantized_transformed_weight(self) -> torch.Tensor:
-        return fake_quantize_groupwise(self.transformed_weight(), torch.exp(self.log_scale), self.zero, self.bits, self.group_size)
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        alpha = self.log_alpha if self.enable_scaling else torch.zeros_like(self.log_alpha)
-        theta = self.theta if self.enable_rotation else torch.zeros_like(self.theta)
-        return apply_inverse_transform(x, alpha, theta, self.pairs) @ self.quantized_transformed_weight()
-
-    def constraint_metrics(self) -> dict[str, float]:
-        valid_pairs = (self.pairs[..., 0] >= 0).sum().item() if self.enable_rotation else 0
-        full_rotation_params = self.group_count * self.group_size * (self.group_size - 1) / 2
-        transform_params = valid_pairs
-        if self.enable_scaling:
-            transform_params += self.group_count * self.group_size
-        return {
-            "full_rotation_param_ratio": float(transform_params / full_rotation_params),
-            "valid_pairs": float(valid_pairs),
-        }
-
-
-def _load_existing_scores(path: Path, append: bool) -> dict:
-    if append and path.exists():
-        scores = json.loads(path.read_text())
-        scores.setdefault("experiments", {})
-        return scores
-    return {"slice": SLICE, "input_seed_offset": INPUT_SEED_OFFSET, "experiments": {}}
-
-
-def _cfg_from_payload(input_path: Path, payload: dict) -> BenchmarkConfig:
-    raw = payload.get("config")
-    if not isinstance(raw, dict):
-        raise ValueError(f"{input_path} does not contain a config object")
-    mismatches = []
-    for key, expected in REQUIRED_CONFIG.items():
-        observed = raw.get(key)
-        if observed != expected:
-            mismatches.append(f"{key}={observed!r} (expected {expected!r})")
-    if mismatches:
-        raise ValueError(f"{input_path} has incompatible benchmark config: {', '.join(mismatches)}")
-    return BenchmarkConfig(
-        experiment=str(raw.get("experiment", "outlier_linear_g64")),
-        seed=int(raw["seed"]),
-        in_features=int(raw["in_features"]),
-        out_features=int(raw["out_features"]),
-        group_size=int(raw["group_size"]),
-        bits=int(raw["bits"]),
-        rotations=int(raw["rotations"]),
-        pairs_per_rotation=int(raw["pairs_per_rotation"]),
-        train_samples=int(raw.get("train_samples", 512)),
-        test_samples=int(raw.get("test_samples", 512)),
-    )
-
-
-def _variant_settings(variant: str, cfg: BenchmarkConfig) -> tuple[int, bool, bool]:
-    if variant == "rtn":
-        return 1, False, False
-    if variant == "scaling_only":
-        return 1, False, True
-    if variant == "paroquant":
-        return cfg.rotations, True, True
-    raise ValueError(f"unknown checkpoint variant: {variant}")
-
-
-def _linear_inputs(cfg: BenchmarkConfig) -> tuple[torch.Tensor, torch.Tensor]:
-    weight = make_outlier_weight(cfg.in_features, cfg.out_features, cfg.seed)
-    gen = torch.Generator().manual_seed(cfg.seed + INPUT_SEED_OFFSET)
-    x = torch.randn(cfg.test_samples, cfg.in_features, generator=gen)
-    x[:, _outlier_channels(cfg.in_features)] *= 1.3
-    return weight, x
-
-
-def _layerwise_inputs(cfg: BenchmarkConfig) -> tuple[list[torch.Tensor], torch.Tensor]:
-    weights = [
-        make_outlier_weight(cfg.in_features, cfg.out_features, cfg.seed + 101),
-        make_outlier_weight(cfg.out_features, cfg.out_features, cfg.seed + 202, scale=0.75),
-    ]
-    gen = torch.Generator().manual_seed(cfg.seed + 10_000 + INPUT_SEED_OFFSET)
-    x = torch.randn(cfg.test_samples, cfg.in_features, generator=gen)
-    x[:, _outlier_channels(cfg.in_features)] *= 1.2
-    return weights, x
-
-
-def relative_mse(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
-    return F.mse_loss(pred, target) / target.pow(2).mean().clamp_min(1e-8)
-
-
-def _score_linear(ckpt_path: Path, cfg: BenchmarkConfig, variant: str) -> dict[str, float]:
-    weight, x = _linear_inputs(cfg)
-    rotations, enable_rotation, enable_scaling = _variant_settings(variant, cfg)
-    model = ParoQuantLinear(weight, cfg.bits, cfg.group_size, rotations, cfg.pairs_per_rotation, cfg.seed, enable_rotation, enable_scaling)
-    ckpt = torch.load(ckpt_path, map_location="cpu")
-    model.load_state_dict(ckpt["state_dict"])
-    model.eval()
-    with torch.no_grad():
-        target = x @ weight
-        pred = model(x)
-        transformed = model.transformed_weight()
-        qtw = model.quantized_transformed_weight()
-        channel_max = transformed.reshape(model.group_count, model.group_size, -1).abs().amax(dim=(0, 2))
-        out = {
-            "relative_mse": float(relative_mse(pred, target).item()),
-            "output_snr_db": float((10 * torch.log10(target.pow(2).mean() / F.mse_loss(pred, target).clamp_min(1e-12))).item()),
-            "weight_relative_mse": float(relative_mse(qtw, transformed).item()),
-            "max_channel_abs": float(channel_max.max().item()),
-        }
-        out.update(model.constraint_metrics())
-        return out
-
-
-def _score_layerwise(ckpt_path: Path, cfg: BenchmarkConfig, variant: str) -> dict[str, float]:
-    weights, x = _layerwise_inputs(cfg)
-    ckpt = torch.load(ckpt_path, map_location="cpu")
-    models = []
-    for idx, weight in enumerate(weights):
-        rotations, enable_rotation, enable_scaling = _variant_settings(variant, cfg)
-        layer_seed = cfg.seed + 1009 * (idx + 1)
-        model = ParoQuantLinear(weight, cfg.bits, cfg.group_size, rotations, cfg.pairs_per_rotation, layer_seed, enable_rotation, enable_scaling)
-        model.load_state_dict(ckpt["state_dicts"][idx])
-        model.eval()
-        models.append(model)
-    with torch.no_grad():
-        target = x
-        for weight in weights:
-            target = target @ weight
-        pred = x
-        weight_errors = []
-        max_channel_abs = []
-        valid_pairs = 0.0
-        ratios = []
-        for model in models:
-            pred = model(pred)
-            transformed = model.transformed_weight()
-            qtw = model.quantized_transformed_weight()
-            weight_errors.append(relative_mse(qtw, transformed))
-            max_channel_abs.append(transformed.reshape(model.group_count, model.group_size, -1).abs().amax(dim=(0, 2)).max())
-            constraints = model.constraint_metrics()
-            valid_pairs += constraints["valid_pairs"]
-            ratios.append(constraints["full_rotation_param_ratio"])
-        return {
-            "relative_mse": float(relative_mse(pred, target).item()),
-            "output_snr_db": float((10 * torch.log10(target.pow(2).mean() / F.mse_loss(pred, target).clamp_min(1e-12))).item()),
-            "weight_relative_mse": float(torch.stack(weight_errors).mean().item()),
-            "max_channel_abs": float(torch.stack(max_channel_abs).max().item()),
-            "full_rotation_param_ratio": float(sum(ratios) / len(ratios)),
-            "valid_pairs": float(valid_pairs),
-        }
-
-
-def _score_checkpoint_dir(checkpoint_dir: Path) -> tuple[BenchmarkConfig, dict[str, dict[str, float]]]:
-    metrics_path = checkpoint_dir / "metrics.json"
-    if not metrics_path.exists():
-        raise FileNotFoundError(f"missing metrics config: {metrics_path}")
-    cfg = _cfg_from_payload(metrics_path, json.loads(metrics_path.read_text()))
-    results: dict[str, dict[str, float]] = {}
-    for ckpt_path in sorted(checkpoint_dir.glob("*.pt")):
-        variant = ckpt_path.stem
-        if cfg.experiment == "outlier_decoder_layerwise":
-            results[variant] = _score_layerwise(ckpt_path, cfg, variant)
-        else:
-            results[variant] = _score_linear(ckpt_path, cfg, variant)
-        missing = [metric for metric in METRICS if metric not in results[variant]]
-        if missing:
-            raise KeyError(f"{ckpt_path}:{variant} missing metrics: {', '.join(missing)}")
-    if not results:
-        raise ValueError(f"{checkpoint_dir} did not contain any .pt checkpoints")
-    return cfg, results
-
-
-def _write_experiment(scores: dict, experiment: str, checkpoint_dir: Path) -> None:
-    cfg, results = _score_checkpoint_dir(checkpoint_dir)
-    scores["experiments"][experiment] = {
-        "slice": SLICE,
-        "source_checkpoint_dir": str(checkpoint_dir),
-        "input_seed_offset": INPUT_SEED_OFFSET,
-        "artifact_config": {key: getattr(cfg, key) for key in sorted(REQUIRED_CONFIG)},
-        "results": results,
+# ------------------------------------------------------------------- submission checks
+def _fp_shapes() -> dict[str, tuple[int, int]]:
+    d, i = CFG["hidden_size"], CFG["intermediate_size"]
+    qd = CFG["num_attention_heads"] * CFG["head_dim"]
+    kd = CFG["num_key_value_heads"] * CFG["head_dim"]
+    per = {
+        "self_attn.q_proj": (qd, d),
+        "self_attn.k_proj": (kd, d),
+        "self_attn.v_proj": (kd, d),
+        "self_attn.o_proj": (d, qd),
+        "mlp.gate_proj": (i, d),
+        "mlp.up_proj": (i, d),
+        "mlp.down_proj": (d, i),
     }
+    return {f"layers.{l}.{n}": per[n] for l in range(CFG["num_hidden_layers"]) for n in LINEAR_NAMES}
+
+
+def _tensor(entry: dict, field: str, key: str) -> torch.Tensor:
+    t = entry.get(field)
+    if not isinstance(t, torch.Tensor):
+        raise ValueError(f"{key}.{field}: missing or not a tensor")
+    return t
+
+
+def _integral(t: torch.Tensor, what: str) -> torch.Tensor:
+    if t.is_floating_point():
+        if not torch.isfinite(t).all() or not torch.equal(t, t.round()):
+            raise ValueError(f"{what}: must hold integers")
+    elif t.dtype == torch.bool or t.is_complex():
+        raise ValueError(f"{what}: bad dtype {t.dtype}")
+    return t.to(torch.int64)
+
+
+def effective_weight(entry: dict, cout: int, cin: int, key: str, device=None) -> tuple[torch.Tensor, int]:
+    """Rebuild W_eff = T^{-1}(dequant(codes)) in float64 and validate the format. Returns (W_eff, valid pairs)."""
+    device = device or torch.device("cpu")
+    if not isinstance(entry, dict):
+        raise ValueError(f"{key}: entry must be a dict")
+    groups = cin // GROUP
+    codes = _tensor(entry, "codes", key)
+    if codes.dtype != torch.uint8 or tuple(codes.shape) != (cout, cin // 2):
+        raise ValueError(f"{key}.codes: need uint8 [{cout}, {cin // 2}] (two 4-bit codes per byte), got {codes.dtype} {tuple(codes.shape)}")
+    codes = codes.to(device=device, dtype=torch.int64)
+    q = torch.empty(cout, cin, dtype=torch.float64, device=device)
+    q[:, 0::2] = (codes & 15).double()
+    q[:, 1::2] = (codes >> 4).double()
+
+    scale = _tensor(entry, "scale", key)
+    if not scale.is_floating_point() or tuple(scale.shape) != (cout, groups):
+        raise ValueError(f"{key}.scale: need float [{cout}, {groups}], got {scale.dtype} {tuple(scale.shape)}")
+    scale = scale.to(device=device, dtype=torch.float64)
+    if not torch.isfinite(scale).all() or (scale <= 0).any():
+        raise ValueError(f"{key}.scale: must be finite and > 0")
+    zero = _integral(_tensor(entry, "zero", key), f"{key}.zero")
+    if tuple(zero.shape) != (cout, groups) or (zero < 0).any() or (zero > QMAX).any():
+        raise ValueError(f"{key}.zero: need integers in [0, {QMAX}] shaped [{cout}, {groups}]")
+    alpha = _tensor(entry, "channel_scales", key)
+    if not alpha.is_floating_point() or tuple(alpha.shape) != (cin,):
+        raise ValueError(f"{key}.channel_scales: need float [{cin}]")
+    alpha = alpha.to(device=device, dtype=torch.float64)
+    if not torch.isfinite(alpha).all() or (alpha <= 0).any():
+        raise ValueError(f"{key}.channel_scales: must be finite and > 0")
+
+    w = (q - zero.to(device=device, dtype=torch.float64).repeat_interleave(GROUP, 1)) * scale.repeat_interleave(GROUP, 1)
+
+    pairs = entry.get("pairs")
+    angles = entry.get("angles")
+    n_valid = 0
+    if pairs is not None and isinstance(pairs, torch.Tensor) and pairs.numel() > 0:
+        pairs = _integral(pairs, f"{key}.pairs")
+        if pairs.dim() != 3 or pairs.shape[2] != 2:
+            raise ValueError(f"{key}.pairs: need integer [K, P, 2]")
+        k_stages, p = pairs.shape[0], pairs.shape[1]
+        if k_stages > MAX_ROTATION_STAGES:
+            raise ValueError(f"{key}.pairs: {k_stages} rotation stages > limit {MAX_ROTATION_STAGES}")
+        if not isinstance(angles, torch.Tensor) or not angles.is_floating_point() or tuple(angles.shape) != (k_stages, p):
+            raise ValueError(f"{key}.angles: need float [{k_stages}, {p}]")
+        angles = angles.double()
+        pad = (pairs == -1).all(-1)
+        if ((pairs == -1).any(-1) & ~pad).any():
+            raise ValueError(f"{key}.pairs: half-padded pair")
+        valid = ~pad
+        i_all, j_all = pairs[..., 0], pairs[..., 1]
+        if ((i_all[valid] < 0) | (i_all[valid] >= cin) | (j_all[valid] < 0) | (j_all[valid] >= cin)).any():
+            raise ValueError(f"{key}.pairs: channel index out of range")
+        if (i_all[valid] == j_all[valid]).any():
+            raise ValueError(f"{key}.pairs: pair rotates a channel with itself")
+        if (i_all[valid] // GROUP != j_all[valid] // GROUP).any():
+            raise ValueError(f"{key}.pairs: pair crosses a {GROUP}-channel group")
+        if not torch.isfinite(angles[valid]).all():
+            raise ValueError(f"{key}.angles: non-finite")
+        stages = []
+        for r in range(k_stages):
+            m = valid[r]
+            ii, jj = i_all[r][m], j_all[r][m]
+            used = torch.cat([ii, jj])
+            if used.unique().numel() != used.numel():
+                raise ValueError(f"{key}.pairs: stage {r} reuses a channel (pairs must be independent)")
+            stages.append((ii.to(device), jj.to(device), angles[r][m].to(device)))
+            n_valid += int(m.sum())
+        # inverse transform: stages K..1 with negated angles, then undo channel scaling
+        for ii, jj, th in reversed(stages):
+            c, s = torch.cos(th), torch.sin(th)
+            wi, wj = w[:, ii].clone(), w[:, jj].clone()
+            w[:, ii] = c * wi + s * wj
+            w[:, jj] = -s * wi + c * wj
+    elif angles is not None and isinstance(angles, torch.Tensor) and angles.numel() > 0:
+        raise ValueError(f"{key}: angles given without pairs")
+    w = w / alpha
+    if not torch.isfinite(w).all():
+        raise ValueError(f"{key}: effective weight is not finite")
+    w32 = w.float()
+    if not torch.isfinite(w32).all():
+        raise ValueError(f"{key}: effective weight overflows float32")
+    return w32, n_valid
+
+
+MAX_SUBMISSION_BYTES = 1 << 30  # a valid submission is ~0.25 GB
+
+
+def load_submission(path: Path, device=None) -> tuple[dict, float]:
+    if path.stat().st_size > MAX_SUBMISSION_BYTES:
+        raise ValueError(f"submission file larger than {MAX_SUBMISSION_BYTES} bytes")
+    sub = torch.load(path, map_location="cpu", weights_only=True)
+    if not isinstance(sub, dict) or not isinstance(sub.get("linears"), dict):
+        raise ValueError("submission must be a dict with a 'linears' dict")
+    lin = sub["linears"]
+    shapes = _fp_shapes()
+    missing = sorted(set(shapes) - set(lin))
+    if missing:
+        raise ValueError(f"{len(missing)} linear layers missing, e.g. {missing[:3]}")
+    extra = sorted(set(lin) - set(shapes))
+    if extra:
+        raise ValueError(f"unexpected linear entries, e.g. {extra[:3]}")
+    weights, rot = {}, []
+    for key, (cout, cin) in shapes.items():
+        w, n_valid = effective_weight(lin[key], cout, cin, key, device)
+        _, l, a, b = key.split(".")
+        weights[(int(l), f"{a}.{b}")] = w
+        rot.append(2.0 * n_valid / cin)
+    return weights, sum(rot) / len(rot)
+
+
+def rtn_weights(sd: dict) -> dict:  # computed on the model's device
+    out = {}
+    for key, (cout, cin) in _fp_shapes().items():
+        _, l, a, b = key.split(".")
+        w = sd[f"model.{key}.weight"].double().view(cout, cin // GROUP, GROUP)
+        mn, mx = w.amin(-1, keepdim=True), w.amax(-1, keepdim=True)
+        s = (mx - mn).clamp_min(1e-5) / QMAX
+        z = (-(mn / s).round()).clamp(0, QMAX)
+        qw = (torch.clamp((w / s).round() + z, 0, QMAX) - z) * s
+        out[(int(l), f"{a}.{b}")] = qw.view(cout, cin).float()
+    return out
+
+
+# ------------------------------------------------------------------------- scoring
+def score(sd: dict, weights: dict, windows: dict, rot: float, device: torch.device) -> tuple[dict, dict]:
+    weights = {k: v.to(device) for k, v in weights.items()}
+    bs = 4 if device.type == "cuda" else 1
+    row, details = {}, {}
+    for src in ("wikitext2", "c4"):
+        toks = torch.tensor(windows[src], dtype=torch.long)
+        nll = torch.cat([window_nll(toks[i : i + bs], sd, weights) for i in range(0, toks.shape[0], bs)])
+        if not torch.isfinite(nll).all():
+            raise ValueError(f"{src}: non-finite loss")
+        log_ppl = float(nll.sum() / (toks.shape[0] * (toks.shape[1] - 1)))
+        if log_ppl >= WORST_LOG_PPL:
+            log_ppl = WORST_LOG_PPL
+        row[f"{src}_log_ppl"] = log_ppl
+        row[f"{src}_ppl"] = math.exp(log_ppl)
+        details[f"{src}_window_nll"] = [float(v) for v in nll]
+    row["rotations_per_channel"] = float(rot)
+    return row, details
+
+
+def discover(methods_root: Path) -> tuple[list[str], list[str]]:
+    try:
+        found = sorted(p.name for p in methods_root.iterdir() if p.is_dir() and (p / SUBMISSION_FILE).is_file())
+    except OSError:
+        return [], []
+    return [m for m in found if m not in RESERVED], [m for m in found if m in RESERVED]
+
+
+def write(output: Path, results: dict, failures: dict, details: dict, meta: dict) -> None:
+    payload = {
+        "slice": SLICE,
+        "experiments": {EXPERIMENT: {"results": results}},
+        "_failures": failures,
+        "_details": details,
+        "_meta": meta,
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    tmp = output.with_name(output.name + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=1) + "\n")
+    tmp.replace(output)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("checkpoints_dir_arg", nargs="?", type=Path, help="root directory containing checkpoint subdirectories")
-    parser.add_argument("--checkpoints-dir", type=Path, default=Path("checkpoints"))
-    parser.add_argument("--input", type=Path, help="single checkpoint directory to score")
-    parser.add_argument("--output", type=Path, default=Path("scoring/scores_test.json"))
-    parser.add_argument("--experiment", default="outlier_linear_g64")
-    parser.add_argument("--append", action="store_true", help="merge this experiment into an existing scores file")
-    args = parser.parse_args()
-
-    checkpoints_dir = args.checkpoints_dir_arg or args.checkpoints_dir
-    scores = _load_existing_scores(args.output, args.append)
-    if args.input is not None:
-        _write_experiment(scores, args.experiment, args.input)
-    else:
-        scores = {"slice": SLICE, "input_seed_offset": INPUT_SEED_OFFSET, "experiments": {}}
-        for experiment, relative_dir in DEFAULT_SUITE:
-            _write_experiment(scores, experiment, checkpoints_dir / relative_dir)
-
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(scores, indent=2) + "\n")
-    print(json.dumps(scores, indent=2))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--methods-root", type=Path, default=DEFAULT_METHODS_ROOT)
+    ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = ap.parse_args()
+    t0 = time.time()
+    if args.output.exists():
+        args.output.unlink()
+    methods, clashes = discover(args.methods_root)
+    failures: dict[str, str] = {f"{m}": "directory name is reserved for an evaluator-owned row; not scored" for m in clashes}
+    details: dict[str, dict] = {}
+    # Write-ahead: every row starts at its worst value, so a crash part-way leaves failures, not gaps.
+    results: dict[str, dict] = {m: dict(WORST) for m in ("full_precision", "rtn", *methods)}
+    meta = {"status": "incomplete", "methods_root": str(args.methods_root), "torch": torch.__version__}
+    write(args.output, results, {**failures, **{m: "not scored yet" for m in results}}, details, meta)
+    try:
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if device.type == "cpu":
+            torch.set_num_threads(max(1, os.cpu_count() or 1))
+        torch.backends.cuda.matmul.allow_tf32 = False
+        windows = json.loads(WINDOWS_PATH.read_text())["windows"]
+        sd = load_model(device)
+        fp = {k: sd[f"model.{k}.weight"] for k in _fp_shapes()}
+        fp = {(int(k.split(".")[1]), ".".join(k.split(".")[2:])): v for k, v in fp.items()}
+        results["full_precision"], details["full_precision"] = score(sd, fp, windows, 0.0, device)
+        print(f"[{SLICE}] full_precision {results['full_precision']} ({time.time() - t0:.0f}s)", flush=True)
+        results["rtn"], details["rtn"] = score(sd, rtn_weights(sd), windows, 0.0, device)
+        print(f"[{SLICE}] rtn {results['rtn']} ({time.time() - t0:.0f}s)", flush=True)
+        for m in methods:
+            try:
+                weights, rot = load_submission(args.methods_root / m / SUBMISSION_FILE, device)
+                results[m], details[m] = score(sd, weights, windows, rot, device)
+                del weights
+            except Exception as e:  # any invalid or unscorable submission is a failed run
+                results[m] = dict(WORST)
+                failures[m] = f"{type(e).__name__}: {e}"[:500]
+            pending = {x: "not scored yet" for x in methods[methods.index(m) + 1 :]}
+            write(args.output, results, {**failures, **pending}, details, meta)
+            print(f"[{SLICE}] {m} {results[m]} {failures.get(m, '')} ({time.time() - t0:.0f}s)", flush=True)
+    except Exception as e:  # evaluator environment broken (e.g. model file tampered): everything fails
+        traceback.print_exc()
+        failures["_environment"] = f"{type(e).__name__}: {e}"[:500]
+        for m in ("full_precision", "rtn", *methods):
+            results[m] = dict(WORST)
+            failures.setdefault(m, "evaluation environment failed")
+    for m, row in results.items():  # last guard: every scored value is finite and present
+        for k in METRICS:
+            v = row.get(k)
+            if not isinstance(v, float) or not math.isfinite(v):
+                results[m] = dict(WORST)
+                failures[m] = failures.get(m, "") + f" non-finite {k}"
+                break
+    meta = {**meta, "status": "complete", "seconds": round(time.time() - t0, 1)}
+    write(args.output, results, failures, details, meta)
+    print(f"[{SLICE}] wrote {args.output} ({len(results)} rows, {len(failures)} failures, {time.time() - t0:.0f}s)")
 
 
 if __name__ == "__main__":

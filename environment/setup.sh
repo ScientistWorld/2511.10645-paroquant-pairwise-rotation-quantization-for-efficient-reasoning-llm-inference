@@ -9,11 +9,13 @@
 # Only use container.def for the base Docker image and apt-get packages.
 #
 # IMPORTANT: Install into the SYSTEM Python, not a virtual environment.
-# The overlay may be recreated on container rebuilds — a venv inside
-# it will be lost and all subsequent jobs will fail.
 # Use: uv pip install --system <packages>
-# Do NOT create a venv (python -m venv, virtualenv, etc.).
 
 set -e
 
-uv pip install --system --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 numpy
+# CUDA 12.6 build of torch: runs the calibration on GPU and falls back to CPU
+# (the evaluators run on either).
+uv pip install --system --index-url https://download.pytorch.org/whl/cu126 torch==2.8.0
+# numpy: tensor utilities; tokenizers + pyarrow: build calibration pools and
+# evaluation windows from the raw parquet / jsonl text (data/, eval/*/build_*.py).
+uv pip install --system numpy tokenizers==0.21.1 pyarrow==20.0.0
