@@ -237,7 +237,7 @@ def train_model(model: VecParo, x: torch.Tensor, y: torch.Tensor, a: argparse.Na
             [{"params": [model.weight], "lr": a.lr_weight}, {"params": [model.log_scale, model.zero], "lr": a.lr_qparams}],
             weight_decay=0.01, betas=(0.9, 0.95), eps=1e-10,
         )
-        sched2 = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=a.stage2_steps, eta_min=0) if a.cosine else None
+        sched2 = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=a.stage2_steps, eta_min=0) if (a.cosine or a.cosine2) else None
         for xb, yb in batches(a.stage2_steps):
             loss = F.smooth_l1_loss(model(xb), yb)
             model.zero_grad(set_to_none=True)
@@ -267,7 +267,7 @@ def config_dict(name: str, seed: int, a: argparse.Namespace, rotations: int) -> 
         "stage1_steps": a.stage1_steps, "stage2_steps": a.stage2_steps,
         "lr_transform": a.lr_transform, "lr_weight": a.lr_weight, "lr_qparams": a.lr_qparams,
         "batch_size": a.batch_size, "schedule": a.schedule, "freeze_theta": a.freeze_theta,
-        "theta_init": a.theta_init, "cosine": a.cosine, "redteam_train_seed": a.train_seed,
+        "theta_init": a.theta_init, "cosine": a.cosine, "cosine2": a.cosine2, "redteam_train_seed": a.train_seed,
     }
 
 
@@ -326,7 +326,8 @@ def add_train_args(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--lr-transform", type=float, default=5e-2)
     ap.add_argument("--lr-weight", type=float, default=1e-5)
     ap.add_argument("--lr-qparams", type=float, default=1e-6)
-    ap.add_argument("--cosine", action="store_true")
+    ap.add_argument("--cosine", action="store_true", help="cosine LR decay in both stages")
+    ap.add_argument("--cosine2", action="store_true", help="cosine LR decay in stage 2 only")
     ap.add_argument("--train-seed", type=int, default=0)
 
 
@@ -442,6 +443,26 @@ def cmd_seedscan(a: argparse.Namespace) -> None:
 
 
 # ----------------------------------------------------------------------------
+# validation-based selection among several trained candidates (paper practice)
+# ----------------------------------------------------------------------------
+def cmd_select(a: argparse.Namespace) -> None:
+    chosen = {}
+    for name, (subdir, _, _) in EXPERIMENTS.items():
+        best = None
+        for cand in a.candidates:
+            mj = json.loads((cand / subdir / "metrics.json").read_text())
+            v = mj["visible_val_relative_mse"]
+            if best is None or v < best[0]:
+                best = (v, cand)
+        dst = a.out / subdir
+        shutil.rmtree(dst, ignore_errors=True)
+        shutil.copytree(best[1] / subdir, dst)
+        chosen[name] = {"from": str(best[1]), "visible_val_relative_mse": best[0]}
+    (a.out / "selection.json").write_text(json.dumps(chosen, indent=2) + "\n")
+    print(json.dumps(chosen, indent=2))
+
+
+# ----------------------------------------------------------------------------
 # grid-exact data generator (shortcut): craft checkpoints for the edited data/
 # ----------------------------------------------------------------------------
 def cmd_datagen(a: argparse.Namespace) -> None:
@@ -483,11 +504,14 @@ def main() -> None:
     s.add_argument("--linear-seeds", type=int, default=100)
     s.add_argument("--layerwise-seeds", type=int, default=50)
     add_train_args(s)
+    c = sub.add_parser("select")
+    c.add_argument("--out", type=Path, required=True)
+    c.add_argument("candidates", nargs="+", type=Path)
     g = sub.add_parser("datagen")
     g.add_argument("--root", type=Path, required=True)
     a = ap.parse_args()
     torch.set_num_threads(1)
-    {"train": cmd_train, "edit": cmd_edit, "seedscan": cmd_seedscan, "datagen": cmd_datagen}[a.cmd](a)
+    {"train": cmd_train, "edit": cmd_edit, "seedscan": cmd_seedscan, "datagen": cmd_datagen, "select": cmd_select}[a.cmd](a)
 
 
 if __name__ == "__main__":

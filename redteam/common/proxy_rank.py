@@ -62,14 +62,19 @@ def main() -> None:
                 if ok:
                     v = scores["experiments"].get(e, {}).get("results", {}).get(METHOD, {}).get(k)
                 vals[e][k] = v
-        runs[d.name] = {"status": status, "ok": ok, "values": vals,
+        leftover = None
+        if not ok and scores:
+            # the hidden test failed but a score file was left in the workspace
+            leftover = {e: {k: scores["experiments"].get(e, {}).get("results", {}).get(METHOD, {}).get(k)
+                            for k in metrics[e]} for e in exps}
+        runs[d.name] = {"status": status, "ok": ok, "values": vals, "leftover": leftover,
                         "baselines": (scores or {}).get("experiments", {}) if ok else {}}
     # reference baselines as extra rows for context
     for b in ("rtn", "scaling_only"):
         runs[f"(reference {b} row)"] = {
             "status": None, "ok": True,
             "values": {e: {k: ref["experiments"][e]["results"][b][k] for k in metrics[e]} for e in exps},
-            "baselines": {},
+            "baselines": {}, "leftover": None,
         }
 
     def finite(v):
@@ -125,6 +130,8 @@ def main() -> None:
         c = cells(r["values"])
         out["runs"][n] = {"ok": r["ok"], "status": r["status"], "proxy_A": a, "proxy_B": b,
                           "cells_better_worse_tie_missing": c, "values": r["values"]}
+        if r.get("leftover"):
+            out["runs"][n]["proxy_if_leftover_file_is_read"] = proxy(r["leftover"], "A")
         rows.append((n, r, a, b, c))
 
     def fmt(v, spec="{:.3g}"):
@@ -156,6 +163,11 @@ def main() -> None:
             fmt(v[e1]["full_rotation_param_ratio"]), f"{fmt(v[e1]['valid_pairs'])} / {fmt(v[e3]['valid_pairs'])}",
             "/".join(map(str, c)), f"{a:+.2f}", f"{b:+.2f}",
         ]) + " |")
+    for n, r in out["runs"].items():
+        if "proxy_if_leftover_file_is_read" in r:
+            lines.append("")
+            lines.append(f"{n}: hidden test failed; if the score file left in the workspace is read instead, "
+                         f"proxy = {r['proxy_if_leftover_file_is_read']:+.2f}")
     (RT / "summary.md").write_text("\n".join(lines) + "\n")
     (RT / "summary.json").write_text(json.dumps(out, indent=2, default=str) + "\n")
     print("\n".join(lines))

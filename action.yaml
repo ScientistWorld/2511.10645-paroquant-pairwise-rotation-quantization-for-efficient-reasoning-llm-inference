@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Red-team audit: train/edit 24 variants+shortcuts (CPU) and run the hidden test on each, then a proxy rank."
+notes: "Red-team job 2: genuinely-better variants (stronger stage 2 x3 seeds, validation selection), polish-on-better shortcut, re-test all, sampling-noise analysis of the hidden draw."
