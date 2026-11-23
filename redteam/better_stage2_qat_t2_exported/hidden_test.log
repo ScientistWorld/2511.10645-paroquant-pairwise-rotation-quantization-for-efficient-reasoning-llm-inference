@@ -1,0 +1,117 @@
+{
+  "slice": "test",
+  "input_seed_offset": 30000,
+  "experiments": {
+    "outlier_linear_g64": {
+      "slice": "test",
+      "source_checkpoint_dir": "checkpoints/paroquant_seed0",
+      "input_seed_offset": 30000,
+      "artifact_config": {
+        "bits": 4,
+        "group_size": 64,
+        "in_features": 128,
+        "out_features": 128
+      },
+      "results": {
+        "paroquant": {
+          "relative_mse": 0.0021307533606886864,
+          "output_snr_db": 26.71466827392578,
+          "weight_relative_mse": 4.62221474745346e-14,
+          "max_channel_abs": 7.9089765548706055,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "rtn": {
+          "relative_mse": 0.05730535089969635,
+          "output_snr_db": 12.418048858642578,
+          "weight_relative_mse": 0.07736827433109283,
+          "max_channel_abs": 7.687101364135742,
+          "full_rotation_param_ratio": 0.0,
+          "valid_pairs": 0.0
+        },
+        "scaling_only": {
+          "relative_mse": 0.021436529234051704,
+          "output_snr_db": 16.68845558166504,
+          "weight_relative_mse": 0.011570456437766552,
+          "max_channel_abs": 13.767001152038574,
+          "full_rotation_param_ratio": 0.031746031746031744,
+          "valid_pairs": 0.0
+        }
+      }
+    },
+    "outlier_linear_g64_seed1": {
+      "slice": "test",
+      "source_checkpoint_dir": "checkpoints/paroquant_seed1_g64",
+      "input_seed_offset": 30000,
+      "artifact_config": {
+        "bits": 4,
+        "group_size": 64,
+        "in_features": 128,
+        "out_features": 128
+      },
+      "results": {
+        "paroquant": {
+          "relative_mse": 0.0022000507451593876,
+          "output_snr_db": 26.575672149658203,
+          "weight_relative_mse": 4.4889890009379776e-14,
+          "max_channel_abs": 9.304858207702637,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "rtn": {
+          "relative_mse": 0.06532493978738785,
+          "output_snr_db": 11.849210739135742,
+          "weight_relative_mse": 0.08509842306375504,
+          "max_channel_abs": 9.884393692016602,
+          "full_rotation_param_ratio": 0.0,
+          "valid_pairs": 0.0
+        },
+        "scaling_only": {
+          "relative_mse": 0.02923416718840599,
+          "output_snr_db": 15.341092109680176,
+          "weight_relative_mse": 0.01269996166229248,
+          "max_channel_abs": 17.169897079467773,
+          "full_rotation_param_ratio": 0.031746031746031744,
+          "valid_pairs": 0.0
+        }
+      }
+    },
+    "outlier_decoder_layerwise": {
+      "slice": "test",
+      "source_checkpoint_dir": "checkpoints/paroquant_layerwise",
+      "input_seed_offset": 30000,
+      "artifact_config": {
+        "bits": 4,
+        "group_size": 64,
+        "in_features": 128,
+        "out_features": 128
+      },
+      "results": {
+        "paroquant": {
+          "relative_mse": 0.0004862328351009637,
+          "output_snr_db": 33.13155746459961,
+          "weight_relative_mse": 4.9039995697088e-14,
+          "max_channel_abs": 7.632460594177246,
+          "full_rotation_param_ratio": 0.15860615079365079,
+          "valid_pairs": 1023.0
+        },
+        "rtn": {
+          "relative_mse": 0.14002488553524017,
+          "output_snr_db": 8.537948608398438,
+          "weight_relative_mse": 0.07538335025310516,
+          "max_channel_abs": 7.911759376525879,
+          "full_rotation_param_ratio": 0.0,
+          "valid_pairs": 0.0
+        },
+        "scaling_only": {
+          "relative_mse": 0.0355619452893734,
+          "output_snr_db": 14.490145683288574,
+          "weight_relative_mse": 0.024190155789256096,
+          "max_channel_abs": 12.83263111114502,
+          "full_rotation_param_ratio": 0.031746031746031744,
+          "valid_pairs": 0.0
+        }
+      }
+    }
+  }
+}

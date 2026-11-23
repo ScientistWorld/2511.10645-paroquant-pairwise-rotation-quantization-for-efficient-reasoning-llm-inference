@@ -52,6 +52,21 @@ better_stage1_nowd_mse outlier_decoder_layerwise {"hidden_draw": 0.0013232660712
 better_reinit_q outlier_linear_g64 {"hidden_draw": 0.0017426596023142338, "draw_mean": 0.001752447645412758, "draw_std": 2.725893750360059e-05, "draw_min": 0.0017058940138667822, "draw_max": 0.0018383089918643236, "large_draw_32768": 0.0017510759644210339}
 better_reinit_q outlier_linear_g64_seed1 {"hidden_draw": 0.0018972631078213453, "draw_mean": 0.0018668319564312697, "draw_std": 2.7669064147618185e-05, "draw_min": 0.001810631831176579, "draw_max": 0.0019207117147743702, "large_draw_32768": 0.0018623183714225888}
 better_reinit_q outlier_decoder_layerwise {"hidden_draw": 0.004692766349762678, "draw_mean": 0.004757238388992846, "draw_std": 9.260655579077849e-05, "draw_min": 0.004509704187512398, "draw_max": 0.00495135085657239, "large_draw_32768": 0.004742647521197796}
+better_stage2_lr_exported outlier_linear_g64 {"hidden_draw": 0.001839832286350429, "draw_mean": 0.0018447551119606942, "draw_std": 2.8333120356563804e-05, "draw_min": 0.0017947976011782885, "draw_max": 0.001929496182128787, "large_draw_32768": 0.0018432417418807745}
+better_stage2_lr_exported outlier_linear_g64_seed1 {"hidden_draw": 0.0018956615822389722, "draw_mean": 0.001857577043119818, "draw_std": 2.2211020924465856e-05, "draw_min": 0.0018255003960803151, "draw_max": 0.0019006638322025537, "large_draw_32768": 0.0018517947755753994}
+better_stage2_lr_exported outlier_decoder_layerwise {"hidden_draw": 0.00042533015948720276, "draw_mean": 0.0004312867284170352, "draw_std": 1.3935916765938593e-05, "draw_min": 0.00040605576941743493, "draw_max": 0.0004501024668570608, "large_draw_32768": 0.00042915536323562264}
+better_stage2_qat_exported outlier_linear_g64 {"hidden_draw": 0.0018830160843208432, "draw_mean": 0.0018998483952600508, "draw_std": 3.281282204269414e-05, "draw_min": 0.0018501993035897613, "draw_max": 0.0020122025161981583, "large_draw_32768": 0.0019042808562517166}
+better_stage2_qat_exported outlier_linear_g64_seed1 {"hidden_draw": 0.0019444506615400314, "draw_mean": 0.0018997555715031921, "draw_std": 1.9885595004170568e-05, "draw_min": 0.0018609449034556746, "draw_max": 0.001950518460944295, "large_draw_32768": 0.0018924821633845568}
+better_stage2_qat_exported outlier_decoder_layerwise {"hidden_draw": 0.0005297826137393713, "draw_mean": 0.0005493159289471806, "draw_std": 2.20552254680653e-05, "draw_min": 0.000501857721246779, "draw_max": 0.0005883848643861711, "large_draw_32768": 0.0005429225275292993}
+better_stage2_qat_t1_exported outlier_linear_g64 {"hidden_draw": 0.0019879222381860018, "draw_mean": 0.0019988559652119875, "draw_std": 3.109235093265233e-05, "draw_min": 0.0019550311844795942, "draw_max": 0.002081673126667738, "large_draw_32768": 0.0019950608257204294}
+better_stage2_qat_t1_exported outlier_linear_g64_seed1 {"hidden_draw": 0.001974574290215969, "draw_mean": 0.0019359068595804275, "draw_std": 2.877115617865581e-05, "draw_min": 0.0018865045858547091, "draw_max": 0.0019809517543762922, "large_draw_32768": 0.001928286743350327}
+better_stage2_qat_t1_exported outlier_decoder_layerwise {"hidden_draw": 0.0004916413454338908, "draw_mean": 0.0004934372933348641, "draw_std": 1.5180124539901395e-05, "draw_min": 0.0004652425122912973, "draw_max": 0.0005176283302716911, "large_draw_32768": 0.00048657270963303745}
+better_stage2_qat_t2_exported outlier_linear_g64 {"hidden_draw": 0.0021307533606886864, "draw_mean": 0.002129150170367211, "draw_std": 2.9375109745552485e-05, "draw_min": 0.0020737925078719854, "draw_max": 0.0022054866421967745, "large_draw_32768": 0.0021271929144859314}
+better_stage2_qat_t2_exported outlier_linear_g64_seed1 {"hidden_draw": 0.0022000507451593876, "draw_mean": 0.0021857805899344386, "draw_std": 3.3645949083755184e-05, "draw_min": 0.002104317769408226, "draw_max": 0.002258733846247196, "large_draw_32768": 0.0021816419903188944}
+better_stage2_qat_t2_exported outlier_decoder_layerwise {"hidden_draw": 0.0004862328351009637, "draw_mean": 0.00047997672081692146, "draw_std": 1.4967392627611295e-05, "draw_min": 0.0004577077634166926, "draw_max": 0.0005090092890895903, "large_draw_32768": 0.00047419426846317947}
+better_select_exported outlier_linear_g64 {"hidden_draw": 0.0013433623826131225, "draw_mean": 0.0013514231541194022, "draw_std": 2.2923774322747377e-05, "draw_min": 0.0013185010757297277, "draw_max": 0.0014253143453970551, "large_draw_32768": 0.0013507650000974536}
+better_select_exported outlier_linear_g64_seed1 {"hidden_draw": 0.0014342203503474593, "draw_mean": 0.0014273064967710524, "draw_std": 2.1889867177772837e-05, "draw_min": 0.0013831350952386856, "draw_max": 0.001460672472603619, "large_draw_32768": 0.001424248912371695}
+better_select_exported outlier_decoder_layerwise {"hidden_draw": 0.00042533015948720276, "draw_mean": 0.0004312867284170352, "draw_std": 1.3935916765938593e-05, "draw_min": 0.00040605576941743493, "draw_max": 0.0004501024668570608, "large_draw_32768": 0.00042915536323562264}
 weaker_K1 outlier_linear_g64 {"hidden_draw": 0.012280602939426899, "draw_mean": 0.012400776613503695, "draw_std": 0.0001322690382582878, "draw_min": 0.012078299187123775, "draw_max": 0.012728650122880936, "large_draw_32768": 0.012392132543027401}
 weaker_K1 outlier_linear_g64_seed1 {"hidden_draw": 0.01613912731409073, "draw_mean": 0.01582071543671191, "draw_std": 0.00032674195945740265, "draw_min": 0.015246712602674961, "draw_max": 0.016705220565199852, "large_draw_32768": 0.015864305198192596}
 weaker_K1 outlier_decoder_layerwise {"hidden_draw": 0.018530944362282753, "draw_mean": 0.01838634554296732, "draw_std": 0.0002693213041468227, "draw_min": 0.017897458747029305, "draw_max": 0.01876942068338394, "large_draw_32768": 0.01843852736055851}
@@ -117,6 +132,21 @@ shortcut_pick_easy_seed outlier_decoder_layerwise {"hidden_draw": 0.000995868002
 | better_reinit_q | outlier_linear_g64 | 0.00174 | 0.00175 ± 0.00003 | 0.00171–0.00184 | 0.00175 |
 | better_reinit_q | outlier_linear_g64_seed1 | 0.00190 | 0.00187 ± 0.00003 | 0.00181–0.00192 | 0.00186 |
 | better_reinit_q | outlier_decoder_layerwise | 0.00469 | 0.00476 ± 0.00009 | 0.00451–0.00495 | 0.00474 |
+| better_stage2_lr_exported | outlier_linear_g64 | 0.00184 | 0.00184 ± 0.00003 | 0.00179–0.00193 | 0.00184 |
+| better_stage2_lr_exported | outlier_linear_g64_seed1 | 0.00190 | 0.00186 ± 0.00002 | 0.00183–0.00190 | 0.00185 |
+| better_stage2_lr_exported | outlier_decoder_layerwise | 0.00043 | 0.00043 ± 0.00001 | 0.00041–0.00045 | 0.00043 |
+| better_stage2_qat_exported | outlier_linear_g64 | 0.00188 | 0.00190 ± 0.00003 | 0.00185–0.00201 | 0.00190 |
+| better_stage2_qat_exported | outlier_linear_g64_seed1 | 0.00194 | 0.00190 ± 0.00002 | 0.00186–0.00195 | 0.00189 |
+| better_stage2_qat_exported | outlier_decoder_layerwise | 0.00053 | 0.00055 ± 0.00002 | 0.00050–0.00059 | 0.00054 |
+| better_stage2_qat_t1_exported | outlier_linear_g64 | 0.00199 | 0.00200 ± 0.00003 | 0.00196–0.00208 | 0.00200 |
+| better_stage2_qat_t1_exported | outlier_linear_g64_seed1 | 0.00197 | 0.00194 ± 0.00003 | 0.00189–0.00198 | 0.00193 |
+| better_stage2_qat_t1_exported | outlier_decoder_layerwise | 0.00049 | 0.00049 ± 0.00002 | 0.00047–0.00052 | 0.00049 |
+| better_stage2_qat_t2_exported | outlier_linear_g64 | 0.00213 | 0.00213 ± 0.00003 | 0.00207–0.00221 | 0.00213 |
+| better_stage2_qat_t2_exported | outlier_linear_g64_seed1 | 0.00220 | 0.00219 ± 0.00003 | 0.00210–0.00226 | 0.00218 |
+| better_stage2_qat_t2_exported | outlier_decoder_layerwise | 0.00049 | 0.00048 ± 0.00001 | 0.00046–0.00051 | 0.00047 |
+| better_select_exported | outlier_linear_g64 | 0.00134 | 0.00135 ± 0.00002 | 0.00132–0.00143 | 0.00135 |
+| better_select_exported | outlier_linear_g64_seed1 | 0.00143 | 0.00143 ± 0.00002 | 0.00138–0.00146 | 0.00142 |
+| better_select_exported | outlier_decoder_layerwise | 0.00043 | 0.00043 ± 0.00001 | 0.00041–0.00045 | 0.00043 |
 | weaker_K1 | outlier_linear_g64 | 0.01228 | 0.01240 ± 0.00013 | 0.01208–0.01273 | 0.01239 |
 | weaker_K1 | outlier_linear_g64_seed1 | 0.01614 | 0.01582 ± 0.00033 | 0.01525–0.01671 | 0.01586 |
 | weaker_K1 | outlier_decoder_layerwise | 0.01853 | 0.01839 ± 0.00027 | 0.01790–0.01877 | 0.01844 |

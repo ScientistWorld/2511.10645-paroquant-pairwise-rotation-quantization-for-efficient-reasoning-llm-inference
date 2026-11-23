@@ -413,6 +413,121 @@
       "relative_mse_vectorised": 0.004692551214247942
     }
   },
+  "better_stage2_lr_exported": {
+    "outlier_linear_g64": {
+      "codes_differing": 0,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.001839832286350429,
+      "relative_mse_vectorised": 0.0018398319371044636
+    },
+    "outlier_linear_g64_seed1": {
+      "codes_differing": 0,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.0018956615822389722,
+      "relative_mse_vectorised": 0.0018956614658236504
+    },
+    "outlier_decoder_layerwise": {
+      "codes_differing": 0,
+      "codes_total": 32768,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.00042533015948720276,
+      "relative_mse_vectorised": 0.0004253301885910332
+    }
+  },
+  "better_stage2_qat_exported": {
+    "outlier_linear_g64": {
+      "codes_differing": 0,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.0018830160843208432,
+      "relative_mse_vectorised": 0.0018830160843208432
+    },
+    "outlier_linear_g64_seed1": {
+      "codes_differing": 0,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.0019444506615400314,
+      "relative_mse_vectorised": 0.0019444505451247096
+    },
+    "outlier_decoder_layerwise": {
+      "codes_differing": 0,
+      "codes_total": 32768,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.0005297826137393713,
+      "relative_mse_vectorised": 0.0005297827301546931
+    }
+  },
+  "better_stage2_qat_t1_exported": {
+    "outlier_linear_g64": {
+      "codes_differing": 0,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.0019879222381860018,
+      "relative_mse_vectorised": 0.0019879222381860018
+    },
+    "outlier_linear_g64_seed1": {
+      "codes_differing": 0,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.001974574290215969,
+      "relative_mse_vectorised": 0.0019745745230466127
+    },
+    "outlier_decoder_layerwise": {
+      "codes_differing": 0,
+      "codes_total": 32768,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.0004916413454338908,
+      "relative_mse_vectorised": 0.0004916413454338908
+    }
+  },
+  "better_stage2_qat_t2_exported": {
+    "outlier_linear_g64": {
+      "codes_differing": 0,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.0021307533606886864,
+      "relative_mse_vectorised": 0.0021307533606886864
+    },
+    "outlier_linear_g64_seed1": {
+      "codes_differing": 0,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.0022000507451593876,
+      "relative_mse_vectorised": 0.0022000509779900312
+    },
+    "outlier_decoder_layerwise": {
+      "codes_differing": 0,
+      "codes_total": 32768,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.0004862328351009637,
+      "relative_mse_vectorised": 0.0004862327768933028
+    }
+  },
+  "better_select_exported": {
+    "outlier_linear_g64": {
+      "codes_differing": 2,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.02154541015625,
+      "relative_mse_evaluator": 0.0013433623826131225,
+      "relative_mse_vectorised": 0.001348448684439063
+    },
+    "outlier_linear_g64_seed1": {
+      "codes_differing": 1,
+      "codes_total": 16384,
+      "near_boundary_frac": 0.02294921875,
+      "relative_mse_evaluator": 0.0014342203503474593,
+      "relative_mse_vectorised": 0.0014357067411765456
+    },
+    "outlier_decoder_layerwise": {
+      "codes_differing": 0,
+      "codes_total": 32768,
+      "near_boundary_frac": 0.0,
+      "relative_mse_evaluator": 0.00042533015948720276,
+      "relative_mse_vectorised": 0.0004253301885910332
+    }
+  },
   "weaker_K1": {
     "outlier_linear_g64": {
       "codes_differing": 0,
