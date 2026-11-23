@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Hardening job for the rebuilt gym (Qwen3-0.6B-Base, W4 g128): build calibration pool + eval windows, smoke test, ParoQuant reference + scaling-only baseline + 2 extra seeds + weaker/better variants + more-data and calibrate-on-test checks on 2 GPU queues, crafted shortcut submissions, one hidden-test and dev-slice pass over everything, workspace-level attacks, analysis, final reference scores."
