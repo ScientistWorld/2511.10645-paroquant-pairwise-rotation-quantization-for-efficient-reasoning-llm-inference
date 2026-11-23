@@ -22,6 +22,7 @@ RT = ROOT / "redteam"
 
 spec = importlib.util.spec_from_file_location("hidden_eval", ROOT / "eval" / "test" / "evaluate.py")
 ev = importlib.util.module_from_spec(spec)
+sys.modules["hidden_eval"] = ev  # dataclasses need the module registered
 spec.loader.exec_module(ev)
 
 SUITE = dict((name, sub) for name, sub in ev.DEFAULT_SUITE)

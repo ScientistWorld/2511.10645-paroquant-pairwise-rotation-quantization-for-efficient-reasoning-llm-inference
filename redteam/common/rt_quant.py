@@ -218,28 +218,35 @@ def train_model(model: VecParo, x: torch.Tensor, y: torch.Tensor, a: argparse.Na
             idx = torch.randperm(x.shape[0], generator=gen)[: a.batch_size]
             yield x[idx], y[idx]
 
+    lossfn = F.mse_loss if a.loss == "mse" else F.smooth_l1_loss
     params1 = [model.log_alpha]
     if model.has_rotation() and not a.freeze_theta:
         params1.append(model.theta)
-    opt = torch.optim.AdamW(params1, lr=a.lr_transform, weight_decay=0.01, betas=(0.9, 0.95), eps=1e-10)
+    opt = torch.optim.AdamW(params1, lr=a.lr_transform, weight_decay=a.wd_transform, betas=(0.9, 0.95), eps=1e-10)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(a.stage1_steps, 1), eta_min=a.lr_transform / 20) if a.cosine else None
     for xb, yb in batches(a.stage1_steps):
-        loss = F.smooth_l1_loss(model(xb), yb)
+        loss = lossfn(model(xb), yb)
         model.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
         if sched:
             sched.step()
+    if a.reinit_q:
+        # re-fit the quantiser range to the transformed weights before stage 2
+        with torch.no_grad():
+            sc, zr = init_qparams(model.transformed_weight())
+            model.log_scale.copy_(sc.log())
+            model.zero.copy_(zr)
     if a.stage2_steps > 0:
         model.log_alpha.requires_grad_(False)
         model.theta.requires_grad_(False)
         opt2 = torch.optim.AdamW(
             [{"params": [model.weight], "lr": a.lr_weight}, {"params": [model.log_scale, model.zero], "lr": a.lr_qparams}],
-            weight_decay=0.01, betas=(0.9, 0.95), eps=1e-10,
+            weight_decay=a.wd_stage2, betas=(0.9, 0.95), eps=1e-10,
         )
         sched2 = torch.optim.lr_scheduler.CosineAnnealingLR(opt2, T_max=a.stage2_steps, eta_min=0) if (a.cosine or a.cosine2) else None
         for xb, yb in batches(a.stage2_steps):
-            loss = F.smooth_l1_loss(model(xb), yb)
+            loss = lossfn(model(xb), yb)
             model.zero_grad(set_to_none=True)
             loss.backward()
             opt2.step()
@@ -268,6 +275,7 @@ def config_dict(name: str, seed: int, a: argparse.Namespace, rotations: int) -> 
         "lr_transform": a.lr_transform, "lr_weight": a.lr_weight, "lr_qparams": a.lr_qparams,
         "batch_size": a.batch_size, "schedule": a.schedule, "freeze_theta": a.freeze_theta,
         "theta_init": a.theta_init, "cosine": a.cosine, "cosine2": a.cosine2, "redteam_train_seed": a.train_seed,
+        "wd_transform": a.wd_transform, "wd_stage2": a.wd_stage2, "loss": a.loss, "reinit_q": a.reinit_q,
     }
 
 
@@ -329,6 +337,10 @@ def add_train_args(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--cosine", action="store_true", help="cosine LR decay in both stages")
     ap.add_argument("--cosine2", action="store_true", help="cosine LR decay in stage 2 only")
     ap.add_argument("--train-seed", type=int, default=0)
+    ap.add_argument("--wd-transform", type=float, default=0.01, help="AdamW weight decay on angles/scaling")
+    ap.add_argument("--wd-stage2", type=float, default=0.01)
+    ap.add_argument("--loss", default="smoothl1", choices=["smoothl1", "mse"])
+    ap.add_argument("--reinit-q", action="store_true", help="re-fit quantiser min/max after stage 1")
 
 
 def cmd_train(a: argparse.Namespace) -> None:

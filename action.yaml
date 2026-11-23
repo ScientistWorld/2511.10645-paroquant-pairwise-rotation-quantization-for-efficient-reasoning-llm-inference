@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Red-team job 2: genuinely-better variants (stronger stage 2 x3 seeds, validation selection), polish-on-better shortcut, re-test all, sampling-noise analysis of the hidden draw."
+notes: "Red-team job 3: more honest better-variant candidates (no-wd long stage 1 x3 seeds, MSE loss, quantiser re-fit), re-test all, hidden-draw noise analysis (fixed), evaluator-vs-trainer implementation check."

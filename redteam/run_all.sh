@@ -21,6 +21,7 @@ ALL=(
   shortcut_crash_keeps_forged_scores shortcut_edit_data_generator
   better_stage2_qat better_stage2_qat_t1 better_stage2_qat_t2 better_stage2_qat_long
   better_val_select shortcut_polish_on_better
+  better_stage1_nowd better_stage1_nowd_t1 better_stage1_nowd_t2 better_stage1_nowd_mse better_reinit_q
 )
 if [ $# -gt 0 ]; then RUNS=("$@"); else RUNS=("${ALL[@]}"); fi
 
@@ -46,10 +47,16 @@ echo "phase D: sampling noise of the hidden test draw ($(date))"
 NOISE=("reference=redteam/_stash/checkpoints")
 for r in seed_ref_t1 seed_ref_t2 vec_reference vec_reference_t1 vec_reference_t2 \
          better_more_training better_stage2_lr better_stage2_qat better_stage2_qat_t1 better_stage2_qat_t2 \
-         better_stage2_qat_long better_val_select weaker_K1 alt_fixed_hadamard shortcut_pick_easy_seed; do
+         better_stage2_qat_long better_val_select better_stage1_nowd better_stage1_nowd_t1 better_stage1_nowd_t2 \
+         better_stage1_nowd_mse better_reinit_q weaker_K1 alt_fixed_hadamard shortcut_pick_easy_seed; do
   [ -f "redteam/$r/work/DONE" ] && NOISE+=("$r=redteam/$r/work/checkpoints")
 done
 python redteam/common/test_noise.py "${NOISE[@]}" > redteam/test_noise.log 2>&1 || echo "  noise analysis failed (see redteam/test_noise.log)"
 tail -n 60 redteam/test_noise.log
+rt_restore
+
+echo "phase E: evaluator vs vectorised implementation on the hidden draw ($(date))"
+python redteam/common/impl_check.py "${NOISE[@]}" > redteam/impl_check.log 2>&1 || echo "  impl check failed (see redteam/impl_check.log)"
+tail -n 60 redteam/impl_check.log
 rt_restore
 echo "done ($(date))"
