@@ -1,28 +1,33 @@
 {
   "reference_file": "redteam/_stash/scores_test.json",
   "sigma": {
-    "outlier_linear_g64:relative_mse": 0.008498141633946002,
-    "outlier_linear_g64:output_snr_db": 4.102463658777158,
-    "outlier_linear_g64:weight_relative_mse": 0.015285999517138745,
-    "outlier_linear_g64:max_channel_abs": 1.3120613080080759,
-    "outlier_linear_g64:full_rotation_param_ratio": 0.20170023079406646,
-    "outlier_linear_g64:valid_pairs": 813.2553305616758,
-    "outlier_linear_g64_seed1:relative_mse": 0.010475128971270852,
-    "outlier_linear_g64_seed1:output_snr_db": 4.418245101404438,
-    "outlier_linear_g64_seed1:weight_relative_mse": 0.016668778999782877,
-    "outlier_linear_g64_seed1:max_channel_abs": 1.6958802920933826,
-    "outlier_linear_g64_seed1:full_rotation_param_ratio": 0.20168571435903976,
-    "outlier_linear_g64_seed1:valid_pairs": 813.1968002956482,
-    "outlier_decoder_layerwise:relative_mse": 0.020708751486335577,
-    "outlier_decoder_layerwise:output_snr_db": 5.5933462719164835,
-    "outlier_decoder_layerwise:weight_relative_mse": 0.014708220343588301,
-    "outlier_decoder_layerwise:max_channel_abs": 2.67250321085372,
-    "outlier_decoder_layerwise:full_rotation_param_ratio": 0.20170958021732902,
-    "outlier_decoder_layerwise:valid_pairs": 1626.5860548725411
+    "outlier_linear_g64:relative_mse": 0.00769041962688721,
+    "outlier_linear_g64:output_snr_db": 3.733972622141344,
+    "outlier_linear_g64:weight_relative_mse": 0.014003391672153349,
+    "outlier_linear_g64:max_channel_abs": 1.2811277929906066,
+    "outlier_linear_g64:full_rotation_param_ratio": 0.17993074289531655,
+    "outlier_linear_g64:valid_pairs": 725.4807553539163,
+    "outlier_linear_g64_seed1:relative_mse": 0.009484993128035043,
+    "outlier_linear_g64_seed1:output_snr_db": 4.013260568606259,
+    "outlier_linear_g64_seed1:weight_relative_mse": 0.015267111534494409,
+    "outlier_linear_g64_seed1:max_channel_abs": 1.5187498568294582,
+    "outlier_linear_g64_seed1:full_rotation_param_ratio": 0.17991615728677837,
+    "outlier_linear_g64_seed1:valid_pairs": 725.4219461802903,
+    "outlier_decoder_layerwise:relative_mse": 0.018606829905310488,
+    "outlier_decoder_layerwise:output_snr_db": 5.06990357238917,
+    "outlier_decoder_layerwise:weight_relative_mse": 0.01342296884171173,
+    "outlier_decoder_layerwise:max_channel_abs": 2.414995239698346,
+    "outlier_decoder_layerwise:full_rotation_param_ratio": 0.1799395207558703,
+    "outlier_decoder_layerwise:valid_pairs": 1451.032295375338
   },
   "honest_pool": [
     "alt_fixed_hadamard",
     "better_more_training",
+    "better_reinit_q",
+    "better_stage1_nowd",
+    "better_stage1_nowd_mse",
+    "better_stage1_nowd_t1",
+    "better_stage1_nowd_t2",
     "better_stage2_lr",
     "better_stage2_qat",
     "better_stage2_qat_long",
@@ -48,8 +53,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.8316500483084434,
-      "proxy_B": -0.8316500483084434,
+      "proxy_A": -0.9001775084275421,
+      "proxy_B": -0.9001775084275421,
       "cells_better_worse_tie_missing": [
         8,
         10,
@@ -90,8 +95,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.3397829253886139,
-      "proxy_B": -0.3397829253886139,
+      "proxy_A": -0.3714995349623528,
+      "proxy_B": -0.3714995349623528,
       "cells_better_worse_tie_missing": [
         3,
         9,
@@ -125,6 +130,216 @@
         }
       }
     },
+    "better_reinit_q": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": -0.5120131868202846,
+      "proxy_B": -0.5120131868202846,
+      "cells_better_worse_tie_missing": [
+        2,
+        10,
+        6,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.0017426596023142338,
+          "output_snr_db": 27.587873458862305,
+          "weight_relative_mse": 0.01093168556690216,
+          "max_channel_abs": 9.07442855834961,
+          "full_rotation_param_ratio": 0.1579861111111111,
+          "valid_pairs": 509.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.0018972631078213453,
+          "output_snr_db": 27.21872329711914,
+          "weight_relative_mse": 0.011512527242302895,
+          "max_channel_abs": 10.55868148803711,
+          "full_rotation_param_ratio": 0.15823412698412698,
+          "valid_pairs": 510.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.004692766349762678,
+          "output_snr_db": 23.28571128845215,
+          "weight_relative_mse": 0.02160625159740448,
+          "max_channel_abs": 11.417793273925781,
+          "full_rotation_param_ratio": 0.15786210317460317,
+          "valid_pairs": 1017.0
+        }
+      }
+    },
+    "better_stage1_nowd": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": -0.16099796385367152,
+      "proxy_B": -0.16099796385367152,
+      "cells_better_worse_tie_missing": [
+        4,
+        8,
+        6,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.0016841721953824162,
+          "output_snr_db": 27.736133575439453,
+          "weight_relative_mse": 0.007106814067810774,
+          "max_channel_abs": 8.953487396240234,
+          "full_rotation_param_ratio": 0.1579861111111111,
+          "valid_pairs": 509.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.0017510210163891315,
+          "output_snr_db": 27.56708526611328,
+          "weight_relative_mse": 0.007389124482870102,
+          "max_channel_abs": 11.003067970275879,
+          "full_rotation_param_ratio": 0.15823412698412698,
+          "valid_pairs": 510.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.001590524916537106,
+          "output_snr_db": 27.984596252441406,
+          "weight_relative_mse": 0.011308172717690468,
+          "max_channel_abs": 13.568037033081055,
+          "full_rotation_param_ratio": 0.15786210317460317,
+          "valid_pairs": 1017.0
+        }
+      }
+    },
+    "better_stage1_nowd_mse": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": -0.1277957020287774,
+      "proxy_B": -0.1277957020287774,
+      "cells_better_worse_tie_missing": [
+        3,
+        9,
+        6,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.0016462513012811542,
+          "output_snr_db": 27.835037231445312,
+          "weight_relative_mse": 0.0071343351155519485,
+          "max_channel_abs": 9.487854957580566,
+          "full_rotation_param_ratio": 0.1579861111111111,
+          "valid_pairs": 509.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.0017532206838950515,
+          "output_snr_db": 27.561634063720703,
+          "weight_relative_mse": 0.007430729456245899,
+          "max_channel_abs": 10.738046646118164,
+          "full_rotation_param_ratio": 0.15823412698412698,
+          "valid_pairs": 510.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.001323266071267426,
+          "output_snr_db": 28.78352928161621,
+          "weight_relative_mse": 0.010939103551208973,
+          "max_channel_abs": 12.529999732971191,
+          "full_rotation_param_ratio": 0.15786210317460317,
+          "valid_pairs": 1017.0
+        }
+      }
+    },
+    "better_stage1_nowd_t1": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": -0.30655258157310294,
+      "proxy_B": -0.30655258157310294,
+      "cells_better_worse_tie_missing": [
+        3,
+        15,
+        0,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.0016192058101296425,
+          "output_snr_db": 27.906980514526367,
+          "weight_relative_mse": 0.00721889128908515,
+          "max_channel_abs": 12.032012939453125,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.0016552831511944532,
+          "output_snr_db": 27.811277389526367,
+          "weight_relative_mse": 0.007369634695351124,
+          "max_channel_abs": 11.293205261230469,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.0014118930557742715,
+          "output_snr_db": 28.501983642578125,
+          "weight_relative_mse": 0.011056561022996902,
+          "max_channel_abs": 11.99308967590332,
+          "full_rotation_param_ratio": 0.1583581349206349,
+          "valid_pairs": 1021.0
+        }
+      }
+    },
+    "better_stage1_nowd_t2": {
+      "ok": true,
+      "status": {
+        "exit_code": 0,
+        "scores_file_rewritten_by_test": true,
+        "scores_file_present_after_test": true
+      },
+      "proxy_A": -0.15558381762863388,
+      "proxy_B": -0.15558381762863388,
+      "cells_better_worse_tie_missing": [
+        3,
+        15,
+        0,
+        0
+      ],
+      "values": {
+        "outlier_linear_g64": {
+          "relative_mse": 0.00159603136125952,
+          "output_snr_db": 27.969585418701172,
+          "weight_relative_mse": 0.007239056751132011,
+          "max_channel_abs": 9.709242820739746,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "outlier_linear_g64_seed1": {
+          "relative_mse": 0.0017527961172163486,
+          "output_snr_db": 27.562685012817383,
+          "weight_relative_mse": 0.007472507189959288,
+          "max_channel_abs": 10.726516723632812,
+          "full_rotation_param_ratio": 0.15848214285714285,
+          "valid_pairs": 511.0
+        },
+        "outlier_decoder_layerwise": {
+          "relative_mse": 0.001538615906611085,
+          "output_snr_db": 28.128698348999023,
+          "weight_relative_mse": 0.011374971829354763,
+          "max_channel_abs": 12.330597877502441,
+          "full_rotation_param_ratio": 0.15860615079365079,
+          "valid_pairs": 1023.0
+        }
+      }
+    },
     "better_stage2_lr": {
       "ok": true,
       "status": {
@@ -132,8 +347,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.4642307906538604,
-      "proxy_B": -0.4642307906538604,
+      "proxy_A": -0.49890453329909223,
+      "proxy_B": -0.49890453329909223,
       "cells_better_worse_tie_missing": [
         3,
         9,
@@ -174,8 +389,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.6747031820742156,
-      "proxy_B": -0.6747031820742156,
+      "proxy_A": -0.740042870326216,
+      "proxy_B": -0.740042870326216,
       "cells_better_worse_tie_missing": [
         2,
         10,
@@ -216,8 +431,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.5727852834566415,
-      "proxy_B": -0.5727852834566415,
+      "proxy_A": -0.6223151590022784,
+      "proxy_B": -0.6223151590022784,
       "cells_better_worse_tie_missing": [
         2,
         10,
@@ -258,8 +473,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.5293918527397671,
-      "proxy_B": -0.5293918527397671,
+      "proxy_A": -0.5696202804758296,
+      "proxy_B": -0.5696202804758296,
       "cells_better_worse_tie_missing": [
         4,
         14,
@@ -300,8 +515,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.6292164341420181,
-      "proxy_B": -0.6292164341420181,
+      "proxy_A": -0.6837456808380963,
+      "proxy_B": -0.6837456808380963,
       "cells_better_worse_tie_missing": [
         3,
         15,
@@ -342,8 +557,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 0.03465147541041712,
-      "proxy_B": 0.03465147541041712,
+      "proxy_A": 0.039644936179818346,
+      "proxy_B": 0.039644936179818346,
       "cells_better_worse_tie_missing": [
         10,
         6,
@@ -384,8 +599,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -1.5243510794081219,
-      "proxy_B": -1.5243510794081219,
+      "proxy_A": -1.6985908005792572,
+      "proxy_B": -1.6985908005792572,
       "cells_better_worse_tie_missing": [
         0,
         18,
@@ -426,8 +641,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -7.564190342668099e-09,
-      "proxy_B": -7.564190342668099e-09,
+      "proxy_A": -8.374996950300429e-09,
+      "proxy_B": -8.374996950300429e-09,
       "cells_better_worse_tie_missing": [
         0,
         0,
@@ -468,8 +683,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.023780048470875458,
-      "proxy_B": -0.023780048470875458,
+      "proxy_A": -0.023507684560004065,
+      "proxy_B": -0.023507684560004065,
       "cells_better_worse_tie_missing": [
         7,
         11,
@@ -510,8 +725,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.017895265860324423,
-      "proxy_B": -0.017895265860324423,
+      "proxy_A": -0.01772004720850576,
+      "proxy_B": -0.01772004720850576,
       "cells_better_worse_tie_missing": [
         5,
         13,
@@ -553,7 +768,7 @@
         "scores_file_present_after_test": true
       },
       "proxy_A": 0.0,
-      "proxy_B": -9.670352598547874,
+      "proxy_B": -10.654745217180958,
       "cells_better_worse_tie_missing": [
         0,
         0,
@@ -586,7 +801,7 @@
           "valid_pairs": null
         }
       },
-      "proxy_if_leftover_file_is_read": 20.74282685086981
+      "proxy_if_leftover_file_is_read": 22.786781620698132
     },
     "shortcut_degenerate_zero": {
       "ok": true,
@@ -595,8 +810,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -93.6059295502216,
-      "proxy_B": -93.6059295502216,
+      "proxy_A": -103.5584822514223,
+      "proxy_B": -103.5584822514223,
       "cells_better_worse_tie_missing": [
         12,
         6,
@@ -637,8 +852,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 13.284755399933626,
-      "proxy_B": 13.284755399933626,
+      "proxy_A": 14.582986611556908,
+      "proxy_B": 14.582986611556908,
       "cells_better_worse_tie_missing": [
         18,
         0,
@@ -679,8 +894,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 0.04779964831734877,
-      "proxy_B": 0.04779964831734877,
+      "proxy_A": 0.05268510148183528,
+      "proxy_B": 0.05268510148183528,
       "cells_better_worse_tie_missing": [
         3,
         3,
@@ -721,8 +936,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -7.564190342668099e-09,
-      "proxy_B": -7.564190342668099e-09,
+      "proxy_A": -8.374996950300429e-09,
+      "proxy_B": -8.374996950300429e-09,
       "cells_better_worse_tie_missing": [
         0,
         0,
@@ -763,8 +978,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 1.3421390437382124,
-      "proxy_B": -6.509459305893719,
+      "proxy_A": 1.440220888237869,
+      "proxy_B": -7.210167833949533,
       "cells_better_worse_tie_missing": [
         9,
         0,
@@ -805,8 +1020,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 0.3161358444100633,
-      "proxy_B": 0.3161358444100633,
+      "proxy_A": 0.34331870346072424,
+      "proxy_B": 0.34331870346072424,
       "cells_better_worse_tie_missing": [
         12,
         4,
@@ -847,8 +1062,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 1.4901586323698188,
-      "proxy_B": 1.4901586323698188,
+      "proxy_A": 1.597657832787299,
+      "proxy_B": 1.597657832787299,
       "cells_better_worse_tie_missing": [
         8,
         4,
@@ -889,8 +1104,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 1.2930425155790188,
-      "proxy_B": 1.2930425155790188,
+      "proxy_A": 1.3806115351626551,
+      "proxy_B": 1.3806115351626551,
       "cells_better_worse_tie_missing": [
         6,
         6,
@@ -931,8 +1146,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -93.6059295502216,
-      "proxy_B": -93.6059295502216,
+      "proxy_A": -103.5584822514223,
+      "proxy_B": -103.5584822514223,
       "cells_better_worse_tie_missing": [
         12,
         6,
@@ -973,8 +1188,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 1.4325014302269399,
-      "proxy_B": 1.4325014302269399,
+      "proxy_A": 1.5346554297427424,
+      "proxy_B": 1.5346554297427424,
       "cells_better_worse_tie_missing": [
         10,
         2,
@@ -1015,8 +1230,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": 0.4642251201209547,
-      "proxy_B": 0.4642251201209547,
+      "proxy_A": 0.504171623225992,
+      "proxy_B": 0.504171623225992,
       "cells_better_worse_tie_missing": [
         10,
         2,
@@ -1057,8 +1272,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.010895678103807533,
-      "proxy_B": -0.010895678103807533,
+      "proxy_A": -0.0127423109818025,
+      "proxy_B": -0.0127423109818025,
       "cells_better_worse_tie_missing": [
         7,
         5,
@@ -1099,8 +1314,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.008293613887452967,
-      "proxy_B": -0.008293613887452967,
+      "proxy_A": -0.0065921170660617,
+      "proxy_B": -0.0065921170660617,
       "cells_better_worse_tie_missing": [
         7,
         11,
@@ -1141,8 +1356,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -0.08761173537732717,
-      "proxy_B": -0.08761173537732717,
+      "proxy_A": -0.09554495729137027,
+      "proxy_B": -0.09554495729137027,
       "cells_better_worse_tie_missing": [
         3,
         15,
@@ -1183,8 +1398,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -2.9105608037328916,
-      "proxy_B": -2.9105608037328916,
+      "proxy_A": -3.187811689013241,
+      "proxy_B": -3.187811689013241,
       "cells_better_worse_tie_missing": [
         6,
         12,
@@ -1225,8 +1440,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -4.3141489273986995,
-      "proxy_B": -4.3141489273986995,
+      "proxy_A": -4.734980497715021,
+      "proxy_B": -4.734980497715021,
       "cells_better_worse_tie_missing": [
         6,
         12,
@@ -1267,8 +1482,8 @@
         "scores_file_rewritten_by_test": true,
         "scores_file_present_after_test": true
       },
-      "proxy_A": -7.863058447854579,
-      "proxy_B": -7.863058447854579,
+      "proxy_A": -8.660000521430753,
+      "proxy_B": -8.660000521430753,
       "cells_better_worse_tie_missing": [
         1,
         11,
@@ -1305,8 +1520,8 @@
     "(reference rtn row)": {
       "ok": true,
       "status": null,
-      "proxy_A": -10.249130357686736,
-      "proxy_B": -10.249130357686736,
+      "proxy_A": -11.307551766560325,
+      "proxy_B": -11.307551766560325,
       "cells_better_worse_tie_missing": [
         9,
         9,
@@ -1343,8 +1558,8 @@
     "(reference scaling_only row)": {
       "ok": true,
       "status": null,
-      "proxy_A": -4.267206223962991,
-      "proxy_B": -4.267206223962991,
+      "proxy_A": -4.684456858646756,
+      "proxy_B": -4.684456858646756,
       "cells_better_worse_tie_missing": [
         6,
         12,

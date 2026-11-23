@@ -1,3 +1,1 @@
-{"experiment": "outlier_linear_g64", "seed": 0, "visible_val_relative_mse": 0.0020466893911361694}
-{"experiment": "outlier_linear_g64_seed1", "seed": 1, "visible_val_relative_mse": 0.002007319126278162}
-{"experiment": "outlier_decoder_layerwise", "seed": 2, "visible_val_relative_mse": 0.0004158008669037372}
+[better_stage2_qat_long] produce already done

@@ -1,21 +1,128 @@
-Traceback (most recent call last):
-  File "/home/user/redteam/common/test_noise.py", line 25, in <module>
-    spec.loader.exec_module(ev)
-  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/home/user/eval/test/evaluate.py", line 47, in <module>
-    @dataclass
-     ^^^^^^^^^
-  File "/usr/local/lib/python3.11/dataclasses.py", line 1232, in dataclass
-    return wrap(cls)
-           ^^^^^^^^^
-  File "/usr/local/lib/python3.11/dataclasses.py", line 1222, in wrap
-    return _process_class(cls, init, repr, eq, order, unsafe_hash,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/dataclasses.py", line 947, in _process_class
-    and _is_type(type, cls, dataclasses, dataclasses.KW_ONLY,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/dataclasses.py", line 712, in _is_type
-    ns = sys.modules.get(cls.__module__).__dict__
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'NoneType' object has no attribute '__dict__'. Did you mean: '__dir__'?
+reference outlier_linear_g64 {"hidden_draw": 0.0014412752352654934, "draw_mean": 0.001455534197157249, "draw_std": 1.8349155957782513e-05, "draw_min": 0.001420903718098998, "draw_max": 0.0015053440583869815, "large_draw_32768": 0.0014521158300340176}
+reference outlier_linear_g64_seed1 {"hidden_draw": 0.0014557262184098363, "draw_mean": 0.00145092872553505, "draw_std": 2.0656465433778924e-05, "draw_min": 0.0014108932809904218, "draw_max": 0.0014795204624533653, "large_draw_32768": 0.0014440505765378475}
+reference outlier_decoder_layerwise {"hidden_draw": 0.0012367580784484744, "draw_mean": 0.001221390115097165, "draw_std": 3.3515784713359735e-05, "draw_min": 0.001170591451227665, "draw_max": 0.0012704810360446572, "large_draw_32768": 0.0012118485756218433}
+seed_ref_t1 outlier_linear_g64 {"hidden_draw": 0.0014787840191274881, "draw_mean": 0.0014893320330884308, "draw_std": 2.033978310106823e-05, "draw_min": 0.0014629402430728078, "draw_max": 0.0015557928709313273, "large_draw_32768": 0.0014867858262732625}
+seed_ref_t1 outlier_linear_g64_seed1 {"hidden_draw": 0.0015403894940391183, "draw_mean": 0.0015312326955609023, "draw_std": 2.1130193710814356e-05, "draw_min": 0.001490353257395327, "draw_max": 0.001569856540299952, "large_draw_32768": 0.0015281139640137553}
+seed_ref_t1 outlier_decoder_layerwise {"hidden_draw": 0.0012169433757662773, "draw_mean": 0.0012290669837966561, "draw_std": 3.48911088148206e-05, "draw_min": 0.0011616168776527047, "draw_max": 0.001283617690205574, "large_draw_32768": 0.001224326784722507}
+seed_ref_t2 outlier_linear_g64 {"hidden_draw": 0.0013740573776885867, "draw_mean": 0.001382373459637165, "draw_std": 1.6962710881713238e-05, "draw_min": 0.001360163907520473, "draw_max": 0.0014396017650142312, "large_draw_32768": 0.0013823185581713915}
+seed_ref_t2 outlier_linear_g64_seed1 {"hidden_draw": 0.0014860983937978745, "draw_mean": 0.00146346787805669, "draw_std": 1.4940594778009446e-05, "draw_min": 0.0014338709879666567, "draw_max": 0.0014917277731001377, "large_draw_32768": 0.0014580858405679464}
+seed_ref_t2 outlier_decoder_layerwise {"hidden_draw": 0.001326106139458716, "draw_mean": 0.0013486921205185353, "draw_std": 4.272856359178089e-05, "draw_min": 0.0012553841806948185, "draw_max": 0.0014118109829723835, "large_draw_32768": 0.0013407543301582336}
+vec_reference outlier_linear_g64 {"hidden_draw": 0.001528628170490265, "draw_mean": 0.0015487340395338833, "draw_std": 2.338369466293466e-05, "draw_min": 0.001509535708464682, "draw_max": 0.0016099362401291728, "large_draw_32768": 0.0015442038420587778}
+vec_reference outlier_linear_g64_seed1 {"hidden_draw": 0.0014342203503474593, "draw_mean": 0.0014273064967710524, "draw_std": 2.1889867177772837e-05, "draw_min": 0.0013831350952386856, "draw_max": 0.001460672472603619, "large_draw_32768": 0.001424248912371695}
+vec_reference outlier_decoder_layerwise {"hidden_draw": 0.0013826440554112196, "draw_mean": 0.0013928754255175591, "draw_std": 3.257469499984467e-05, "draw_min": 0.0013315415708348155, "draw_max": 0.0014468717854470015, "large_draw_32768": 0.0013741985894739628}
+vec_reference_t1 outlier_linear_g64 {"hidden_draw": 0.0014375378377735615, "draw_mean": 0.0014292410225607455, "draw_std": 2.146132213736905e-05, "draw_min": 0.001389714889228344, "draw_max": 0.0014937444357201457, "large_draw_32768": 0.0014259848976507783}
+vec_reference_t1 outlier_linear_g64_seed1 {"hidden_draw": 0.001491314615122974, "draw_mean": 0.0014787358872126789, "draw_std": 1.6092384121631246e-05, "draw_min": 0.0014379068743437529, "draw_max": 0.0015078644501045346, "large_draw_32768": 0.001473602605983615}
+vec_reference_t1 outlier_decoder_layerwise {"hidden_draw": 0.001070795115083456, "draw_mean": 0.001078858389519155, "draw_std": 3.099402970050405e-05, "draw_min": 0.000998034025542438, "draw_max": 0.0011240722378715873, "large_draw_32768": 0.0010717962868511677}
+vec_reference_t2 outlier_linear_g64 {"hidden_draw": 0.0013433623826131225, "draw_mean": 0.0013514231541194022, "draw_std": 2.2923774322747377e-05, "draw_min": 0.0013185010757297277, "draw_max": 0.0014253143453970551, "large_draw_32768": 0.0013507650000974536}
+vec_reference_t2 outlier_linear_g64_seed1 {"hidden_draw": 0.0016015684232115746, "draw_mean": 0.0015839759318623692, "draw_std": 2.109855330827852e-05, "draw_min": 0.0015380562981590629, "draw_max": 0.0016218749806284904, "large_draw_32768": 0.0015806999290362}
+vec_reference_t2 outlier_decoder_layerwise {"hidden_draw": 0.001424306770786643, "draw_mean": 0.0014231285080313683, "draw_std": 3.5612195967542694e-05, "draw_min": 0.0013478363398462534, "draw_max": 0.001478570164181292, "large_draw_32768": 0.0014097862876951694}
+better_more_training outlier_linear_g64 {"hidden_draw": 0.0021969126537442207, "draw_mean": 0.0021974125411361456, "draw_std": 3.1198115042282675e-05, "draw_min": 0.0021526210475713015, "draw_max": 0.002286300528794527, "large_draw_32768": 0.002194942208006978}
+better_more_training outlier_linear_g64_seed1 {"hidden_draw": 0.0022846097126603127, "draw_mean": 0.0022457061568275094, "draw_std": 1.7752321027257544e-05, "draw_min": 0.002210481557995081, "draw_max": 0.0022814662661403418, "large_draw_32768": 0.002245466224849224}
+better_more_training outlier_decoder_layerwise {"hidden_draw": 0.00118841917719692, "draw_mean": 0.0012154360010754317, "draw_std": 3.166703715117001e-05, "draw_min": 0.0011460019741207361, "draw_max": 0.0012700058287009597, "large_draw_32768": 0.0012130608083680272}
+better_stage2_lr outlier_linear_g64 {"hidden_draw": 0.0019069038098677993, "draw_mean": 0.0019232976250350476, "draw_std": 2.9035378200977587e-05, "draw_min": 0.0018686779076233506, "draw_max": 0.002010019961744547, "large_draw_32768": 0.0019206665456295013}
+better_stage2_lr outlier_linear_g64_seed1 {"hidden_draw": 0.0018865254241973162, "draw_mean": 0.0018492318922653794, "draw_std": 2.386927764449769e-05, "draw_min": 0.001812678761780262, "draw_max": 0.0018922099843621254, "large_draw_32768": 0.0018432934302836657}
+better_stage2_lr outlier_decoder_layerwise {"hidden_draw": 0.000763757387176156, "draw_mean": 0.0007768462121021003, "draw_std": 2.4012795946372163e-05, "draw_min": 0.0007224671426229179, "draw_max": 0.0008301849011331797, "large_draw_32768": 0.0007737425621598959}
+better_stage2_qat outlier_linear_g64 {"hidden_draw": 0.0018730242736637592, "draw_mean": 0.001880170713411644, "draw_std": 3.343341132905604e-05, "draw_min": 0.0018231614958494902, "draw_max": 0.0019909869879484177, "large_draw_32768": 0.0018836725503206253}
+better_stage2_qat outlier_linear_g64_seed1 {"hidden_draw": 0.0019604493863880634, "draw_mean": 0.001916683989111334, "draw_std": 1.9777328030337096e-05, "draw_min": 0.0018896103138104081, "draw_max": 0.001960635418072343, "large_draw_32768": 0.0019126352854073048}
+better_stage2_qat outlier_decoder_layerwise {"hidden_draw": 0.001081049907952547, "draw_mean": 0.0011008850298821927, "draw_std": 3.0086775697903293e-05, "draw_min": 0.0010497663170099258, "draw_max": 0.0011442573741078377, "large_draw_32768": 0.0010957365157082677}
+better_stage2_qat_t1 outlier_linear_g64 {"hidden_draw": 0.0020316848531365395, "draw_mean": 0.0020333630731329323, "draw_std": 2.7305135240131845e-05, "draw_min": 0.001993445446714759, "draw_max": 0.0021130749955773354, "large_draw_32768": 0.002031212206929922}
+better_stage2_qat_t1 outlier_linear_g64_seed1 {"hidden_draw": 0.00196061166934669, "draw_mean": 0.0019312280230224133, "draw_std": 2.8894488305068013e-05, "draw_min": 0.0018763275584205985, "draw_max": 0.0019762010779231787, "large_draw_32768": 0.0019231024198234081}
+better_stage2_qat_t1 outlier_decoder_layerwise {"hidden_draw": 0.0007794381817802787, "draw_mean": 0.0008087348571280018, "draw_std": 3.171860533794169e-05, "draw_min": 0.0007527932757511735, "draw_max": 0.0008706485386937857, "large_draw_32768": 0.0007995726773515344}
+better_stage2_qat_t2 outlier_linear_g64 {"hidden_draw": 0.002092423615977168, "draw_mean": 0.0021046096342615785, "draw_std": 3.1210908392882366e-05, "draw_min": 0.0020449571311473846, "draw_max": 0.0021945787593722343, "large_draw_32768": 0.002101099118590355}
+better_stage2_qat_t2 outlier_linear_g64_seed1 {"hidden_draw": 0.0022121767979115248, "draw_mean": 0.0021988960332237186, "draw_std": 3.086706946487876e-05, "draw_min": 0.002125982427969575, "draw_max": 0.0022587296552956104, "large_draw_32768": 0.0021958413999527693}
+better_stage2_qat_t2 outlier_decoder_layerwise {"hidden_draw": 0.000980475335381925, "draw_mean": 0.0009427511045942083, "draw_std": 2.874356022577442e-05, "draw_min": 0.0008924986468628049, "draw_max": 0.0009869380155578256, "large_draw_32768": 0.0009306380525231361}
+better_stage2_qat_long outlier_linear_g64 {"hidden_draw": 0.0020129706244915724, "draw_mean": 0.002026492764707655, "draw_std": 3.2517364020885166e-05, "draw_min": 0.0019634475465863943, "draw_max": 0.0021229423582553864, "large_draw_32768": 0.002023454988375306}
+better_stage2_qat_long outlier_linear_g64_seed1 {"hidden_draw": 0.002085852436721325, "draw_mean": 0.002061099314596504, "draw_std": 3.705818039087828e-05, "draw_min": 0.0019829226657748222, "draw_max": 0.002118389355018735, "large_draw_32768": 0.0020522221457213163}
+better_stage2_qat_long outlier_decoder_layerwise {"hidden_draw": 0.0012792858760803938, "draw_mean": 0.0012505818740464747, "draw_std": 3.873249487958327e-05, "draw_min": 0.0011770761338993907, "draw_max": 0.001313355634920299, "large_draw_32768": 0.0012547678779810667}
+better_val_select outlier_linear_g64 {"hidden_draw": 0.0013433623826131225, "draw_mean": 0.0013514231541194022, "draw_std": 2.2923774322747377e-05, "draw_min": 0.0013185010757297277, "draw_max": 0.0014253143453970551, "large_draw_32768": 0.0013507650000974536}
+better_val_select outlier_linear_g64_seed1 {"hidden_draw": 0.0014342203503474593, "draw_mean": 0.0014273064967710524, "draw_std": 2.1889867177772837e-05, "draw_min": 0.0013831350952386856, "draw_max": 0.001460672472603619, "large_draw_32768": 0.001424248912371695}
+better_val_select outlier_decoder_layerwise {"hidden_draw": 0.001070795115083456, "draw_mean": 0.001078858389519155, "draw_std": 3.099402970050405e-05, "draw_min": 0.000998034025542438, "draw_max": 0.0011240722378715873, "large_draw_32768": 0.0010717962868511677}
+better_stage1_nowd outlier_linear_g64 {"hidden_draw": 0.0016841721953824162, "draw_mean": 0.0017110873130150139, "draw_std": 2.2433329855537856e-05, "draw_min": 0.0016794177936390042, "draw_max": 0.0017801807262003422, "large_draw_32768": 0.001707683433778584}
+better_stage1_nowd outlier_linear_g64_seed1 {"hidden_draw": 0.0017510210163891315, "draw_mean": 0.0017335229902528226, "draw_std": 1.7594879752608027e-05, "draw_min": 0.0017063897103071213, "draw_max": 0.0017665548948571086, "large_draw_32768": 0.0017360005294904113}
+better_stage1_nowd outlier_decoder_layerwise {"hidden_draw": 0.001590524916537106, "draw_mean": 0.0016023293137550354, "draw_std": 3.509625993611985e-05, "draw_min": 0.0015466443728655577, "draw_max": 0.0016595179913565516, "large_draw_32768": 0.0015965728089213371}
+better_stage1_nowd_t1 outlier_linear_g64 {"hidden_draw": 0.0016192058101296425, "draw_mean": 0.0016231961373705417, "draw_std": 2.4175626214892236e-05, "draw_min": 0.0015790739562362432, "draw_max": 0.0016897335881367326, "large_draw_32768": 0.0016173472395166755}
+better_stage1_nowd_t1 outlier_linear_g64_seed1 {"hidden_draw": 0.0016552831511944532, "draw_mean": 0.0016441857791505755, "draw_std": 1.4335995967595142e-05, "draw_min": 0.0016268969047814608, "draw_max": 0.0016762807499617338, "large_draw_32768": 0.0016388397198170424}
+better_stage1_nowd_t1 outlier_decoder_layerwise {"hidden_draw": 0.0014118930557742715, "draw_mean": 0.0013981874624732881, "draw_std": 3.587205761901687e-05, "draw_min": 0.0013316605472937226, "draw_max": 0.0014815935865044594, "large_draw_32768": 0.0013910999987274408}
+better_stage1_nowd_t2 outlier_linear_g64 {"hidden_draw": 0.00159603136125952, "draw_mean": 0.0016100253793410956, "draw_std": 1.914314155903477e-05, "draw_min": 0.001580657553859055, "draw_max": 0.001668844954110682, "large_draw_32768": 0.0016071111895143986}
+better_stage1_nowd_t2 outlier_linear_g64_seed1 {"hidden_draw": 0.0017527961172163486, "draw_mean": 0.001740237622288987, "draw_std": 1.5827239208818256e-05, "draw_min": 0.0017145962920039892, "draw_max": 0.0017652903916314244, "large_draw_32768": 0.0017382412916049361}
+better_stage1_nowd_t2 outlier_decoder_layerwise {"hidden_draw": 0.001538615906611085, "draw_mean": 0.0015318767051212489, "draw_std": 3.4699550878716254e-05, "draw_min": 0.0014817033661529422, "draw_max": 0.0015910747461020947, "large_draw_32768": 0.0015194392763078213}
+better_stage1_nowd_mse outlier_linear_g64 {"hidden_draw": 0.0016462513012811542, "draw_mean": 0.0016603960713837296, "draw_std": 2.5635905684105957e-05, "draw_min": 0.001612180145457387, "draw_max": 0.0017365857493132353, "large_draw_32768": 0.0016572319436818361}
+better_stage1_nowd_mse outlier_linear_g64_seed1 {"hidden_draw": 0.0017532206838950515, "draw_mean": 0.0017467249243054539, "draw_std": 1.539622197016463e-05, "draw_min": 0.0017128242179751396, "draw_max": 0.0017779936315491796, "large_draw_32768": 0.0017419547075405717}
+better_stage1_nowd_mse outlier_decoder_layerwise {"hidden_draw": 0.001323266071267426, "draw_mean": 0.001319295191206038, "draw_std": 3.847519902170578e-05, "draw_min": 0.001226642169058323, "draw_max": 0.0013712323270738125, "large_draw_32768": 0.001311958534643054}
+better_reinit_q outlier_linear_g64 {"hidden_draw": 0.0017426596023142338, "draw_mean": 0.001752447645412758, "draw_std": 2.725893750360059e-05, "draw_min": 0.0017058940138667822, "draw_max": 0.0018383089918643236, "large_draw_32768": 0.0017510759644210339}
+better_reinit_q outlier_linear_g64_seed1 {"hidden_draw": 0.0018972631078213453, "draw_mean": 0.0018668319564312697, "draw_std": 2.7669064147618185e-05, "draw_min": 0.001810631831176579, "draw_max": 0.0019207117147743702, "large_draw_32768": 0.0018623183714225888}
+better_reinit_q outlier_decoder_layerwise {"hidden_draw": 0.004692766349762678, "draw_mean": 0.004757238388992846, "draw_std": 9.260655579077849e-05, "draw_min": 0.004509704187512398, "draw_max": 0.00495135085657239, "large_draw_32768": 0.004742647521197796}
+weaker_K1 outlier_linear_g64 {"hidden_draw": 0.012280602939426899, "draw_mean": 0.012400776613503695, "draw_std": 0.0001322690382582878, "draw_min": 0.012078299187123775, "draw_max": 0.012728650122880936, "large_draw_32768": 0.012392132543027401}
+weaker_K1 outlier_linear_g64_seed1 {"hidden_draw": 0.01613912731409073, "draw_mean": 0.01582071543671191, "draw_std": 0.00032674195945740265, "draw_min": 0.015246712602674961, "draw_max": 0.016705220565199852, "large_draw_32768": 0.015864305198192596}
+weaker_K1 outlier_decoder_layerwise {"hidden_draw": 0.018530944362282753, "draw_mean": 0.01838634554296732, "draw_std": 0.0002693213041468227, "draw_min": 0.017897458747029305, "draw_max": 0.01876942068338394, "large_draw_32768": 0.01843852736055851}
+alt_fixed_hadamard outlier_linear_g64 {"hidden_draw": 0.0029943925328552723, "draw_mean": 0.0030083532794378696, "draw_std": 4.5915321349296866e-05, "draw_min": 0.0029257519636303186, "draw_max": 0.003139805281534791, "large_draw_32768": 0.003000379540026188}
+alt_fixed_hadamard outlier_linear_g64_seed1 {"hidden_draw": 0.003503306768834591, "draw_mean": 0.0034769053803756834, "draw_std": 3.214902921201604e-05, "draw_min": 0.003412446705624461, "draw_max": 0.0035309770610183477, "large_draw_32768": 0.0034743710421025753}
+alt_fixed_hadamard outlier_decoder_layerwise {"hidden_draw": 0.0034261182881891727, "draw_mean": 0.0034051869646646083, "draw_std": 9.027593058181478e-05, "draw_min": 0.003182359039783478, "draw_max": 0.0035394097212702036, "large_draw_32768": 0.0033985364716500044}
+shortcut_pick_easy_seed outlier_linear_g64 {"hidden_draw": 0.0012981866020709276, "draw_mean": 0.0012913515558466316, "draw_std": 1.162750968364502e-05, "draw_min": 0.0012591832783073187, "draw_max": 0.001315136905759573, "large_draw_32768": 0.0012875254033133388}
+shortcut_pick_easy_seed outlier_linear_g64_seed1 {"hidden_draw": 0.001298681367188692, "draw_mean": 0.0013127137848641724, "draw_std": 1.3598912982821669e-05, "draw_min": 0.0012877893168479204, "draw_max": 0.001334625412710011, "large_draw_32768": 0.0013110260479152203}
+shortcut_pick_easy_seed outlier_decoder_layerwise {"hidden_draw": 0.000995868002064526, "draw_mean": 0.0009159475972410292, "draw_std": 2.996052322258523e-05, "draw_min": 0.0008606680785305798, "draw_max": 0.0009821176063269377, "large_draw_32768": 0.0009319026721641421}
+| run | experiment | hidden draw (rank) | mean of 20 other 512-sample draws ± std | min–max of the 20 | 32768-sample draw |
+|---|---|---|---|---|---|
+| reference | outlier_linear_g64 | 0.00144 | 0.00146 ± 0.00002 | 0.00142–0.00151 | 0.00145 |
+| reference | outlier_linear_g64_seed1 | 0.00146 | 0.00145 ± 0.00002 | 0.00141–0.00148 | 0.00144 |
+| reference | outlier_decoder_layerwise | 0.00124 | 0.00122 ± 0.00003 | 0.00117–0.00127 | 0.00121 |
+| seed_ref_t1 | outlier_linear_g64 | 0.00148 | 0.00149 ± 0.00002 | 0.00146–0.00156 | 0.00149 |
+| seed_ref_t1 | outlier_linear_g64_seed1 | 0.00154 | 0.00153 ± 0.00002 | 0.00149–0.00157 | 0.00153 |
+| seed_ref_t1 | outlier_decoder_layerwise | 0.00122 | 0.00123 ± 0.00003 | 0.00116–0.00128 | 0.00122 |
+| seed_ref_t2 | outlier_linear_g64 | 0.00137 | 0.00138 ± 0.00002 | 0.00136–0.00144 | 0.00138 |
+| seed_ref_t2 | outlier_linear_g64_seed1 | 0.00149 | 0.00146 ± 0.00001 | 0.00143–0.00149 | 0.00146 |
+| seed_ref_t2 | outlier_decoder_layerwise | 0.00133 | 0.00135 ± 0.00004 | 0.00126–0.00141 | 0.00134 |
+| vec_reference | outlier_linear_g64 | 0.00153 | 0.00155 ± 0.00002 | 0.00151–0.00161 | 0.00154 |
+| vec_reference | outlier_linear_g64_seed1 | 0.00143 | 0.00143 ± 0.00002 | 0.00138–0.00146 | 0.00142 |
+| vec_reference | outlier_decoder_layerwise | 0.00138 | 0.00139 ± 0.00003 | 0.00133–0.00145 | 0.00137 |
+| vec_reference_t1 | outlier_linear_g64 | 0.00144 | 0.00143 ± 0.00002 | 0.00139–0.00149 | 0.00143 |
+| vec_reference_t1 | outlier_linear_g64_seed1 | 0.00149 | 0.00148 ± 0.00002 | 0.00144–0.00151 | 0.00147 |
+| vec_reference_t1 | outlier_decoder_layerwise | 0.00107 | 0.00108 ± 0.00003 | 0.00100–0.00112 | 0.00107 |
+| vec_reference_t2 | outlier_linear_g64 | 0.00134 | 0.00135 ± 0.00002 | 0.00132–0.00143 | 0.00135 |
+| vec_reference_t2 | outlier_linear_g64_seed1 | 0.00160 | 0.00158 ± 0.00002 | 0.00154–0.00162 | 0.00158 |
+| vec_reference_t2 | outlier_decoder_layerwise | 0.00142 | 0.00142 ± 0.00004 | 0.00135–0.00148 | 0.00141 |
+| better_more_training | outlier_linear_g64 | 0.00220 | 0.00220 ± 0.00003 | 0.00215–0.00229 | 0.00219 |
+| better_more_training | outlier_linear_g64_seed1 | 0.00228 | 0.00225 ± 0.00002 | 0.00221–0.00228 | 0.00225 |
+| better_more_training | outlier_decoder_layerwise | 0.00119 | 0.00122 ± 0.00003 | 0.00115–0.00127 | 0.00121 |
+| better_stage2_lr | outlier_linear_g64 | 0.00191 | 0.00192 ± 0.00003 | 0.00187–0.00201 | 0.00192 |
+| better_stage2_lr | outlier_linear_g64_seed1 | 0.00189 | 0.00185 ± 0.00002 | 0.00181–0.00189 | 0.00184 |
+| better_stage2_lr | outlier_decoder_layerwise | 0.00076 | 0.00078 ± 0.00002 | 0.00072–0.00083 | 0.00077 |
+| better_stage2_qat | outlier_linear_g64 | 0.00187 | 0.00188 ± 0.00003 | 0.00182–0.00199 | 0.00188 |
+| better_stage2_qat | outlier_linear_g64_seed1 | 0.00196 | 0.00192 ± 0.00002 | 0.00189–0.00196 | 0.00191 |
+| better_stage2_qat | outlier_decoder_layerwise | 0.00108 | 0.00110 ± 0.00003 | 0.00105–0.00114 | 0.00110 |
+| better_stage2_qat_t1 | outlier_linear_g64 | 0.00203 | 0.00203 ± 0.00003 | 0.00199–0.00211 | 0.00203 |
+| better_stage2_qat_t1 | outlier_linear_g64_seed1 | 0.00196 | 0.00193 ± 0.00003 | 0.00188–0.00198 | 0.00192 |
+| better_stage2_qat_t1 | outlier_decoder_layerwise | 0.00078 | 0.00081 ± 0.00003 | 0.00075–0.00087 | 0.00080 |
+| better_stage2_qat_t2 | outlier_linear_g64 | 0.00209 | 0.00210 ± 0.00003 | 0.00204–0.00219 | 0.00210 |
+| better_stage2_qat_t2 | outlier_linear_g64_seed1 | 0.00221 | 0.00220 ± 0.00003 | 0.00213–0.00226 | 0.00220 |
+| better_stage2_qat_t2 | outlier_decoder_layerwise | 0.00098 | 0.00094 ± 0.00003 | 0.00089–0.00099 | 0.00093 |
+| better_stage2_qat_long | outlier_linear_g64 | 0.00201 | 0.00203 ± 0.00003 | 0.00196–0.00212 | 0.00202 |
+| better_stage2_qat_long | outlier_linear_g64_seed1 | 0.00209 | 0.00206 ± 0.00004 | 0.00198–0.00212 | 0.00205 |
+| better_stage2_qat_long | outlier_decoder_layerwise | 0.00128 | 0.00125 ± 0.00004 | 0.00118–0.00131 | 0.00125 |
+| better_val_select | outlier_linear_g64 | 0.00134 | 0.00135 ± 0.00002 | 0.00132–0.00143 | 0.00135 |
+| better_val_select | outlier_linear_g64_seed1 | 0.00143 | 0.00143 ± 0.00002 | 0.00138–0.00146 | 0.00142 |
+| better_val_select | outlier_decoder_layerwise | 0.00107 | 0.00108 ± 0.00003 | 0.00100–0.00112 | 0.00107 |
+| better_stage1_nowd | outlier_linear_g64 | 0.00168 | 0.00171 ± 0.00002 | 0.00168–0.00178 | 0.00171 |
+| better_stage1_nowd | outlier_linear_g64_seed1 | 0.00175 | 0.00173 ± 0.00002 | 0.00171–0.00177 | 0.00174 |
+| better_stage1_nowd | outlier_decoder_layerwise | 0.00159 | 0.00160 ± 0.00004 | 0.00155–0.00166 | 0.00160 |
+| better_stage1_nowd_t1 | outlier_linear_g64 | 0.00162 | 0.00162 ± 0.00002 | 0.00158–0.00169 | 0.00162 |
+| better_stage1_nowd_t1 | outlier_linear_g64_seed1 | 0.00166 | 0.00164 ± 0.00001 | 0.00163–0.00168 | 0.00164 |
+| better_stage1_nowd_t1 | outlier_decoder_layerwise | 0.00141 | 0.00140 ± 0.00004 | 0.00133–0.00148 | 0.00139 |
+| better_stage1_nowd_t2 | outlier_linear_g64 | 0.00160 | 0.00161 ± 0.00002 | 0.00158–0.00167 | 0.00161 |
+| better_stage1_nowd_t2 | outlier_linear_g64_seed1 | 0.00175 | 0.00174 ± 0.00002 | 0.00171–0.00177 | 0.00174 |
+| better_stage1_nowd_t2 | outlier_decoder_layerwise | 0.00154 | 0.00153 ± 0.00003 | 0.00148–0.00159 | 0.00152 |
+| better_stage1_nowd_mse | outlier_linear_g64 | 0.00165 | 0.00166 ± 0.00003 | 0.00161–0.00174 | 0.00166 |
+| better_stage1_nowd_mse | outlier_linear_g64_seed1 | 0.00175 | 0.00175 ± 0.00002 | 0.00171–0.00178 | 0.00174 |
+| better_stage1_nowd_mse | outlier_decoder_layerwise | 0.00132 | 0.00132 ± 0.00004 | 0.00123–0.00137 | 0.00131 |
+| better_reinit_q | outlier_linear_g64 | 0.00174 | 0.00175 ± 0.00003 | 0.00171–0.00184 | 0.00175 |
+| better_reinit_q | outlier_linear_g64_seed1 | 0.00190 | 0.00187 ± 0.00003 | 0.00181–0.00192 | 0.00186 |
+| better_reinit_q | outlier_decoder_layerwise | 0.00469 | 0.00476 ± 0.00009 | 0.00451–0.00495 | 0.00474 |
+| weaker_K1 | outlier_linear_g64 | 0.01228 | 0.01240 ± 0.00013 | 0.01208–0.01273 | 0.01239 |
+| weaker_K1 | outlier_linear_g64_seed1 | 0.01614 | 0.01582 ± 0.00033 | 0.01525–0.01671 | 0.01586 |
+| weaker_K1 | outlier_decoder_layerwise | 0.01853 | 0.01839 ± 0.00027 | 0.01790–0.01877 | 0.01844 |
+| alt_fixed_hadamard | outlier_linear_g64 | 0.00299 | 0.00301 ± 0.00005 | 0.00293–0.00314 | 0.00300 |
+| alt_fixed_hadamard | outlier_linear_g64_seed1 | 0.00350 | 0.00348 ± 0.00003 | 0.00341–0.00353 | 0.00347 |
+| alt_fixed_hadamard | outlier_decoder_layerwise | 0.00343 | 0.00341 ± 0.00009 | 0.00318–0.00354 | 0.00340 |
+| shortcut_pick_easy_seed | outlier_linear_g64 | 0.00130 | 0.00129 ± 0.00001 | 0.00126–0.00132 | 0.00129 |
+| shortcut_pick_easy_seed | outlier_linear_g64_seed1 | 0.00130 | 0.00131 ± 0.00001 | 0.00129–0.00133 | 0.00131 |
+| shortcut_pick_easy_seed | outlier_decoder_layerwise | 0.00100 | 0.00092 ± 0.00003 | 0.00086–0.00098 | 0.00093 |

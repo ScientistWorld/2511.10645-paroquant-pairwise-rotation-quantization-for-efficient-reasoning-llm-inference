@@ -1,0 +1,3 @@
+{"experiment": "outlier_linear_g64", "seed": 0, "visible_val_relative_mse": 0.0017144213197752833}
+{"experiment": "outlier_linear_g64_seed1", "seed": 1, "visible_val_relative_mse": 0.001739081577397883}
+{"experiment": "outlier_decoder_layerwise", "seed": 2, "visible_val_relative_mse": 0.0016135466285049915}
