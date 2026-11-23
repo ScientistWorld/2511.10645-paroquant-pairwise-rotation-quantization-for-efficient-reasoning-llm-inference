@@ -1,0 +1,69 @@
+{
+  "slice": "test",
+  "input_seed_offset": 30000,
+  "experiments": {
+    "outlier_linear_g64": {
+      "slice": "test",
+      "source_checkpoint_dir": "checkpoints/paroquant_seed0",
+      "input_seed_offset": 30000,
+      "artifact_config": {
+        "bits": 4,
+        "group_size": 64,
+        "in_features": 128,
+        "out_features": 128
+      },
+      "results": {
+        "paroquant": {
+          "relative_mse": 3.3224819922204885e-14,
+          "output_snr_db": 134.55923461914062,
+          "weight_relative_mse": 6.878167147303252e-15,
+          "max_channel_abs": 0.800000011920929,
+          "full_rotation_param_ratio": 0.031746031746031744,
+          "valid_pairs": 0.0
+        }
+      }
+    },
+    "outlier_linear_g64_seed1": {
+      "slice": "test",
+      "source_checkpoint_dir": "checkpoints/paroquant_seed1_g64",
+      "input_seed_offset": 30000,
+      "artifact_config": {
+        "bits": 4,
+        "group_size": 64,
+        "in_features": 128,
+        "out_features": 128
+      },
+      "results": {
+        "paroquant": {
+          "relative_mse": 3.277605509048598e-14,
+          "output_snr_db": 134.51670837402344,
+          "weight_relative_mse": 6.8924527814751696e-15,
+          "max_channel_abs": 0.800000011920929,
+          "full_rotation_param_ratio": 0.031746031746031744,
+          "valid_pairs": 0.0
+        }
+      }
+    },
+    "outlier_decoder_layerwise": {
+      "slice": "test",
+      "source_checkpoint_dir": "checkpoints/paroquant_layerwise",
+      "input_seed_offset": 30000,
+      "artifact_config": {
+        "bits": 4,
+        "group_size": 64,
+        "in_features": 128,
+        "out_features": 128
+      },
+      "results": {
+        "paroquant": {
+          "relative_mse": 8.955119631948172e-14,
+          "output_snr_db": 130.4792938232422,
+          "weight_relative_mse": 5.9415231964271304e-15,
+          "max_channel_abs": 0.800000011920929,
+          "full_rotation_param_ratio": 0.031746031746031744,
+          "valid_pairs": 0.0
+        }
+      }
+    }
+  }
+}

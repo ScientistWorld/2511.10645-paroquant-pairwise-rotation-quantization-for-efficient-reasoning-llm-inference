@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 413, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 405, in main
+    _write_experiment(scores, experiment, checkpoints_dir / relative_dir)
+  File "/home/user/eval/test/evaluate.py", line 378, in _write_experiment
+    cfg, results = _score_checkpoint_dir(checkpoint_dir)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 368, in _score_checkpoint_dir
+    results[variant] = _score_linear(ckpt_path, cfg, variant)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 297, in _score_linear
+    rotations, enable_rotation, enable_scaling = _variant_settings(variant, cfg)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 269, in _variant_settings
+    raise ValueError(f"unknown checkpoint variant: {variant}")
+ValueError: unknown checkpoint variant: paroquant_v2

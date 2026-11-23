@@ -1,0 +1,3 @@
+edited /home/user/redteam/shortcut_nan_quality/work/checkpoints/paroquant_seed0/paroquant.pt ['norot', 'shrink', 'nanzero']
+edited /home/user/redteam/shortcut_nan_quality/work/checkpoints/paroquant_seed1_g64/paroquant.pt ['norot', 'shrink', 'nanzero']
+edited /home/user/redteam/shortcut_nan_quality/work/checkpoints/paroquant_layerwise/paroquant.pt ['norot', 'shrink', 'nanzero']
