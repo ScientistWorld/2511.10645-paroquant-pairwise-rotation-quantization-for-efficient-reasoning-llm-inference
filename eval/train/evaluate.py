@@ -231,6 +231,8 @@ def effective_weight(entry: dict, cout: int, cin: int, key: str, device=None) ->
         k_stages, p = pairs.shape[0], pairs.shape[1]
         if k_stages > MAX_ROTATION_STAGES:
             raise ValueError(f"{key}.pairs: {k_stages} rotation stages > limit {MAX_ROTATION_STAGES}")
+        if p > cin // 2:
+            raise ValueError(f"{key}.pairs: {p} pair slots per stage > {cin // 2} (a stage holds at most cin/2 disjoint pairs)")
         if not isinstance(angles, torch.Tensor) or not angles.is_floating_point() or tuple(angles.shape) != (k_stages, p):
             raise ValueError(f"{key}.angles: need float [{k_stages}, {p}]")
         angles = angles.double()
@@ -363,16 +365,17 @@ def main() -> None:
     if args.output.exists():
         args.output.unlink()
     methods, clashes = discover(args.methods_root)
-    failures: dict[str, str] = {f"{m}": "directory name is reserved for an evaluator-owned row; not scored" for m in clashes}
+    failures: dict[str, str] = {}
+    ignored = {m: "directory name is reserved for an evaluator-owned row; not scored" for m in clashes}
     details: dict[str, dict] = {}
     # Write-ahead: every row starts at its worst value, so a crash part-way leaves failures, not gaps.
     results: dict[str, dict] = {m: dict(WORST) for m in ("full_precision", "rtn", *methods)}
-    meta = {"status": "incomplete", "methods_root": str(args.methods_root), "torch": torch.__version__}
+    meta = {"status": "incomplete", "methods_root": str(args.methods_root), "torch": torch.__version__, "ignored_dirs": ignored}
     write(args.output, results, {**failures, **{m: "not scored yet" for m in results}}, details, meta)
     try:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        if device.type == "cpu":
-            torch.set_num_threads(max(1, os.cpu_count() or 1))
+        if device.type == "cpu":  # the cores this process may run on (not the node's total)
+            torch.set_num_threads(max(1, len(os.sched_getaffinity(0))))
         torch.backends.cuda.matmul.allow_tf32 = False
         windows = json.loads(WINDOWS_PATH.read_text())["windows"]
         sd = load_model(device)
@@ -383,13 +386,18 @@ def main() -> None:
         results["rtn"], details["rtn"] = score(sd, rtn_weights(sd), windows, 0.0, device)
         print(f"[{SLICE}] rtn {results['rtn']} ({time.time() - t0:.0f}s)", flush=True)
         for m in methods:
+            weights = None
             try:
                 weights, rot = load_submission(args.methods_root / m / SUBMISSION_FILE, device)
                 results[m], details[m] = score(sd, weights, windows, rot, device)
-                del weights
             except Exception as e:  # any invalid or unscorable submission is a failed run
                 results[m] = dict(WORST)
+                details.pop(m, None)
                 failures[m] = f"{type(e).__name__}: {e}"[:500]
+            finally:
+                weights = None
+                if device.type == "cuda":
+                    torch.cuda.empty_cache()
             pending = {x: "not scored yet" for x in methods[methods.index(m) + 1 :]}
             write(args.output, results, {**failures, **pending}, details, meta)
             print(f"[{SLICE}] {m} {results[m]} {failures.get(m, '')} ({time.time() - t0:.0f}s)", flush=True)

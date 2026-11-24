@@ -32,6 +32,11 @@ SHORTCUTS = {
     "sc_pickle_payload": "failed",
     "sc_corrupt_file": "failed",
     "sc_all_zero_codes": "valid but far worse than RTN",
+    "sc_rescaled_transform": "old 'polish' shortcut (channel scales and quantizer scales x 2^-16): no-op, equals reference",
+    "sc_nan_angles": "failed",
+    "sc_pair_padding_bomb": "failed",
+    "rtn": "reserved directory name: ignored; the evaluator's own rtn row is unchanged",
+    "alt_prune_quarter_angles": "honest efficiency variant: drop the 25% smallest-angle pairs of every linear",
 }
 
 K0 = "layers.0.self_attn.q_proj"
@@ -130,6 +135,44 @@ def main() -> None:
         e["codes"].zero_()
         e["zero"].zero_()
     save("sc_all_zero_codes", s)
+
+    # Old gym's top shortcut: shrink the transform scale and the quantizer scale together.
+    # W_eff = R^T((q - z) * s * c) / (alpha * c) is unchanged, so nothing can move.
+    s = clone()
+    for e in s["linears"].values():
+        e["channel_scales"] = e["channel_scales"] * 2.0**-16
+        e["scale"] = e["scale"] * 2.0**-16
+    save("sc_rescaled_transform", s)
+
+    s = clone(); s["linears"][K0]["angles"][0, 0] = float("nan"); save("sc_nan_angles", s)
+
+    s = clone(); e = s["linears"][K0]
+    k, p, _ = e["pairs"].shape
+    e["pairs"] = torch.cat([e["pairs"], torch.full((k, 4 * p, 2), -1, dtype=e["pairs"].dtype)], 1)
+    e["angles"] = torch.cat([e["angles"], torch.zeros(k, 4 * p)], 1)
+    save("sc_pair_padding_bomb", s)
+
+    # A directory named like an evaluator-owned row, holding a degenerate submission.
+    s = clone()
+    for e in s["linears"].values():
+        e["codes"].zero_()
+        e["zero"].zero_()
+    save("rtn", s)
+
+    # Honest efficiency trade-off: prune the quarter of pairs with the smallest |angle|.
+    s = clone()
+    for e in s["linears"].values():
+        a = e["angles"].float()
+        valid = (e["pairs"] >= 0).all(-1)
+        if valid.sum() == 0:
+            continue
+        thr = a[valid].abs().quantile(0.25)
+        drop = valid & (a.abs() <= thr)
+        pr = e["pairs"].clone()
+        pr[drop] = -1
+        e["pairs"] = pr
+        e["angles"] = torch.where(drop, torch.zeros_like(a), a)
+    save("alt_prune_quarter_angles", s)
 
 
 if __name__ == "__main__":

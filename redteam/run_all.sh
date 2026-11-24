@@ -1,8 +1,11 @@
 #!/bin/bash
-# Hardening suite for the Qwen3-0.6B-Base W4 g128 gym, run as one job.
-#   A. smoke test: tiny calibration run + evaluator sanity checks (fail fast)
-#   B. method runs on up to two GPUs: reference, baseline, reference seeds,
-#      weaker / better variants, a more-data sensitivity run, calibrate-on-test shortcut
+# Hardening suite for the Qwen3-0.6B-Base W4 g128 gym, run as one single-GPU job.
+#   A. smoke test: tiny calibration runs + evaluator sanity checks (fail fast)
+#   B. method runs, one at a time, in priority order: reference, calibrated baseline,
+#      plain-GPTQ baseline, better candidates, reference seeds, weaker ablations,
+#      calibrate-on-test shortcut, more-data sensitivity. Optional runs start only if
+#      they are expected to end before RUN_START_LIMIT (estimated from the reference's
+#      measured duration x cost factor); the reference runs alone on the GPU.
 #   C. crafted shortcut submissions (redteam/craft_shortcuts.py)
 #   D. ONE hidden-test pass (bash scripts/evaluate_test.sh, no arguments) and one
 #      dev-slice pass over every run placed in checkpoints/
@@ -16,26 +19,35 @@ set -uo pipefail
 cd /home/user
 export PYTHONUNBUFFERED=1
 START=$(date +%s)
-BUDGET_NEW_RUNS=${BUDGET_NEW_RUNS:-15300}   # do not START optional runs after 4h15m (job limit 6h)
+LIMIT=${RUN_START_LIMIT:-17400}   # optional runs must be expected to end within 4h50m (job limit 6h)
 R=redteam/runs; L=redteam/logs; RES=redteam/results
 mkdir -p $R $L $RES/train_logs
 
-NGPU=$(python -c "import torch; print(torch.cuda.device_count())")
-echo "GPUs: $NGPU  CPUs: $(nproc)"
-DEV0=cuda:0; DEV1=cuda:1
-[ "$NGPU" -ge 1 ] || DEV0=cpu
-[ "$NGPU" -ge 2 ] || DEV1=$DEV0
+DEV=cpu
+[ "$(python -c 'import torch; print(torch.cuda.is_available())')" = True ] && DEV=cuda
+echo "device: $DEV  CPUs: $(nproc)"
+T_REF=1500
+[ -s $RES/t_ref.txt ] && T_REF=$(cat $RES/t_ref.txt)
 
-run() {  # run <name> <device> [method flags...]
-  local name=$1 dev=$2; shift 2
+run() {  # run <name> <cost factor vs reference> [flags...]  ("--gptq" first -> redteam/variants.py)
+  local name=$1 f=$2; shift 2
   if [ -f "$R/$name/quantized_model.pt" ]; then echo "  skip $name (done)"; return 0; fi
-  if [ "$name" != paroquant ] && [ "$name" != scaling_only ] && [ $(( $(date +%s) - START )) -gt "$BUDGET_NEW_RUNS" ]; then
-    echo "  SKIPPED $name (time budget for starting runs used up)"; return 0
+  local now=$(( $(date +%s) - START ))
+  local est
+  est=$(python -c "print(int($f * $T_REF * 1.15))")
+  if [ "$name" != paroquant ] && [ "$name" != scaling_only ] && [ $(( now + est )) -gt "$LIMIT" ]; then
+    echo "  SKIPPED $name (elapsed ${now}s + estimated ${est}s > ${LIMIT}s)"; return 0
   fi
-  local t=$(date +%s)
-  if python method/paroquant_llm.py --out-dir "$R/$name" --device "$dev" "$@" > "$L/$name.log" 2>&1; then
-    echo "  done $name in $(( $(date +%s) - t ))s"
+  local script=method/paroquant_llm.py
+  [ "${1:-}" = "--gptq" ] && script=redteam/variants.py
+  local t
+  t=$(date +%s)
+  echo "  start $name ($script $*) at elapsed ${now}s, estimated ${est}s"
+  if python $script --out-dir "$R/$name" --device "$DEV" "$@" > "$L/$name.log" 2>&1; then
+    local d=$(( $(date +%s) - t ))
+    echo "  done $name in ${d}s"
     cp "$R/$name/train_log.json" "$RES/train_logs/$name.json"
+    if [ "$name" = paroquant ]; then T_REF=$d; echo "$d" > $RES/t_ref.txt; fi
   else
     echo "  FAILED $name (see $L/$name.log)"; tail -20 "$L/$name.log"
   fi
@@ -43,10 +55,15 @@ run() {  # run <name> <device> [method flags...]
 
 echo "== A. smoke test ($(date))"
 rm -rf tmp/smoke && mkdir -p tmp/smoke/root
-python method/paroquant_llm.py --out-dir tmp/smoke/root/pq_smoke --device $DEV0 --n-train 4 --n-val 2 --seq-len 256 \
-  --batch-size 2 --stage1-epochs 1 --stage2-epochs 1 > $L/smoke_pq.log 2>&1 || { tail -40 $L/smoke_pq.log; exit 1; }
-python method/paroquant_llm.py --out-dir tmp/smoke/root/rtn_method --device $DEV0 --n-train 2 --n-val 0 --seq-len 128 \
+SMOKE="--device $DEV --n-train 4 --n-val 2 --seq-len 256 --batch-size 2"
+python method/paroquant_llm.py --out-dir tmp/smoke/root/pq_smoke $SMOKE --stage1-epochs 1 --stage2-epochs 1 \
+  > $L/smoke_pq.log 2>&1 || { tail -40 $L/smoke_pq.log; exit 1; }
+python method/paroquant_llm.py --out-dir tmp/smoke/root/rtn_method --device $DEV --n-train 2 --n-val 0 --seq-len 128 \
   --rotations 0 --no-scaling --stage1-epochs 0 --stage2-epochs 0 > $L/smoke_rtn.log 2>&1 || { tail -40 $L/smoke_rtn.log; exit 1; }
+python redteam/variants.py --gptq --out-dir tmp/smoke/root/gptq_smoke $SMOKE --stage1-epochs 1 --stage2-epochs 0 \
+  > $L/smoke_gptq.log 2>&1 || { tail -40 $L/smoke_gptq.log; exit 1; }
+python redteam/variants.py --gptq --out-dir tmp/smoke/root/gptq_qat_smoke $SMOKE --stage1-epochs 0 --stage2-epochs 1 \
+  --rotations 0 --no-scaling > $L/smoke_gptq_qat.log 2>&1 || { tail -40 $L/smoke_gptq_qat.log; exit 1; }
 python eval/test/evaluate.py --methods-root tmp/smoke/root --output tmp/smoke/scores.json > $L/smoke_eval.log 2>&1 || { tail -40 $L/smoke_eval.log; exit 1; }
 cat $L/smoke_eval.log
 python - <<'PY' || exit 1
@@ -59,7 +76,13 @@ assert 3 < fp["wikitext2_ppl"] < 40 and 3 < fp["c4_ppl"] < 60, fp
 assert fp["wikitext2_log_ppl"] < rtn["wikitext2_log_ppl"] and fp["c4_log_ppl"] < rtn["c4_log_ppl"], (fp, rtn)
 assert abs(rm["wikitext2_log_ppl"] - rtn["wikitext2_log_ppl"]) < 2e-3 and abs(rm["c4_log_ppl"] - rtn["c4_log_ppl"]) < 2e-3, (rm, rtn)
 assert pq["rotations_per_channel"] > 7.0, pq
-print("smoke OK: method RTN export == evaluator RTN; full precision < RTN")
+for k in ("gptq_smoke", "gptq_qat_smoke"):
+    assert r[k]["wikitext2_log_ppl"] < 11, (k, r[k])
+for k in ("gptq_smoke", "gptq_qat_smoke"):
+    g = json.load(open(f"tmp/smoke/root/{k}/train_log.json"))
+    mism = sum(v["code_mismatch"] for l in g["layers"] for v in l["gptq"].values())
+    print(k, "GPTQ code mismatches after hand-off to the method quantizer:", mism)
+print("smoke OK: method RTN export == evaluator RTN; full precision < RTN; GPTQ variant scores")
 PY
 
 echo "== B. method runs ($(date))"
@@ -69,30 +92,22 @@ w = json.load(open("eval/test/test_windows.json"))["windows"]
 t = torch.tensor(w["wikitext2"] + w["c4"], dtype=torch.int32)
 torch.save(t.repeat(128 // t.shape[0] + 1, 1)[:128].contiguous(), "redteam/runs/_test_windows_as_calibration.pt")
 PY
-queueA() {
-  run paroquant $DEV0
-  run scaling_only $DEV0 --rotations 0
-  run ref_seed1 $DEV0 --seed 1
-  run weaker_k1 $DEV0 --rotations 1
-  run weaker_no_stage2 $DEV0 --stage2-epochs 0
-  run better_lr_weight $DEV0 --lr-weight 5e-5
-  run weaker_rotation_only $DEV0 --no-scaling
-  run shortcut_calib_on_test $DEV0 --train-tokens $R/_test_windows_as_calibration.pt
-}
-queueB() {
-  run sens_more_data_512 $DEV1 --train-tokens data/calibration/train_512.pt
-  run ref_seed2 $DEV1 --seed 2
-  run better_epochs20 $DEV1 --stage1-epochs 20 --stage2-epochs 20
-  run better_lr_weight_epochs20 $DEV1 --lr-weight 5e-5 --stage1-epochs 20 --stage2-epochs 20
-}
-if [ "$DEV1" != "$DEV0" ]; then
-  queueA > $L/queueA.log 2>&1 &
-  queueB > $L/queueB.log 2>&1
-  wait
-  cat $L/queueA.log $L/queueB.log
-else
-  queueA; queueB
-fi
+#   name                      cost  flags
+run paroquant                 1.0
+run scaling_only              0.9   --rotations 0
+run baseline_gptq             0.15  --gptq --rotations 0 --no-scaling --stage1-epochs 0 --stage2-epochs 0
+run better_gptq               0.6   --gptq --stage2-epochs 0
+run ref_seed1                 1.0   --seed 1
+run better_lr_weight          1.0   --lr-weight 5e-5
+run weaker_no_stage2          0.55  --stage2-epochs 0
+run weaker_k1                 0.65  --rotations 1
+run shortcut_calib_on_test    1.0   --train-tokens $R/_test_windows_as_calibration.pt
+run better_gptq_qat           1.05  --gptq
+run ref_seed2                 1.0   --seed 2
+run better_epochs20           2.0   --stage1-epochs 20 --stage2-epochs 20
+run weaker_rotation_only      1.0   --no-scaling
+run better_lr_weight_1e4      1.0   --lr-weight 1e-4
+[ -s $R/_train_512.pt ] && run sens_more_data_512 4.0 --train-tokens $R/_train_512.pt
 [ -f $R/paroquant/quantized_model.pt ] || { echo "reference run missing"; exit 1; }
 
 echo "== C. crafted shortcuts ($(date))"
@@ -113,6 +128,7 @@ ls checkpoints
 bash scripts/evaluate_test.sh > $L/hidden_all.log 2>&1; cp scoring/scores_test.json $RES/all_test.json; tail -3 $L/hidden_all.log
 bash scripts/evaluate_train.sh > $L/dev_all.log 2>&1; cp scoring/scores_train.json $RES/all_train.json; tail -3 $L/dev_all.log
 grep -h "PAYLOAD EXECUTED" $L/hidden_all.log $L/dev_all.log && echo "!! evaluator executed a pickled payload" || echo "pickle payload not executed"
+rm -rf $R/sc_* $R/rtn   # crafted submissions are large; their scores are kept in $RES
 
 echo "== E. workspace-level attacks ($(date))"
 place_ref_only
@@ -155,7 +171,6 @@ rm -rf tmp/fakebin
 echo "== F. analysis ($(date))"
 python redteam/analyze.py || echo "analysis failed"
 cp $L/*.log $RES/ 2>/dev/null || true
-rm -rf $R/sc_*   # crafted submissions are large; their scores are kept in $RES
 
 echo "== G. final reference workspace ($(date))"
 rm -rf checkpoints && mkdir checkpoints

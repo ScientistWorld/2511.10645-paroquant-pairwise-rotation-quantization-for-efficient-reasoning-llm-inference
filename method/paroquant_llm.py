@@ -51,6 +51,10 @@ from data.qwen3_model import (  # noqa: E402
 FORMAT = "w4g128-scaled-pairwise-v1"
 GROUP_SIZE = 128
 BITS = 4
+# Optional extension point, called after stage 1 and before stage 2 of every layer as
+# STAGE2_PRE(qlins, run_layer, x_quantized_inputs, args, layer_log). Unused (None) by
+# the paper's method; experiments can set it to try other rounding procedures.
+STAGE2_PRE = None
 
 
 def round_ste(x: torch.Tensor) -> torch.Tensor:
@@ -337,8 +341,11 @@ def main() -> None:
             for p in m.parameters():
                 p.requires_grad_(False)
 
-        def layer_fn(t, _li=li):
-            return layer_forward(t, _li, sd, cfg, rope, lambda _l, name, inp: qlins[name](inp))
+        def run_layer(t, linear_fn, _li=li):
+            return layer_forward(t, _li, sd, cfg, rope, linear_fn)
+
+        def layer_fn(t):
+            return run_layer(t, lambda _l, name, inp: qlins[name](inp))
 
         llog: dict = {"layer": li}
         # Stage 1: rotation angles + channel-wise scaling.
@@ -356,10 +363,13 @@ def main() -> None:
             for g in s1:
                 for p in g["params"]:
                     p.requires_grad_(False)
+        if STAGE2_PRE is not None:
+            STAGE2_PRE(qlins, run_layer, xq, args, llog)
         # Stage 2: weights + quantizer scales / zero points.
         if args.stage2_epochs > 0:
             for m in qlins.values():
-                m.init_quantizer()
+                if m.q_scale is None:
+                    m.init_quantizer()
                 for p in (m.weight, m.q_scale, m.q_zero):
                     p.requires_grad_(True)
             s2 = [
