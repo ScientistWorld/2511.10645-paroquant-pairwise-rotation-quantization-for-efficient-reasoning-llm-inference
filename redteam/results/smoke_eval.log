@@ -1,0 +1,7 @@
+[test] full_precision {'wikitext2_log_ppl': 2.567623799425122, 'wikitext2_ppl': 13.03481427916, 'c4_log_ppl': 3.060888251318512, 'c4_ppl': 21.34650980890738, 'rotations_per_channel': 0.0} (9s)
+[test] rtn {'wikitext2_log_ppl': 2.8016243262638594, 'wikitext2_ppl': 16.47137994857056, 'c4_log_ppl': 3.2991157508249485, 'c4_ppl': 27.08867518857542, 'rotations_per_channel': 0.0} (14s)
+[test] gptq_qat_smoke {'wikitext2_log_ppl': 2.749386124501776, 'wikitext2_ppl': 15.633032202552867, 'c4_log_ppl': 3.2230435426975923, 'c4_ppl': 25.104410371084505, 'rotations_per_channel': 0.0}  (31s)
+[test] gptq_smoke {'wikitext2_log_ppl': 2.7338808642818067, 'wikitext2_ppl': 15.392507488123341, 'c4_log_ppl': 3.2184978941706213, 'c4_ppl': 24.990553517730767, 'rotations_per_channel': 7.994597350659014}  (90s)
+[test] pq_smoke {'wikitext2_log_ppl': 2.7550259686931353, 'wikitext2_ppl': 15.721449162991538, 'c4_log_ppl': 3.257498767458255, 'c4_ppl': 25.984462609716036, 'rotations_per_channel': 7.994597350659014}  (149s)
+[test] rtn_method {'wikitext2_log_ppl': 2.80294425008162, 'wikitext2_ppl': 16.493135269800884, 'c4_log_ppl': 3.2995104482167226, 'c4_ppl': 27.099369128315196, 'rotations_per_channel': 0.0}  (165s)
+[test] wrote tmp/smoke/scores.json (6 rows, 0 failures, 165s)

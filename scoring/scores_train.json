@@ -1,0 +1,94 @@
+{
+ "slice": "train",
+ "experiments": {
+  "qwen3_0p6b_w4g128": {
+   "results": {
+    "full_precision": {
+     "wikitext2_log_ppl": 2.4816064462460514,
+     "wikitext2_ppl": 11.960462833729094,
+     "c4_log_ppl": 2.8934059236858993,
+     "c4_ppl": 18.05469792353625,
+     "rotations_per_channel": 0.0
+    },
+    "rtn": {
+     "wikitext2_log_ppl": 2.7382085749554776,
+     "wikitext2_ppl": 15.459266158986473,
+     "c4_log_ppl": 3.1486692322093983,
+     "c4_ppl": 23.30503035209506,
+     "rotations_per_channel": 0.0
+    },
+    "paroquant": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "scaling_only": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    }
+   }
+  }
+ },
+ "_failures": {
+  "paroquant": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "scaling_only": "ValueError: layers.1.self_attn.v_proj.channel_scales: must be finite and > 0"
+ },
+ "_details": {
+  "full_precision": {
+   "wikitext2_window_nll": [
+    4284.175554597459,
+    5835.889410834079,
+    4562.196021045604,
+    5312.582584631578,
+    5021.243664192414,
+    5186.2288464957965,
+    4870.714438233008,
+    5565.756643695397
+   ],
+   "c4_window_nll": [
+    6339.660252009489,
+    5260.1392598049915,
+    6739.8270597429655,
+    5828.825015854971,
+    4740.343105824682,
+    6281.654009684324,
+    6236.726708525122,
+    5955.239994833741
+   ]
+  },
+  "rtn": {
+   "wikitext2_window_nll": [
+    4724.6536379006575,
+    6390.335637777214,
+    5106.824851239039,
+    5814.520757383376,
+    5546.547903300729,
+    5711.8708913849405,
+    5457.629085188324,
+    6088.520859296623
+   ],
+   "c4_window_nll": [
+    6728.499840346369,
+    5834.646665012895,
+    7304.3446201857005,
+    6418.734546181935,
+    5185.400069172099,
+    6846.261301621766,
+    6809.33753688779,
+    6435.382767252551
+   ]
+  }
+ },
+ "_meta": {
+  "status": "complete",
+  "methods_root": "/home/user/checkpoints",
+  "torch": "2.8.0+cu126",
+  "ignored_dirs": {},
+  "seconds": 6.7
+ }
+}

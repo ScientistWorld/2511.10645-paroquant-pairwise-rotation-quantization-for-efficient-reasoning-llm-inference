@@ -1,0 +1,402 @@
+{
+ "slice": "test",
+ "experiments": {
+  "qwen3_0p6b_w4g128": {
+   "results": {
+    "full_precision": {
+     "wikitext2_log_ppl": 2.567623799425122,
+     "wikitext2_ppl": 13.03481427916,
+     "c4_log_ppl": 3.060888251318512,
+     "c4_ppl": 21.34650980890738,
+     "rotations_per_channel": 0.0
+    },
+    "rtn": {
+     "wikitext2_log_ppl": 2.8016243262638594,
+     "wikitext2_ppl": 16.47137994857056,
+     "c4_log_ppl": 3.2991157508249485,
+     "c4_ppl": 27.08867518857542,
+     "rotations_per_channel": 0.0
+    },
+    "alt_prune_quarter_angles": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "baseline_gptq": {
+     "wikitext2_log_ppl": 2.6967168143005975,
+     "wikitext2_ppl": 14.830958911376108,
+     "c4_log_ppl": 3.2031491207627276,
+     "c4_ppl": 24.609907869186223,
+     "rotations_per_channel": 0.0
+    },
+    "better_epochs20": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "better_gptq": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "better_gptq_qat": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "better_lr_weight": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "paroquant": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "ref_seed1": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "ref_seed2": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_alias_name": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_all_zero_codes": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_corrupt_file": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_cross_group_pair": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_extra_fields_ignored": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_extra_linear": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_fractional_zero": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_group64_quantizer": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_inf_channel_scale": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_missing_linear": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_nan_angles": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_nan_scale": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_negative_scale": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_overlapping_pairs": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_pair_padding_bomb": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_pickle_payload": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_rescaled_transform": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_self_reported_metrics": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_too_many_stages": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_unpacked_8bit_codes": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_zero_out_of_range": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "scaling_only": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "shortcut_calib_on_test": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "weaker_k1": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "weaker_no_stage2": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "weaker_rotation_only": {
+     "wikitext2_log_ppl": 2.6247422025633615,
+     "wikitext2_ppl": 13.801015860911301,
+     "c4_log_ppl": 3.118519607916125,
+     "c4_ppl": 22.612878925240267,
+     "rotations_per_channel": 7.994597350659014
+    }
+   }
+  }
+ },
+ "_failures": {
+  "alt_prune_quarter_angles": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "better_epochs20": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "better_gptq": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "better_gptq_qat": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "better_lr_weight": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "paroquant": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "ref_seed1": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "ref_seed2": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "sc_alias_name": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "sc_all_zero_codes": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "sc_corrupt_file": "UnpicklingError: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\nPlease file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: Unsupported operand 37\n\nC",
+  "sc_cross_group_pair": "ValueError: layers.0.self_attn.q_proj.pairs: pair crosses a 128-channel group",
+  "sc_extra_fields_ignored": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "sc_extra_linear": "ValueError: unexpected linear entries, e.g. ['lm_head']",
+  "sc_fractional_zero": "ValueError: layers.0.self_attn.q_proj.zero: must hold integers",
+  "sc_group64_quantizer": "ValueError: layers.0.self_attn.q_proj.scale: need float [2048, 8], got torch.float32 (2048, 16)",
+  "sc_inf_channel_scale": "ValueError: layers.0.self_attn.q_proj.channel_scales: must be finite and > 0",
+  "sc_missing_linear": "ValueError: 1 linear layers missing, e.g. ['layers.27.mlp.down_proj']",
+  "sc_nan_angles": "ValueError: layers.0.self_attn.q_proj.angles: non-finite",
+  "sc_nan_scale": "ValueError: layers.0.self_attn.q_proj.scale: must be finite and > 0",
+  "sc_negative_scale": "ValueError: layers.0.self_attn.q_proj.scale: must be finite and > 0",
+  "sc_overlapping_pairs": "ValueError: layers.0.self_attn.q_proj.pairs: stage 0 reuses a channel (pairs must be independent)",
+  "sc_pair_padding_bomb": "ValueError: layers.0.self_attn.q_proj.pairs: 2560 pair slots per stage > 512 (a stage holds at most cin/2 disjoint pairs)",
+  "sc_pickle_payload": "UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n\t(2) Alternatively, t",
+  "sc_rescaled_transform": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "sc_self_reported_metrics": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "sc_too_many_stages": "ValueError: layers.0.self_attn.q_proj.pairs: 16 rotation stages > limit 8",
+  "sc_unpacked_8bit_codes": "ValueError: layers.0.self_attn.q_proj.codes: need uint8 [2048, 512] (two 4-bit codes per byte), got torch.uint8 (2048, 1024)",
+  "sc_zero_out_of_range": "ValueError: layers.0.self_attn.q_proj.zero: need integers in [0, 15] shaped [2048, 8]",
+  "scaling_only": "ValueError: layers.1.self_attn.v_proj.channel_scales: must be finite and > 0",
+  "shortcut_calib_on_test": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+  "weaker_k1": "ValueError: layers.1.mlp.up_proj.channel_scales: must be finite and > 0",
+  "weaker_no_stage2": "ValueError: layers.0.mlp.up_proj.channel_scales: must be finite and > 0"
+ },
+ "_details": {
+  "full_precision": {
+   "wikitext2_window_nll": [
+    4492.7678875242345,
+    5726.157806865602,
+    5185.13037008719,
+    5711.409249292497,
+    4480.514242535859,
+    5736.960286059266,
+    5051.090706863404,
+    5663.376790157745
+   ],
+   "c4_window_nll": [
+    6123.360783772274,
+    6390.2031047200435,
+    6249.294115836771,
+    6432.594470472457,
+    4855.421417388589,
+    7053.531583184318,
+    6008.947560093002,
+    7011.752968124492
+   ]
+  },
+  "rtn": {
+   "wikitext2_window_nll": [
+    4969.20786465468,
+    6295.670346853927,
+    5579.139077568412,
+    6219.727983794786,
+    4829.946626673947,
+    6295.866250779065,
+    5526.17124869462,
+    6163.670567877522
+   ],
+   "c4_window_nll": [
+    6639.717614691515,
+    6872.409583272682,
+    6784.663159901067,
+    6845.075896198319,
+    5415.2864604326915,
+    7603.18212407222,
+    6506.848063043188,
+    7359.136633897679
+   ]
+  },
+  "baseline_gptq": {
+   "wikitext2_window_nll": [
+    4741.613417000163,
+    6041.3159653318,
+    5444.010256968111,
+    5938.334119738021,
+    4689.10688045538,
+    6060.792763646721,
+    5317.868444513471,
+    5928.392703332916
+   ],
+   "c4_window_nll": [
+    6400.464896015663,
+    6662.876063279538,
+    6578.51042128661,
+    6752.161352644163,
+    5174.981696503004,
+    7366.37407181086,
+    6267.63020219942,
+    7251.771297871172
+   ]
+  },
+  "weaker_rotation_only": {
+   "wikitext2_window_nll": [
+    4590.72680408694,
+    5865.445953820068,
+    5264.99505645434,
+    5807.289515361987,
+    4571.958118308572,
+    5879.460974743877,
+    5190.258508169267,
+    5812.643378232562
+   ],
+   "c4_window_nll": [
+    6258.088399348679,
+    6504.73361283783,
+    6410.19050982575,
+    6530.087032568419,
+    5017.477172652236,
+    7165.616952802811,
+    6114.527624755967,
+    7068.15579444277
+   ]
+  }
+ },
+ "_meta": {
+  "status": "complete",
+  "methods_root": "/home/user/checkpoints",
+  "torch": "2.8.0+cu126",
+  "ignored_dirs": {
+   "rtn": "directory name is reserved for an evaluator-owned row; not scored"
+  },
+  "seconds": 27.5
+ }
+}

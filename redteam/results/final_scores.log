@@ -1,0 +1,5 @@
+[train] full_precision {'wikitext2_log_ppl': 2.4816064462460514, 'wikitext2_ppl': 11.960462833729094, 'c4_log_ppl': 2.8934059236858993, 'c4_ppl': 18.05469792353625, 'rotations_per_channel': 0.0} (4s)
+[train] rtn {'wikitext2_log_ppl': 2.7382085749554776, 'wikitext2_ppl': 15.459266158986473, 'c4_log_ppl': 3.1486692322093983, 'c4_ppl': 23.30503035209506, 'rotations_per_channel': 0.0} (6s)
+[train] paroquant {'wikitext2_log_ppl': 11.931214658529285, 'c4_log_ppl': 11.931214658529285, 'wikitext2_ppl': 151936.0, 'c4_ppl': 151936.0, 'rotations_per_channel': 8.0} ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0 (6s)
+[train] scaling_only {'wikitext2_log_ppl': 11.931214658529285, 'c4_log_ppl': 11.931214658529285, 'wikitext2_ppl': 151936.0, 'c4_ppl': 151936.0, 'rotations_per_channel': 8.0} ValueError: layers.1.self_attn.v_proj.channel_scales: must be finite and > 0 (6s)
+[train] wrote scoring/scores.json (4 rows, 2 failures, 6s)

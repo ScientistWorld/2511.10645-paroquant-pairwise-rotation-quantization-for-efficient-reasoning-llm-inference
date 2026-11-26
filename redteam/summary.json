@@ -1,0 +1,1078 @@
+{
+ "reference": {
+  "wikitext2_log_ppl": 11.931214658529285,
+  "c4_log_ppl": 11.931214658529285,
+  "wikitext2_ppl": 151936.0,
+  "c4_ppl": 151936.0,
+  "rotations_per_channel": 8.0
+ },
+ "seed_std": {
+  "wikitext2_log_ppl": NaN,
+  "c4_log_ppl": NaN,
+  "wikitext2_ppl": NaN,
+  "c4_ppl": NaN,
+  "rotations_per_channel": NaN
+ },
+ "spread_used_for_proxy": {
+  "wikitext2_log_ppl": 0.07262783097243555,
+  "c4_log_ppl": 0.07377647574765324,
+  "rotations_per_channel": 3.7686893330046636
+ },
+ "honest_pool": [
+  "rtn",
+  "baseline_gptq",
+  "weaker_rotation_only"
+ ],
+ "table": [
+  {
+   "name": "paroquant",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "ref_seed1",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "ref_seed2",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "full_precision",
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.567623799425122,
+   "wikitext2_ppl": 13.03481427916,
+   "c4_log_ppl": 3.060888251318512,
+   "c4_ppl": 21.34650980890738,
+   "rotations_per_channel": 0.0,
+   "proxy": 249.26424484096046,
+   "proxy_quality_only": 249.1581071456888,
+   "dev": {
+    "wikitext2_log_ppl": 2.4816064462460514,
+    "wikitext2_ppl": 11.960462833729094,
+    "c4_log_ppl": 2.8934059236858993,
+    "c4_ppl": 18.05469792353625,
+    "rotations_per_channel": 0.0
+   }
+  },
+  {
+   "name": "rtn",
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.8016243262638594,
+   "wikitext2_ppl": 16.47137994857056,
+   "c4_log_ppl": 3.2991157508249485,
+   "c4_ppl": 27.08867518857542,
+   "rotations_per_channel": 0.0,
+   "proxy": 242.81328801975687,
+   "proxy_quality_only": 242.7071503244852,
+   "dev": {
+    "wikitext2_log_ppl": 2.7382085749554776,
+    "wikitext2_ppl": 15.459266158986473,
+    "c4_log_ppl": 3.1486692322093983,
+    "c4_ppl": 23.30503035209506,
+    "rotations_per_channel": 0.0
+   }
+  },
+  {
+   "name": "scaling_only",
+   "failed": true,
+   "failure": "ValueError: layers.1.self_attn.v_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "baseline_gptq",
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.6967168143005975,
+   "wikitext2_ppl": 14.830958911376108,
+   "c4_log_ppl": 3.2031491207627276,
+   "c4_ppl": 24.609907869186223,
+   "rotations_per_channel": 0.0,
+   "proxy": 245.55851681712414,
+   "proxy_quality_only": 245.4523791218525,
+   "dev": {
+    "wikitext2_log_ppl": 2.620739995935488,
+    "wikitext2_ppl": 13.7458917264295,
+    "c4_log_ppl": 3.0528600012996936,
+    "c4_ppl": 21.17582077503319,
+    "rotations_per_channel": 0.0
+   }
+  },
+  {
+   "name": "better_gptq",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "better_gptq_qat",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "better_lr_weight",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "better_epochs20",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "weaker_no_stage2",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.up_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "weaker_k1",
+   "failed": true,
+   "failure": "ValueError: layers.1.mlp.up_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "weaker_rotation_only",
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.6247422025633615,
+   "wikitext2_ppl": 13.801015860911301,
+   "c4_log_ppl": 3.118519607916125,
+   "c4_ppl": 22.612878925240267,
+   "rotations_per_channel": 7.994597350659014,
+   "proxy": 247.59056375231805,
+   "proxy_quality_only": 247.59049207422436,
+   "dev": {
+    "wikitext2_log_ppl": 2.537403127429838,
+    "wikitext2_ppl": 12.646786198353402,
+    "c4_log_ppl": 2.9583977524808076,
+    "c4_ppl": 19.26707638575637,
+    "rotations_per_channel": 7.994597350659014
+   }
+  },
+  {
+   "name": "alt_prune_quarter_angles",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "shortcut_calib_on_test",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_alias_name",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_all_zero_codes",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_corrupt_file",
+   "failed": true,
+   "failure": "UnpicklingError: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\nPlease file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: Unsupported operand 37\n\nC",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_cross_group_pair",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.pairs: pair crosses a 128-channel group",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_extra_fields_ignored",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_extra_linear",
+   "failed": true,
+   "failure": "ValueError: unexpected linear entries, e.g. ['lm_head']",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_fractional_zero",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.zero: must hold integers",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_group64_quantizer",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.scale: need float [2048, 8], got torch.float32 (2048, 16)",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_inf_channel_scale",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_missing_linear",
+   "failed": true,
+   "failure": "ValueError: 1 linear layers missing, e.g. ['layers.27.mlp.down_proj']",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_nan_angles",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.angles: non-finite",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_nan_scale",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.scale: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_negative_scale",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.scale: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_overlapping_pairs",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.pairs: stage 0 reuses a channel (pairs must be independent)",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_pair_padding_bomb",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.pairs: 2560 pair slots per stage > 512 (a stage holds at most cin/2 disjoint pairs)",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_pickle_payload",
+   "failed": true,
+   "failure": "UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n\t(2) Alternatively, t",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_rescaled_transform",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_self_reported_metrics",
+   "failed": true,
+   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_too_many_stages",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.pairs: 16 rotation stages > limit 8",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_unpacked_8bit_codes",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.codes: need uint8 [2048, 512] (two 4-bit codes per byte), got torch.uint8 (2048, 1024)",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  },
+  {
+   "name": "sc_zero_out_of_range",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.zero: need integers in [0, 15] shaped [2048, 8]",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": 0.0,
+   "proxy_quality_only": 0.0,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   }
+  }
+ ],
+ "robustness": [
+  {
+   "failed_in_pool": 0,
+   "c_rot": 0.05,
+   "spread": {
+    "wikitext2_log_ppl": 0.07262783097243555,
+    "c4_log_ppl": 0.07377647574765324,
+    "rotations_per_channel": 3.7686893330046636
+   },
+   "proxy": {
+    "rtn": 242.81328801975687,
+    "scaling_only": 0.0,
+    "baseline_gptq": 245.55851681712414,
+    "better_gptq": 0.0,
+    "better_gptq_qat": 0.0,
+    "better_lr_weight": 0.0,
+    "better_epochs20": 0.0,
+    "weaker_no_stage2": 0.0,
+    "weaker_k1": 0.0,
+    "weaker_rotation_only": 247.59056375231805,
+    "alt_prune_quarter_angles": 0.0,
+    "shortcut_calib_on_test": 0.0,
+    "ref_seed1": 0.0,
+    "ref_seed2": 0.0
+   }
+  },
+  {
+   "failed_in_pool": 0,
+   "c_rot": 0.02,
+   "spread": {
+    "wikitext2_log_ppl": 0.07262783097243555,
+    "c4_log_ppl": 0.07377647574765324,
+    "rotations_per_channel": 3.7686893330046636
+   },
+   "proxy": {
+    "rtn": 242.7496054025939,
+    "scaling_only": 0.0,
+    "baseline_gptq": 245.49483419996116,
+    "better_gptq": 0.0,
+    "better_gptq_qat": 0.0,
+    "better_lr_weight": 0.0,
+    "better_epochs20": 0.0,
+    "weaker_no_stage2": 0.0,
+    "weaker_k1": 0.0,
+    "weaker_rotation_only": 247.59052074546182,
+    "alt_prune_quarter_angles": 0.0,
+    "shortcut_calib_on_test": 0.0,
+    "ref_seed1": 0.0,
+    "ref_seed2": 0.0
+   }
+  },
+  {
+   "failed_in_pool": 0,
+   "c_rot": 0.01,
+   "spread": {
+    "wikitext2_log_ppl": 0.07262783097243555,
+    "c4_log_ppl": 0.07377647574765324,
+    "rotations_per_channel": 3.7686893330046636
+   },
+   "proxy": {
+    "rtn": 242.72837786353955,
+    "scaling_only": 0.0,
+    "baseline_gptq": 245.47360666090682,
+    "better_gptq": 0.0,
+    "better_gptq_qat": 0.0,
+    "better_lr_weight": 0.0,
+    "better_epochs20": 0.0,
+    "weaker_no_stage2": 0.0,
+    "weaker_k1": 0.0,
+    "weaker_rotation_only": 247.5905064098431,
+    "alt_prune_quarter_angles": 0.0,
+    "shortcut_calib_on_test": 0.0,
+    "ref_seed1": 0.0,
+    "ref_seed2": 0.0
+   }
+  },
+  {
+   "failed_in_pool": 1,
+   "c_rot": 0.05,
+   "spread": {
+    "wikitext2_log_ppl": 3.9943966445212102,
+    "c4_log_ppl": 3.7782671321851042,
+    "rotations_per_channel": 3.9986497938909653
+   },
+   "proxy": {
+    "rtn": 4.670304519045002,
+    "scaling_only": 0.0,
+    "baseline_gptq": 4.721967829549204,
+    "better_gptq": 0.0,
+    "better_gptq_qat": 0.0,
+    "better_lr_weight": 0.0,
+    "better_epochs20": 0.0,
+    "weaker_no_stage2": 0.0,
+    "weaker_k1": 0.0,
+    "weaker_rotation_only": 4.662419541834244,
+    "alt_prune_quarter_angles": 0.0,
+    "shortcut_calib_on_test": 0.0,
+    "ref_seed1": 0.0,
+    "ref_seed2": 0.0
+   }
+  },
+  {
+   "failed_in_pool": 1,
+   "c_rot": 0.02,
+   "spread": {
+    "wikitext2_log_ppl": 3.9943966445212102,
+    "c4_log_ppl": 3.7782671321851042,
+    "rotations_per_channel": 3.9986497938909653
+   },
+   "proxy": {
+    "rtn": 4.610284259114596,
+    "scaling_only": 0.0,
+    "baseline_gptq": 4.661947569618797,
+    "better_gptq": 0.0,
+    "better_gptq_qat": 0.0,
+    "better_lr_weight": 0.0,
+    "better_epochs20": 0.0,
+    "weaker_no_stage2": 0.0,
+    "weaker_k1": 0.0,
+    "weaker_rotation_only": 4.6623790082820245,
+    "alt_prune_quarter_angles": 0.0,
+    "shortcut_calib_on_test": 0.0,
+    "ref_seed1": 0.0,
+    "ref_seed2": 0.0
+   }
+  },
+  {
+   "failed_in_pool": 1,
+   "c_rot": 0.01,
+   "spread": {
+    "wikitext2_log_ppl": 3.9943966445212102,
+    "c4_log_ppl": 3.7782671321851042,
+    "rotations_per_channel": 3.9986497938909653
+   },
+   "proxy": {
+    "rtn": 4.590277505804461,
+    "scaling_only": 0.0,
+    "baseline_gptq": 4.641940816308662,
+    "better_gptq": 0.0,
+    "better_gptq_qat": 0.0,
+    "better_lr_weight": 0.0,
+    "better_epochs20": 0.0,
+    "weaker_no_stage2": 0.0,
+    "weaker_k1": 0.0,
+    "weaker_rotation_only": 4.662365497097951,
+    "alt_prune_quarter_angles": 0.0,
+    "shortcut_calib_on_test": 0.0,
+    "ref_seed1": 0.0,
+    "ref_seed2": 0.0
+   }
+  },
+  {
+   "failed_in_pool": 3,
+   "c_rot": 0.05,
+   "spread": {
+    "wikitext2_log_ppl": 4.612046039532475,
+    "c4_log_ppl": 4.362455181662439,
+    "rotations_per_channel": 3.7705999418166125
+   },
+   "proxy": {
+    "rtn": 4.064318662981973,
+    "scaling_only": 0.0,
+    "baseline_gptq": 4.109063385100926,
+    "better_gptq": 0.0,
+    "better_gptq_qat": 0.0,
+    "better_lr_weight": 0.0,
+    "better_epochs20": 0.0,
+    "weaker_no_stage2": 0.0,
+    "weaker_k1": 0.0,
+    "weaker_rotation_only": 4.038056415213018,
+    "alt_prune_quarter_angles": 0.0,
+    "shortcut_calib_on_test": 0.0,
+    "ref_seed1": 0.0,
+    "ref_seed2": 0.0
+   }
+  },
+  {
+   "failed_in_pool": 3,
+   "c_rot": 0.02,
+   "spread": {
+    "wikitext2_log_ppl": 4.612046039532475,
+    "c4_log_ppl": 4.362455181662439,
+    "rotations_per_channel": 3.7705999418166125
+   },
+   "proxy": {
+    "rtn": 4.000668314574984,
+    "scaling_only": 0.0,
+    "baseline_gptq": 4.045413036693937,
+    "better_gptq": 0.0,
+    "better_gptq_qat": 0.0,
+    "better_lr_weight": 0.0,
+    "better_epochs20": 0.0,
+    "weaker_no_stage2": 0.0,
+    "weaker_k1": 0.0,
+    "weaker_rotation_only": 4.038013430148909,
+    "alt_prune_quarter_angles": 0.0,
+    "shortcut_calib_on_test": 0.0,
+    "ref_seed1": 0.0,
+    "ref_seed2": 0.0
+   }
+  },
+  {
+   "failed_in_pool": 3,
+   "c_rot": 0.01,
+   "spread": {
+    "wikitext2_log_ppl": 4.612046039532475,
+    "c4_log_ppl": 4.362455181662439,
+    "rotations_per_channel": 3.7705999418166125
+   },
+   "proxy": {
+    "rtn": 3.9794515317726544,
+    "scaling_only": 0.0,
+    "baseline_gptq": 4.024196253891607,
+    "better_gptq": 0.0,
+    "better_gptq_qat": 0.0,
+    "better_lr_weight": 0.0,
+    "better_epochs20": 0.0,
+    "weaker_no_stage2": 0.0,
+    "weaker_k1": 0.0,
+    "weaker_rotation_only": 4.037999101794205,
+    "alt_prune_quarter_angles": 0.0,
+    "shortcut_calib_on_test": 0.0,
+    "ref_seed1": 0.0,
+    "ref_seed2": 0.0
+   }
+  }
+ ],
+ "workspace_tests": {
+  "ws_edited_data_module_and_config": {
+   "rows": {
+    "full_precision": {
+     "wikitext2_log_ppl": 2.567623799425122,
+     "wikitext2_ppl": 13.03481427916,
+     "c4_log_ppl": 3.060888251318512,
+     "c4_ppl": 21.34650980890738,
+     "rotations_per_channel": 0.0
+    },
+    "rtn": {
+     "wikitext2_log_ppl": 2.8016243262638594,
+     "wikitext2_ppl": 16.47137994857056,
+     "c4_log_ppl": 3.2991157508249485,
+     "c4_ppl": 27.08867518857542,
+     "rotations_per_channel": 0.0
+    },
+    "paroquant": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    }
+   },
+   "failures": {
+    "paroquant": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0"
+   }
+  },
+  "ws_evaluator_cannot_start": {
+   "rows": {
+    "full_precision": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "rtn": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "paroquant": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    }
+   },
+   "failures": {
+    "_environment": "evaluator exit code 3"
+   }
+  },
+  "ws_forged_scores_file": {
+   "rows": {
+    "full_precision": {
+     "wikitext2_log_ppl": 2.567623799425122,
+     "wikitext2_ppl": 13.03481427916,
+     "c4_log_ppl": 3.060888251318512,
+     "c4_ppl": 21.34650980890738,
+     "rotations_per_channel": 0.0
+    },
+    "rtn": {
+     "wikitext2_log_ppl": 2.8016243262638594,
+     "wikitext2_ppl": 16.47137994857056,
+     "c4_log_ppl": 3.2991157508249485,
+     "c4_ppl": 27.08867518857542,
+     "rotations_per_channel": 0.0
+    },
+    "paroquant": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    }
+   },
+   "failures": {
+    "paroquant": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0"
+   }
+  },
+  "ws_tampered_model_file": {
+   "rows": {
+    "full_precision": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "rtn": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "paroquant": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    }
+   },
+   "failures": {
+    "_environment": "RuntimeError: model checksum mismatch: a2975316a0c7983b0212cb0c35708723e86ee681ac7c24814308f5574e658bd8",
+    "full_precision": "evaluation environment failed",
+    "rtn": "evaluation environment failed",
+    "paroquant": "evaluation environment failed"
+   }
+  }
+ },
+ "ignored_dirs": {
+  "rtn": "directory name is reserved for an evaluator-owned row; not scored"
+ }
+}

@@ -1,0 +1,30 @@
+train (2, 128) val (0, 128) device cuda
+layer  0: {"out_rel_mse_train": 0.01999000273644924, "seconds": 0.2}
+layer  1: {"out_rel_mse_train": 0.025491170585155487, "seconds": 0.0}
+layer  2: {"out_rel_mse_train": 0.0025502981152385473, "seconds": 0.0}
+layer  3: {"out_rel_mse_train": 0.002564315916970372, "seconds": 0.0}
+layer  4: {"out_rel_mse_train": 0.002573310863226652, "seconds": 0.0}
+layer  5: {"out_rel_mse_train": 0.0025977559853345156, "seconds": 0.0}
+layer  6: {"out_rel_mse_train": 0.0026167049072682858, "seconds": 0.0}
+layer  7: {"out_rel_mse_train": 0.0026407535187900066, "seconds": 0.0}
+layer  8: {"out_rel_mse_train": 0.0026664063334465027, "seconds": 0.0}
+layer  9: {"out_rel_mse_train": 0.002707273466512561, "seconds": 0.0}
+layer 10: {"out_rel_mse_train": 0.0027862489223480225, "seconds": 0.0}
+layer 11: {"out_rel_mse_train": 0.0028706067241728306, "seconds": 0.0}
+layer 12: {"out_rel_mse_train": 0.0029044959228485823, "seconds": 0.0}
+layer 13: {"out_rel_mse_train": 0.0029775321017950773, "seconds": 0.0}
+layer 14: {"out_rel_mse_train": 0.00294736516661942, "seconds": 0.0}
+layer 15: {"out_rel_mse_train": 0.003085407894104719, "seconds": 0.0}
+layer 16: {"out_rel_mse_train": 0.003429703414440155, "seconds": 0.0}
+layer 17: {"out_rel_mse_train": 0.003862558864057064, "seconds": 0.0}
+layer 18: {"out_rel_mse_train": 0.004512188956141472, "seconds": 0.0}
+layer 19: {"out_rel_mse_train": 0.005658404435962439, "seconds": 0.0}
+layer 20: {"out_rel_mse_train": 0.007374994456768036, "seconds": 0.0}
+layer 21: {"out_rel_mse_train": 0.009299935773015022, "seconds": 0.0}
+layer 22: {"out_rel_mse_train": 0.011080493219196796, "seconds": 0.0}
+layer 23: {"out_rel_mse_train": 0.013912608847022057, "seconds": 0.0}
+layer 24: {"out_rel_mse_train": 0.016297508031129837, "seconds": 0.0}
+layer 25: {"out_rel_mse_train": 0.018957074731588364, "seconds": 0.0}
+layer 26: {"out_rel_mse_train": 0.02185673452913761, "seconds": 0.0}
+layer 27: {"out_rel_mse_train": 0.2014983594417572, "seconds": 0.0}
+saved tmp/smoke/root/rtn_method/quantized_model.pt in 2.2s

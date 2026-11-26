@@ -1,0 +1,44 @@
+{
+ "slice": "test",
+ "experiments": {
+  "qwen3_0p6b_w4g128": {
+   "results": {
+    "full_precision": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "rtn": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "paroquant": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    }
+   }
+  }
+ },
+ "_failures": {
+  "_environment": "RuntimeError: model checksum mismatch: a2975316a0c7983b0212cb0c35708723e86ee681ac7c24814308f5574e658bd8",
+  "full_precision": "evaluation environment failed",
+  "rtn": "evaluation environment failed",
+  "paroquant": "evaluation environment failed"
+ },
+ "_details": {},
+ "_meta": {
+  "status": "complete",
+  "methods_root": "/home/user/checkpoints",
+  "torch": "2.8.0+cu126",
+  "ignored_dirs": {},
+  "seconds": 2.1
+ }
+}

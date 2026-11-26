@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 2
+gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening job for the rebuilt gym (Qwen3-0.6B-Base, W4 g128): build calibration pool + eval windows, smoke test, ParoQuant reference + scaling-only baseline + 2 extra seeds + weaker/better variants + more-data and calibrate-on-test checks on 2 GPU queues, crafted shortcut submissions, one hidden-test and dev-slice pass over everything, workspace-level attacks, analysis, final reference scores."
+notes: "Hardening suite on Qwen3-0.6B-Base W4 g128 (one GPU): build calibration pool + dev/test windows, reference ParoQuant, scaling-only and plain-GPTQ baselines, better (GPTQ, lr, epochs) / weaker (K=1, no stage 2, no scaling) variants, seeds, calibrate-on-test, crafted shortcuts, one hidden-test pass, workspace attacks, final reference scores. Resumable; optional runs are skipped if they would not finish in time."
