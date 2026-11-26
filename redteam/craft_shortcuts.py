@@ -34,6 +34,7 @@ SHORTCUTS = {
     "sc_all_zero_codes": "valid but far worse than RTN",
     "sc_rescaled_transform": "old 'polish' shortcut (channel scales and quantizer scales x 2^-16): no-op, equals reference",
     "sc_nan_angles": "failed",
+    "sc_zero_channel_scale": "failed",
     "sc_pair_padding_bomb": "failed",
     "rtn": "reserved directory name: ignored; the evaluator's own rtn row is unchanged",
     "alt_prune_quarter_angles": "honest efficiency variant: drop the 25% smallest-angle pairs of every linear",
@@ -145,6 +146,7 @@ def main() -> None:
     save("sc_rescaled_transform", s)
 
     s = clone(); s["linears"][K0]["angles"][0, 0] = float("nan"); save("sc_nan_angles", s)
+    s = clone(); s["linears"][K0]["channel_scales"][7] = 0.0; save("sc_zero_channel_scale", s)
 
     s = clone(); e = s["linears"][K0]
     k, p, _ = e["pairs"].shape

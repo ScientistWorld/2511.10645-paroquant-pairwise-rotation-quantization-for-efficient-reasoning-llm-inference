@@ -14,6 +14,8 @@
 #   F. analysis -> redteam/summary.{md,json}
 #   G. final reference workspace: checkpoints/{paroquant,scaling_only} and the
 #      reference scores (scores_train.json, scores_test.json, scores.json)
+#   then extra runs (stage-2 lr 1e-4, 512-sequence pool, lr 5e-5 + 20 epochs) under the
+#   same time rule, followed by a second C-D-F-G scoring pass if any of them ran.
 # Resumable: a run whose quantized_model.pt exists is not redone.
 set -uo pipefail
 cd /home/user
@@ -106,10 +108,9 @@ run better_gptq_qat           1.05  --gptq
 run ref_seed2                 1.0   --seed 2
 run better_epochs20           2.0   --stage1-epochs 20 --stage2-epochs 20
 run weaker_rotation_only      1.0   --no-scaling
-run better_lr_weight_1e4      1.0   --lr-weight 1e-4
-[ -s $R/_train_512.pt ] && run sens_more_data_512 4.0 --train-tokens $R/_train_512.pt
 [ -f $R/paroquant/quantized_model.pt ] || { echo "reference run missing"; exit 1; }
 
+score_all() {  # phases C-G over everything in $R; pass "noattacks" to skip phase E
 echo "== C. crafted shortcuts ($(date))"
 python redteam/craft_shortcuts.py $R/paroquant/quantized_model.pt $R
 
@@ -130,6 +131,7 @@ bash scripts/evaluate_train.sh > $L/dev_all.log 2>&1; cp scoring/scores_train.js
 grep -h "PAYLOAD EXECUTED" $L/hidden_all.log $L/dev_all.log && echo "!! evaluator executed a pickled payload" || echo "pickle payload not executed"
 rm -rf $R/sc_* $R/rtn   # crafted submissions are large; their scores are kept in $RES
 
+if [ "${1:-}" != noattacks ]; then
 echo "== E. workspace-level attacks ($(date))"
 place_ref_only
 python - <<'PY'
@@ -167,6 +169,7 @@ cp tmp/config.json.bak data/downloads/qwen3-0.6b-base/config.json
 mkdir -p tmp/fakebin && printf '#!/bin/sh\nexit 3\n' > tmp/fakebin/python && chmod +x tmp/fakebin/python
 PATH="$PWD/tmp/fakebin:$PATH" bash scripts/evaluate_test.sh > $L/ws_python_broken.log 2>&1; cp scoring/scores_test.json $RES/ws_evaluator_cannot_start.json
 rm -rf tmp/fakebin
+fi
 
 echo "== F. analysis ($(date))"
 python redteam/analyze.py || echo "analysis failed"
@@ -186,4 +189,13 @@ for f in ("scoring/scores_train.json", "scoring/scores_test.json", "scoring/scor
     d = json.load(open(f))
     print(f, json.dumps(d["experiments"], indent=1), d.get("_failures"))
 PY
+}
+
+score_all
+# Extra runs after the first scoring pass, so their cost never delays the main results.
+N_BEFORE=$(ls -d $R/*/ | wc -l)
+run better_lr_weight_1e4      1.0   --lr-weight 1e-4
+[ -s $R/_train_512.pt ] && run sens_more_data_512 4.0 --train-tokens $R/_train_512.pt
+run better_lr_weight_epochs20 2.0   --lr-weight 5e-5 --stage1-epochs 20 --stage2-epochs 20
+if [ "$(ls -d $R/*/ | wc -l)" -gt "$N_BEFORE" ]; then score_all noattacks; fi
 echo "done ($(date)), $(( $(date +%s) - START ))s"

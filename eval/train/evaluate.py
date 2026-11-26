@@ -216,8 +216,9 @@ def effective_weight(entry: dict, cout: int, cin: int, key: str, device=None) ->
     if not alpha.is_floating_point() or tuple(alpha.shape) != (cin,):
         raise ValueError(f"{key}.channel_scales: need float [{cin}]")
     alpha = alpha.to(device=device, dtype=torch.float64)
-    if not torch.isfinite(alpha).all() or (alpha <= 0).any():
-        raise ValueError(f"{key}.channel_scales: must be finite and > 0")
+    # Any finite nonzero factor (either sign) gives an invertible diagonal transform.
+    if not torch.isfinite(alpha).all() or (alpha == 0).any():
+        raise ValueError(f"{key}.channel_scales: must be finite and nonzero")
 
     w = (q - zero.to(device=device, dtype=torch.float64).repeat_interleave(GROUP, 1)) * scale.repeat_interleave(GROUP, 1)
 
