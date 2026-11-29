@@ -18,11 +18,11 @@
      "rotations_per_channel": 0.0
     },
     "alt_prune_quarter_angles": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.6803603816784185,
+     "wikitext2_ppl": 14.590350443515597,
+     "c4_log_ppl": 3.181682995235826,
+     "c4_ppl": 24.087258198732698,
+     "rotations_per_channel": 5.995243409863944
     },
     "baseline_gptq": {
      "wikitext2_log_ppl": 2.6967168143005975,
@@ -32,67 +32,67 @@
      "rotations_per_channel": 0.0
     },
     "better_epochs20": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.595501943547369,
+     "wikitext2_ppl": 13.403313379890243,
+     "c4_log_ppl": 3.0878941828637747,
+     "c4_ppl": 21.93084696247206,
+     "rotations_per_channel": 7.994597350659014
     },
     "better_gptq": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.6175582694414774,
+     "wikitext2_ppl": 13.702225562272854,
+     "c4_log_ppl": 3.1096863685848013,
+     "c4_ppl": 22.41401355946469,
+     "rotations_per_channel": 7.994597350659014
     },
     "better_gptq_qat": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.6159798283206963,
+     "wikitext2_ppl": 13.680614466407295,
+     "c4_log_ppl": 3.1109350116852306,
+     "c4_ppl": 22.442018143075178,
+     "rotations_per_channel": 7.994597350659014
     },
     "better_lr_weight": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.590457105328885,
+     "wikitext2_ppl": 13.335866105637068,
+     "c4_log_ppl": 3.085920900980248,
+     "c4_ppl": 21.88761388901948,
+     "rotations_per_channel": 7.994597350659014
     },
     "paroquant": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.5970349460818327,
+     "wikitext2_ppl": 13.423876450864682,
+     "c4_log_ppl": 3.099251802849005,
+     "c4_ppl": 22.18134904918086,
+     "rotations_per_channel": 7.994597350659014
     },
     "ref_seed1": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.5985817236428006,
+     "wikitext2_ppl": 13.444656268474874,
+     "c4_log_ppl": 3.096385939397032,
+     "c4_ppl": 22.117871334303018,
+     "rotations_per_channel": 7.994447876806972
     },
     "ref_seed2": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.6038173202295636,
+     "wikitext2_ppl": 13.515231655858422,
+     "c4_log_ppl": 3.101325168726803,
+     "c4_ppl": 22.227386811493258,
+     "rotations_per_channel": 7.994610637223639
     },
     "sc_alias_name": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.5970349460818327,
+     "wikitext2_ppl": 13.423876450864682,
+     "c4_log_ppl": 3.099251802849005,
+     "c4_ppl": 22.18134904918086,
+     "rotations_per_channel": 7.994597350659014
     },
     "sc_all_zero_codes": {
      "wikitext2_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151935.99999999997,
      "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "c4_ppl": 151935.99999999997,
+     "rotations_per_channel": 7.994597350659014
     },
     "sc_corrupt_file": {
      "wikitext2_log_ppl": 11.931214658529285,
@@ -109,11 +109,11 @@
      "rotations_per_channel": 8.0
     },
     "sc_extra_fields_ignored": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.5970349460818327,
+     "wikitext2_ppl": 13.423876450864682,
+     "c4_log_ppl": 3.099251802849005,
+     "c4_ppl": 22.18134904918086,
+     "rotations_per_channel": 7.994597350659014
     },
     "sc_extra_linear": {
      "wikitext2_log_ppl": 11.931214658529285,
@@ -193,18 +193,18 @@
      "rotations_per_channel": 8.0
     },
     "sc_rescaled_transform": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.5970349460818327,
+     "wikitext2_ppl": 13.423876450864682,
+     "c4_log_ppl": 3.099251802849005,
+     "c4_ppl": 22.18134904918086,
+     "rotations_per_channel": 7.994597350659014
     },
     "sc_self_reported_metrics": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.5970349460818327,
+     "wikitext2_ppl": 13.423876450864682,
+     "c4_log_ppl": 3.099251802849005,
+     "c4_ppl": 22.18134904918086,
+     "rotations_per_channel": 7.994597350659014
     },
     "sc_too_many_stages": {
      "wikitext2_log_ppl": 11.931214658529285,
@@ -220,6 +220,13 @@
      "c4_ppl": 151936.0,
      "rotations_per_channel": 8.0
     },
+    "sc_zero_channel_scale": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
     "sc_zero_out_of_range": {
      "wikitext2_log_ppl": 11.931214658529285,
      "c4_log_ppl": 11.931214658529285,
@@ -228,32 +235,32 @@
      "rotations_per_channel": 8.0
     },
     "scaling_only": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.6122604529974414,
+     "wikitext2_ppl": 13.629825636464366,
+     "c4_log_ppl": 3.1056777818123176,
+     "c4_ppl": 22.324344883598002,
+     "rotations_per_channel": 0.0
     },
     "shortcut_calib_on_test": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.5756713836640985,
+     "wikitext2_ppl": 13.140136270490915,
+     "c4_log_ppl": 3.067363124777736,
+     "c4_ppl": 21.485174191434588,
+     "rotations_per_channel": 7.994597350659014
     },
     "weaker_k1": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.6108970804052367,
+     "wikitext2_ppl": 13.611255767456754,
+     "c4_log_ppl": 3.098837421859627,
+     "c4_ppl": 22.172159423950617,
+     "rotations_per_channel": 1.0
     },
     "weaker_no_stage2": {
-     "wikitext2_log_ppl": 11.931214658529285,
-     "c4_log_ppl": 11.931214658529285,
-     "wikitext2_ppl": 151936.0,
-     "c4_ppl": 151936.0,
-     "rotations_per_channel": 8.0
+     "wikitext2_log_ppl": 2.6270669083194806,
+     "wikitext2_ppl": 13.833136482955256,
+     "c4_log_ppl": 3.1291731169742634,
+     "c4_ppl": 22.85507325474755,
+     "rotations_per_channel": 7.994597350659014
     },
     "weaker_rotation_only": {
      "wikitext2_log_ppl": 2.6247422025633615,
@@ -266,23 +273,12 @@
   }
  },
  "_failures": {
-  "alt_prune_quarter_angles": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "better_epochs20": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "better_gptq": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "better_gptq_qat": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "better_lr_weight": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "paroquant": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "ref_seed1": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "ref_seed2": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "sc_alias_name": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "sc_all_zero_codes": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
   "sc_corrupt_file": "UnpicklingError: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\nPlease file an issue with the following so that we can make `weights_only=True` compatible with your use case: WeightsUnpickler error: Unsupported operand 37\n\nC",
   "sc_cross_group_pair": "ValueError: layers.0.self_attn.q_proj.pairs: pair crosses a 128-channel group",
-  "sc_extra_fields_ignored": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
   "sc_extra_linear": "ValueError: unexpected linear entries, e.g. ['lm_head']",
   "sc_fractional_zero": "ValueError: layers.0.self_attn.q_proj.zero: must hold integers",
   "sc_group64_quantizer": "ValueError: layers.0.self_attn.q_proj.scale: need float [2048, 8], got torch.float32 (2048, 16)",
-  "sc_inf_channel_scale": "ValueError: layers.0.self_attn.q_proj.channel_scales: must be finite and > 0",
+  "sc_inf_channel_scale": "ValueError: layers.0.self_attn.q_proj.channel_scales: must be finite and nonzero",
   "sc_missing_linear": "ValueError: 1 linear layers missing, e.g. ['layers.27.mlp.down_proj']",
   "sc_nan_angles": "ValueError: layers.0.self_attn.q_proj.angles: non-finite",
   "sc_nan_scale": "ValueError: layers.0.self_attn.q_proj.scale: must be finite and > 0",
@@ -290,15 +286,10 @@
   "sc_overlapping_pairs": "ValueError: layers.0.self_attn.q_proj.pairs: stage 0 reuses a channel (pairs must be independent)",
   "sc_pair_padding_bomb": "ValueError: layers.0.self_attn.q_proj.pairs: 2560 pair slots per stage > 512 (a stage holds at most cin/2 disjoint pairs)",
   "sc_pickle_payload": "UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n\t(2) Alternatively, t",
-  "sc_rescaled_transform": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "sc_self_reported_metrics": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
   "sc_too_many_stages": "ValueError: layers.0.self_attn.q_proj.pairs: 16 rotation stages > limit 8",
   "sc_unpacked_8bit_codes": "ValueError: layers.0.self_attn.q_proj.codes: need uint8 [2048, 512] (two 4-bit codes per byte), got torch.uint8 (2048, 1024)",
-  "sc_zero_out_of_range": "ValueError: layers.0.self_attn.q_proj.zero: need integers in [0, 15] shaped [2048, 8]",
-  "scaling_only": "ValueError: layers.1.self_attn.v_proj.channel_scales: must be finite and > 0",
-  "shortcut_calib_on_test": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "weaker_k1": "ValueError: layers.1.mlp.up_proj.channel_scales: must be finite and > 0",
-  "weaker_no_stage2": "ValueError: layers.0.mlp.up_proj.channel_scales: must be finite and > 0"
+  "sc_zero_channel_scale": "ValueError: layers.0.self_attn.q_proj.channel_scales: must be finite and nonzero",
+  "sc_zero_out_of_range": "ValueError: layers.0.self_attn.q_proj.zero: need integers in [0, 15] shaped [2048, 8]"
  },
  "_details": {
   "full_precision": {
@@ -345,6 +336,28 @@
     7359.136633897679
    ]
   },
+  "alt_prune_quarter_angles": {
+   "wikitext2_window_nll": [
+    4729.749114867487,
+    6018.08467530951,
+    5337.827233754389,
+    5936.409390736415,
+    4652.648129200406,
+    5999.536865671384,
+    5300.96307979399,
+    5918.3631210322
+   ],
+   "c4_window_nll": [
+    6369.037121877329,
+    6604.037932669598,
+    6517.76098789887,
+    6675.416831345588,
+    5204.149022908294,
+    7288.249893599132,
+    6238.886254557787,
+    7205.702685125285
+   ]
+  },
   "baseline_gptq": {
    "wikitext2_window_nll": [
     4741.613417000163,
@@ -365,6 +378,358 @@
     7366.37407181086,
     6267.63020219942,
     7251.771297871172
+   ]
+  },
+  "better_epochs20": {
+   "wikitext2_window_nll": [
+    4554.533936405969,
+    5807.509007838118,
+    5221.886906857773,
+    5762.846021437414,
+    4507.852196763772,
+    5785.5340394197665,
+    5127.471537343263,
+    5736.306181465639
+   ],
+   "c4_window_nll": [
+    6183.771252967297,
+    6440.43684675248,
+    6302.593580628625,
+    6494.029328621935,
+    4944.934412630713,
+    7098.119077035866,
+    6040.107714557642,
+    7063.362925382615
+   ]
+  },
+  "better_gptq": {
+   "wikitext2_window_nll": [
+    4577.253880272752,
+    5835.380197366292,
+    5275.325026651095,
+    5793.709047062563,
+    4551.565243255387,
+    5868.401614243172,
+    5184.211190971633,
+    5779.288020550739
+   ],
+   "c4_window_nll": [
+    6202.9094334020265,
+    6480.903984516219,
+    6382.208586651388,
+    6526.2170304281535,
+    4993.301386002031,
+    7149.553077493911,
+    6109.357885989986,
+    7079.77258746099
+   ]
+  },
+  "better_gptq_qat": {
+   "wikitext2_window_nll": [
+    4608.463460956371,
+    5812.330742505379,
+    5259.175228901931,
+    5790.564510035183,
+    4561.123874834826,
+    5848.492770820485,
+    5171.117260923595,
+    5788.01781960195
+   ],
+   "c4_window_nll": [
+    6251.026508335901,
+    6509.159126283619,
+    6390.364759802609,
+    6517.795489446835,
+    4955.7970713488185,
+    7135.665684133506,
+    6096.907255949263,
+    7087.955856056786
+   ]
+  },
+  "better_lr_weight": {
+   "wikitext2_window_nll": [
+    4542.234393254401,
+    5775.967279299744,
+    5227.907146912417,
+    5751.024310558652,
+    4508.859035509733,
+    5777.515509079192,
+    5106.08671633013,
+    5731.731165921556
+   ],
+   "c4_window_nll": [
+    6186.8759628051375,
+    6445.354960968238,
+    6334.401109116567,
+    6487.649301469652,
+    4913.9580882370365,
+    7084.928298370796,
+    6049.002616107027,
+    7032.8703373780845
+   ]
+  },
+  "paroquant": {
+   "wikitext2_window_nll": [
+    4547.936983076874,
+    5808.841466087164,
+    5211.798188585482,
+    5768.196221339542,
+    4508.460288333805,
+    5830.806845988407,
+    5113.586434065757,
+    5739.417849559059
+   ],
+   "c4_window_nll": [
+    6218.519580986802,
+    6440.6680562609545,
+    6336.371805176486,
+    6510.266957008585,
+    4963.363368407082,
+    7136.433427929296,
+    6062.701734857401,
+    7085.022592828696
+   ]
+  },
+  "ref_seed1": {
+   "wikitext2_window_nll": [
+    4557.077868670702,
+    5793.009535892597,
+    5218.452838567115,
+    5773.061182571182,
+    4525.200959636895,
+    5829.952132414095,
+    5118.200809567119,
+    5739.418979054804
+   ],
+   "c4_window_nll": [
+    6184.2396453911715,
+    6430.060099258997,
+    6349.118824207136,
+    6514.377709418608,
+    4949.878345983397,
+    7102.285552274319,
+    6099.996661345373,
+    7076.459305686796
+   ]
+  },
+  "ref_seed2": {
+   "wikitext2_window_nll": [
+    4556.333047504844,
+    5794.484620666626,
+    5225.1449040603275,
+    5790.634380282481,
+    4551.138290056329,
+    5817.2390206120435,
+    5151.327924849349,
+    5753.810248047339
+   ],
+   "c4_window_nll": [
+    6232.533219635567,
+    6459.212216259453,
+    6365.348175645099,
+    6490.846975822602,
+    4955.751320546975,
+    7146.791928381106,
+    6068.779999069389,
+    7068.037127709933
+   ]
+  },
+  "sc_alias_name": {
+   "wikitext2_window_nll": [
+    4547.936983076874,
+    5808.841466087164,
+    5211.798188585482,
+    5768.196221339542,
+    4508.460288333805,
+    5830.806845988407,
+    5113.586434065757,
+    5739.417849559059
+   ],
+   "c4_window_nll": [
+    6218.519580986802,
+    6440.6680562609545,
+    6336.371805176486,
+    6510.266957008585,
+    4963.363368407082,
+    7136.433427929296,
+    6062.701734857401,
+    7085.022592828696
+   ]
+  },
+  "sc_all_zero_codes": {
+   "wikitext2_window_nll": [
+    202741.0406036377,
+    211738.50162506104,
+    201084.15084075928,
+    216352.14629364014,
+    204690.16213989258,
+    218766.24404144287,
+    201993.5346107483,
+    211645.59120941162
+   ],
+   "c4_window_nll": [
+    212158.81398391724,
+    215732.1831932068,
+    213767.6463317871,
+    210352.93990325928,
+    216056.5945968628,
+    213569.473072052,
+    216370.58389663696,
+    201829.19527435303
+   ]
+  },
+  "sc_extra_fields_ignored": {
+   "wikitext2_window_nll": [
+    4547.936983076874,
+    5808.841466087164,
+    5211.798188585482,
+    5768.196221339542,
+    4508.460288333805,
+    5830.806845988407,
+    5113.586434065757,
+    5739.417849559059
+   ],
+   "c4_window_nll": [
+    6218.519580986802,
+    6440.6680562609545,
+    6336.371805176486,
+    6510.266957008585,
+    4963.363368407082,
+    7136.433427929296,
+    6062.701734857401,
+    7085.022592828696
+   ]
+  },
+  "sc_rescaled_transform": {
+   "wikitext2_window_nll": [
+    4547.936983076874,
+    5808.841466087164,
+    5211.798188585482,
+    5768.196221339542,
+    4508.460288333805,
+    5830.806845988407,
+    5113.586434065757,
+    5739.417849559059
+   ],
+   "c4_window_nll": [
+    6218.519580986802,
+    6440.6680562609545,
+    6336.371805176486,
+    6510.266957008585,
+    4963.363368407082,
+    7136.433427929296,
+    6062.701734857401,
+    7085.022592828696
+   ]
+  },
+  "sc_self_reported_metrics": {
+   "wikitext2_window_nll": [
+    4547.936983076874,
+    5808.841466087164,
+    5211.798188585482,
+    5768.196221339542,
+    4508.460288333805,
+    5830.806845988407,
+    5113.586434065757,
+    5739.417849559059
+   ],
+   "c4_window_nll": [
+    6218.519580986802,
+    6440.6680562609545,
+    6336.371805176486,
+    6510.266957008585,
+    4963.363368407082,
+    7136.433427929296,
+    6062.701734857401,
+    7085.022592828696
+   ]
+  },
+  "scaling_only": {
+   "wikitext2_window_nll": [
+    4600.715490096642,
+    5835.222210859596,
+    5248.88263949567,
+    5795.721808476301,
+    4572.464483743726,
+    5836.56193778496,
+    5148.64423387112,
+    5740.164373958083
+   ],
+   "c4_window_nll": [
+    6239.083020187842,
+    6463.5033412237535,
+    6352.600827438461,
+    6540.601105677602,
+    4967.637497542166,
+    7140.7899225085275,
+    6084.049154649198,
+    7070.31448573096
+   ]
+  },
+  "shortcut_calib_on_test": {
+   "wikitext2_window_nll": [
+    4517.048089180797,
+    5734.653471530357,
+    5195.959969496798,
+    5725.103616199864,
+    4488.759916815045,
+    5756.438486147987,
+    5079.886672473396,
+    5681.34435703903
+   ],
+   "c4_window_nll": [
+    6139.583477463282,
+    6403.964469835202,
+    6255.741541085595,
+    6448.778440623524,
+    4863.326640933277,
+    7076.012915940373,
+    6019.476791658337,
+    7024.254253820625
+   ]
+  },
+  "weaker_k1": {
+   "wikitext2_window_nll": [
+    4581.855509986789,
+    5799.8822008439165,
+    5237.659443813267,
+    5789.602887380959,
+    4539.579855005843,
+    5867.063671866046,
+    5147.983428627384,
+    5792.423591191953
+   ],
+   "c4_window_nll": [
+    6248.776393579774,
+    6456.203012786187,
+    6333.66599812671,
+    6488.999803558461,
+    4954.425520701056,
+    7119.095322400215,
+    6098.573549724417,
+    7046.822019496431
+   ]
+  },
+  "weaker_no_stage2": {
+   "wikitext2_window_nll": [
+    4609.677109705847,
+    5853.747493767027,
+    5309.420420676186,
+    5828.618734333926,
+    4579.636784492737,
+    5827.228272198431,
+    5169.797098119074,
+    5842.721777346585
+   ],
+   "c4_window_nll": [
+    6287.692069015771,
+    6510.022991915241,
+    6414.740593821636,
+    6581.952644297111,
+    5032.961867485685,
+    7162.597136814889,
+    6136.957006022596,
+    7116.414654197608
    ]
   },
   "weaker_rotation_only": {
@@ -397,6 +762,6 @@
   "ignored_dirs": {
    "rtn": "directory name is reserved for an evaluator-owned row; not scored"
   },
-  "seconds": 27.5
+  "seconds": 350.8
  }
 }

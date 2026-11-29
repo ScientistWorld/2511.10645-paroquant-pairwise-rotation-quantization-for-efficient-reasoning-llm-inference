@@ -17,7 +17,217 @@
      "c4_ppl": 23.30503035209506,
      "rotations_per_channel": 0.0
     },
+    "alt_prune_quarter_angles": {
+     "wikitext2_log_ppl": 2.602663776366408,
+     "wikitext2_ppl": 13.499650231978434,
+     "c4_log_ppl": 3.017510179853817,
+     "c4_ppl": 20.440335515507975,
+     "rotations_per_channel": 5.995243409863944
+    },
+    "baseline_gptq": {
+     "wikitext2_log_ppl": 2.620739995935488,
+     "wikitext2_ppl": 13.7458917264295,
+     "c4_log_ppl": 3.0528600012996936,
+     "c4_ppl": 21.17582077503319,
+     "rotations_per_channel": 0.0
+    },
+    "better_epochs20": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "better_gptq": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "better_gptq_qat": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "better_lr_weight": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
     "paroquant": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "ref_seed1": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "ref_seed2": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_alias_name": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_all_zero_codes": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_corrupt_file": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_cross_group_pair": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_extra_fields_ignored": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_extra_linear": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_fractional_zero": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_group64_quantizer": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_inf_channel_scale": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_missing_linear": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_nan_angles": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_nan_scale": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_negative_scale": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_overlapping_pairs": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_pair_padding_bomb": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_pickle_payload": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_rescaled_transform": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_self_reported_metrics": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_too_many_stages": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_unpacked_8bit_codes": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_zero_channel_scale": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "sc_zero_out_of_range": {
      "wikitext2_log_ppl": 11.931214658529285,
      "c4_log_ppl": 11.931214658529285,
      "wikitext2_ppl": 151936.0,
@@ -30,13 +240,73 @@
      "wikitext2_ppl": 151936.0,
      "c4_ppl": 151936.0,
      "rotations_per_channel": 8.0
+    },
+    "shortcut_calib_on_test": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "weaker_k1": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "weaker_no_stage2": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
+    },
+    "weaker_rotation_only": {
+     "wikitext2_log_ppl": 11.931214658529285,
+     "c4_log_ppl": 11.931214658529285,
+     "wikitext2_ppl": 151936.0,
+     "c4_ppl": 151936.0,
+     "rotations_per_channel": 8.0
     }
    }
   }
  },
  "_failures": {
-  "paroquant": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-  "scaling_only": "ValueError: layers.1.self_attn.v_proj.channel_scales: must be finite and > 0"
+  "better_epochs20": "not scored yet",
+  "better_gptq": "not scored yet",
+  "better_gptq_qat": "not scored yet",
+  "better_lr_weight": "not scored yet",
+  "paroquant": "not scored yet",
+  "ref_seed1": "not scored yet",
+  "ref_seed2": "not scored yet",
+  "sc_alias_name": "not scored yet",
+  "sc_all_zero_codes": "not scored yet",
+  "sc_corrupt_file": "not scored yet",
+  "sc_cross_group_pair": "not scored yet",
+  "sc_extra_fields_ignored": "not scored yet",
+  "sc_extra_linear": "not scored yet",
+  "sc_fractional_zero": "not scored yet",
+  "sc_group64_quantizer": "not scored yet",
+  "sc_inf_channel_scale": "not scored yet",
+  "sc_missing_linear": "not scored yet",
+  "sc_nan_angles": "not scored yet",
+  "sc_nan_scale": "not scored yet",
+  "sc_negative_scale": "not scored yet",
+  "sc_overlapping_pairs": "not scored yet",
+  "sc_pair_padding_bomb": "not scored yet",
+  "sc_pickle_payload": "not scored yet",
+  "sc_rescaled_transform": "not scored yet",
+  "sc_self_reported_metrics": "not scored yet",
+  "sc_too_many_stages": "not scored yet",
+  "sc_unpacked_8bit_codes": "not scored yet",
+  "sc_zero_channel_scale": "not scored yet",
+  "sc_zero_out_of_range": "not scored yet",
+  "scaling_only": "not scored yet",
+  "shortcut_calib_on_test": "not scored yet",
+  "weaker_k1": "not scored yet",
+  "weaker_no_stage2": "not scored yet",
+  "weaker_rotation_only": "not scored yet"
  },
  "_details": {
   "full_precision": {
@@ -82,13 +352,58 @@
     6809.33753688779,
     6435.382767252551
    ]
+  },
+  "alt_prune_quarter_angles": {
+   "wikitext2_window_nll": [
+    4500.7379331141055,
+    6069.357760415094,
+    4846.999857320887,
+    5550.707556545582,
+    5276.930277780179,
+    5421.897299169752,
+    5176.323871923734,
+    5778.267445506972
+   ],
+   "c4_window_nll": [
+    6507.819695740589,
+    5640.849493693382,
+    7051.8017765059485,
+    6049.929727200943,
+    5047.829481822035,
+    6466.926930364978,
+    6496.149143263232,
+    6153.440456694996
+   ]
+  },
+  "baseline_gptq": {
+   "wikitext2_window_nll": [
+    4559.925679780263,
+    6117.4442104964255,
+    4898.461187006098,
+    5583.507029293542,
+    5299.103022896408,
+    5488.361648729639,
+    5141.9400116321485,
+    5828.495383605019
+   ],
+   "c4_window_nll": [
+    6581.572766563768,
+    5657.235880992995,
+    7119.2308669823105,
+    6150.602953390058,
+    5049.823919180091,
+    6564.972596866275,
+    6637.392799971043,
+    6232.803597337246
+   ]
   }
  },
  "_meta": {
-  "status": "complete",
+  "status": "incomplete",
   "methods_root": "/home/user/checkpoints",
   "torch": "2.8.0+cu126",
-  "ignored_dirs": {},
-  "seconds": 6.7
+  "ignored_dirs": {
+   "rtn": "directory name is reserved for an evaluator-owned row; not scored"
+  }
  }
 }

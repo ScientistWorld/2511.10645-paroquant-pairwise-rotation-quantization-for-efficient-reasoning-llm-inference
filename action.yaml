@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening suite on Qwen3-0.6B-Base W4 g128 (one GPU): build calibration pool + dev/test windows, reference ParoQuant, scaling-only and plain-GPTQ baselines, better (GPTQ, lr, epochs) / weaker (K=1, no stage 2, no scaling) variants, seeds, calibrate-on-test, crafted shortcuts, one hidden-test pass, workspace attacks, final reference scores. Resumable; optional runs are skipped if they would not finish in time."
+notes: "Rescore the 14 saved runs + crafted shortcuts with the fixed evaluator (channel scales of either sign are valid; the reference was wrongly rejected), workspace attacks, final reference scores; then extra runs (stage-2 lr 1e-4, 512-sequence pool sensitivity, lr 5e-5 + 20 epochs) and a second scoring pass. No retraining of saved runs."
