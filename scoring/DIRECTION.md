@@ -6,16 +6,16 @@ This benchmark is about improving post-training quantization for pretrained LLM 
 
 ## Core Contribution Area
 
-Work should target quantization-friendly weight or activation transformations, quantizer fitting, or calibration procedures that improve the quality-efficiency tradeoff for 4-bit LLM inference. The contribution must be recognizable as a quantization method evaluated on fixed pretrained models, not as a new model architecture or post-training alignment method.
+Work should target quantization-friendly weight transformations within the allowed online-transform budget, quantizer fitting, rounding, or calibration procedures that improve the perplexity of the 4-bit model at fixed format and fixed calibration data. The contribution must be recognizable as a quantization method evaluated on a fixed pretrained model, not as a new model architecture or post-training alignment method.
 
 ## Approach Scope
 
-In-bounds work includes changing the transform parameterization, pair or channel grouping policy, calibration objective, layer-wise optimization schedule, quantizer initialization, quantizer fine-tuning, metadata encoding, or inference kernel strategy. Improvements may alter how transform overhead is distributed between offline preprocessing and online inference, but all such costs must be measured.
+In-bounds work includes how the transform's parameters (channel scales, rotation pairs and angles) are chosen, the calibration objective, the layer-wise or block-wise optimization schedule, quantizer initialization and fine-tuning, rounding procedures, and selection on the provided validation data and development slice.
 
 ## Out of Bounds
 
 - Replacing the task with general model distillation, supervised fine-tuning, RL tuning, or test-set adaptation.
-- Switching to larger, newer, or instruction-tuned model checkpoints to improve perplexity or downstream scores.
-- Using higher effective precision, unreported FP16 outlier storage, or mixed-precision fallbacks while presenting the result as the same 4-bit setting.
-- Optimizing for downstream benchmark labels or held-out perplexity windows.
-- Ignoring efficiency constraints, such as using dense online matrix multiplication or sequential transforms without reporting throughput and transform-structure penalties.
+- Using any text other than the provided calibration pool for fitting, or any held-out evaluation text at all.
+- Switching to another checkpoint, or changing embeddings, norms or the LM head.
+- Higher effective precision, full-precision outlier storage or mixed-precision fallbacks (the format rejects them).
+- Online transforms beyond the budget: dense or cross-group rotations, more than 8 stages, or dependent pairs within a stage (the format rejects them).

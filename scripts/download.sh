@@ -14,9 +14,11 @@
 #   - Pile 10k sample (parquet)                       ~33 MB
 # Estimated disk usage after download: ~1.6 GB
 #
-# The hidden test's token windows are committed in eval/test/ and are NOT
-# fetched here. eval/test/fetch_sources.sh fetches the raw test sources only
-# when those windows must be rebuilt.
+# The hidden test's token windows are committed in eval/test/. When eval/test/
+# is present, its raw public sources (WikiText-103 train shard 00000 ~157 MB,
+# C4 validation shard 00000 ~40 MB) are fetched into eval/test/sources/ by
+# eval/test/fetch_sources.sh, which this script calls at the end; they are only
+# needed to rebuild the windows.
 
 set -e
 cd /home/user
@@ -64,6 +66,11 @@ fi
 echo "[development-slice sources]"
 fetch "$HF/datasets/Salesforce/wikitext/resolve/main/wikitext-2-raw-v1/validation-00000-of-00001.parquet" "$RAW/wikitext2_validation.parquet"
 fetch "$HF/datasets/allenai/c4/resolve/main/en/c4-validation.00001-of-00008.json.gz" "$RAW/c4_validation_00001.json.gz"
+
+if [ -f eval/test/fetch_sources.sh ]; then
+  echo "[hidden-test sources]"
+  bash eval/test/fetch_sources.sh
+fi
 
 echo "[verify] model checksum"
 echo "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba  $MODEL_DIR/model.safetensors" | sha256sum -c -

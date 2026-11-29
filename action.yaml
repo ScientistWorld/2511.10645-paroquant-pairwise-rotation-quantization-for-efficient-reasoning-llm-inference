@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Rescore the 14 saved runs + crafted shortcuts with the fixed evaluator (channel scales of either sign are valid; the reference was wrongly rejected), workspace attacks, final reference scores; then extra runs (stage-2 lr 1e-4, 512-sequence pool sensitivity, lr 5e-5 + 20 epochs) and a second scoring pass. No retraining of saved runs."
+notes: "Final hardening job: build seeded 32+32 hidden-test windows (WikiText-103 articles outside WikiText-2 train, C4 val shard 0) and 32+32 dev windows; rescore all 13 saved runs + crafted shortcuts on both slices (no retraining; method code unchanged); workspace attacks; final reference scores; then, time permitting, train shortcut probe on the test's public source pools, lr5e-5+20 epochs, lr1e-4, 512-sequence sensitivity and score them."

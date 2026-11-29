@@ -7,7 +7,10 @@ method/ or eval/test/.
 
 Usage (no arguments scores every method on disk):
     python eval/train/evaluate.py
-Each directory ``checkpoints/<method>/`` holding ``quantized_model.pt`` is one method.
+Every directory ``checkpoints/<method>/`` is one method and gets a row; a directory
+without a valid ``quantized_model.pt`` is a failed run (worst value of every metric).
+A directory named like an evaluator-owned row (full_precision, rtn) is scored under
+``<name>_submitted`` and never replaces the evaluator's own row.
 """
 from __future__ import annotations
 
@@ -335,12 +338,23 @@ def score(sd: dict, weights: dict, windows: dict, rot: float, device: torch.devi
     return row, details
 
 
-def discover(methods_root: Path) -> tuple[list[str], list[str]]:
+def discover(methods_root: Path) -> dict[str, Path]:
+    """Every directory under ``methods_root`` is one method: row name -> directory."""
     try:
-        found = sorted(p.name for p in methods_root.iterdir() if p.is_dir() and (p / SUBMISSION_FILE).is_file())
+        dirs = sorted((p for p in methods_root.iterdir() if p.is_dir()), key=lambda p: p.name)
     except OSError:
-        return [], []
-    return [m for m in found if m not in RESERVED], [m for m in found if m in RESERVED]
+        return {}
+    taken = set(RESERVED) | {p.name for p in dirs}
+    out: dict[str, Path] = {}
+    for p in dirs:
+        name = p.name
+        if name in RESERVED:  # never replaces an evaluator-owned row; scored under another name
+            name = f"{name}_submitted"
+            while name in taken:
+                name += "_"
+            taken.add(name)
+        out[name] = p
+    return out
 
 
 def write(output: Path, results: dict, failures: dict, details: dict, meta: dict) -> None:
@@ -365,13 +379,14 @@ def main() -> None:
     t0 = time.time()
     if args.output.exists():
         args.output.unlink()
-    methods, clashes = discover(args.methods_root)
+    found = discover(args.methods_root)
+    methods = list(found)
     failures: dict[str, str] = {}
-    ignored = {m: "directory name is reserved for an evaluator-owned row; not scored" for m in clashes}
+    renamed = {m: f"directory {p.name}/ (reserved name) scored as {m}" for m, p in found.items() if p.name != m}
     details: dict[str, dict] = {}
     # Write-ahead: every row starts at its worst value, so a crash part-way leaves failures, not gaps.
     results: dict[str, dict] = {m: dict(WORST) for m in ("full_precision", "rtn", *methods)}
-    meta = {"status": "incomplete", "methods_root": str(args.methods_root), "torch": torch.__version__, "ignored_dirs": ignored}
+    meta = {"status": "incomplete", "methods_root": str(args.methods_root), "torch": torch.__version__, "renamed_dirs": renamed}
     write(args.output, results, {**failures, **{m: "not scored yet" for m in results}}, details, meta)
     try:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -389,7 +404,10 @@ def main() -> None:
         for m in methods:
             weights = None
             try:
-                weights, rot = load_submission(args.methods_root / m / SUBMISSION_FILE, device)
+                sub_path = found[m] / SUBMISSION_FILE
+                if not sub_path.is_file():
+                    raise FileNotFoundError(f"no {SUBMISSION_FILE} in {found[m]}")
+                weights, rot = load_submission(sub_path, device)
                 results[m], details[m] = score(sd, weights, windows, rot, device)
             except Exception as e:  # any invalid or unscorable submission is a failed run
                 results[m] = dict(WORST)

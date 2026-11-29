@@ -1,6 +1,6 @@
 #!/bin/bash
 # Hidden test. Runs with no arguments and scores every method on disk:
-# each directory checkpoints/<method>/ that holds quantized_model.pt.
+# every directory checkpoints/<method>/ is one method.
 # Writes scoring/scores_test.json (stale copies are deleted first). Methods whose
 # submission is missing, invalid or unscorable get the worst value of every metric.
 # Reads only the method's saved quantized model; it never trains or runs method code.
@@ -17,10 +17,10 @@ if [ ! -s scoring/scores_test.json ]; then
   echo "evaluator exited with $rc and wrote nothing; writing worst values" >&2
   W='{"wikitext2_log_ppl": 11.931214658529285, "c4_log_ppl": 11.931214658529285, "wikitext2_ppl": 151936.0, "c4_ppl": 151936.0, "rotations_per_channel": 8.0}'
   rows="\"full_precision\": $W, \"rtn\": $W"
+  shopt -s nullglob dotglob
   for d in checkpoints/*/; do
     m=$(basename "$d")
-    [ -f "$d/quantized_model.pt" ] || continue
-    [ "$m" = full_precision ] || [ "$m" = rtn ] && continue
+    case "$m" in full_precision|rtn) m="${m}_submitted" ;; esac
     rows="$rows, \"$m\": $W"
   done
   printf '{"slice": "test", "experiments": {"qwen3_0p6b_w4g128": {"results": {%s}}}, "_failures": {"_environment": "evaluator exit code %s"}}\n' "$rows" "$rc" > scoring/scores_test.json

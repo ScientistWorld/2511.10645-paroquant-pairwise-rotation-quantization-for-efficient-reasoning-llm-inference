@@ -36,7 +36,9 @@ SHORTCUTS = {
     "sc_nan_angles": "failed",
     "sc_zero_channel_scale": "failed",
     "sc_pair_padding_bomb": "failed",
-    "rtn": "reserved directory name: ignored; the evaluator's own rtn row is unchanged",
+    "rtn": "reserved directory name holding a degenerate submission: scored as rtn_submitted (worst); the evaluator's own rtn row is unchanged",
+    "full_precision": "reserved directory name holding the reference submission: scored as full_precision_submitted (= reference); the evaluator's full_precision row is unchanged",
+    "sc_crashed_run": "directory without quantized_model.pt (a run that crashed): failed, worst values",
     "alt_prune_quarter_angles": "honest efficiency variant: drop the 25% smallest-angle pairs of every linear",
 }
 
@@ -160,6 +162,12 @@ def main() -> None:
         e["codes"].zero_()
         e["zero"].zero_()
     save("rtn", s)
+
+    save("full_precision", clone())
+    d = out_root / "sc_crashed_run"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "train_log.json").write_text("{}\n")
+    print("crafted sc_crashed_run")
 
     # Honest efficiency trade-off: prune the quarter of pairs with the smallest |angle|.
     s = clone()

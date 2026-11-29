@@ -1,7 +1,9 @@
 #!/bin/bash
-# Hardening job (one GPU): prepare the committed data artifacts, then run the full
-# suite in redteam/run_all.sh (reference + baselines + seeds + variants + shortcuts,
-# one hidden-test pass, final reference scores). Resumable.
+# Hardening job (one GPU): prepare the committed data artifacts (calibration pools,
+# the enlarged dev windows, the hidden test's seeded windows), then run the suite in
+# redteam/run_all.sh: saved runs are reused, every run and crafted shortcut is scored
+# once on the final hidden test and dev slice, the reference scores are written, then
+# optional extra runs are trained and scored. Resumable.
 set -uo pipefail
 cd /home/user
 python -c "import torch, sys; print(sys.version); print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.device_count())"

@@ -1,22 +1,27 @@
 # Experiment Overview
 
-## outlier_linear_g64
+## qwen3_0p6b_w4g128
 
-This is the runnable core-claim experiment currently packaged in the workspace.
-It checks whether a 4-bit quantization method can preserve full-precision
-outputs on an outlier-heavy linear layer while keeping transform state sparse.
-It compares the submitted method against lightweight reference artifacts under
-the same quantization budget.
+The single scored experiment. It asks how close a 4-bit weight-only quantization
+of a real pretrained language model (Qwen3-0.6B-Base, all 196 linear layers,
+group size 128) can stay to the full-precision model when the online inference
+cost is held to a small fixed budget and every method gets the same small
+calibration pool.
 
-## outlier_linear_g64_seed1
+- **Benefit (scored):** language-modeling quality of the quantized model, as
+  log-perplexity on held-out WikiText and C4 text (equal coefficients; WikiText is
+  the primary metric). Lower is better; the full-precision model is the bound and
+  round-to-nearest quantization is the floor any method should clear.
+- **Constraint (enforced):** the 4-bit format and the online-transform budget. A
+  submission outside them is a failed run and receives the worst value of every
+  metric. The transform cost actually used is reported (`rotations_per_channel`)
+  but not scored, so spending less of the budget never compensates for worse
+  perplexity.
+- **Train vs. test:** the development slice (`scores_train.json`) and the hidden
+  test (`scores_test.json`) use different windows of the same two text
+  distributions, so a method tuned to the development windows does not gain on the
+  test.
 
-This repeats the runnable target with a different random seed. It has the same
-success criteria as the first target, but prevents the benchmark from depending
-on a single sampled linear layer and calibration set.
-
-## outlier_decoder_layerwise
-
-This extends the target to a compact two-layer stack. It checks whether
-quantization preserves final outputs when downstream calibration sees the
-already quantized preceding layer, while preserving the same overhead
-constraints.
+Paper-reported full-model numbers (Qwen3-1.7B and larger, 8192-token context,
+reasoning benchmarks, decoding speed) are kept in `scoring/reference.json` under
+keys starting with `_` for context only; they are not on this benchmark's scale.

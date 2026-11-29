@@ -18,7 +18,7 @@ RAW = ROOT / "data" / "downloads" / "raw"
 OUT = HERE / "dev_windows.json"
 TOKENIZER = ROOT / "data" / "downloads" / "qwen3-0.6b-base" / "tokenizer.json"
 SEQ_LEN = 2048
-N_WINDOWS = {"wikitext2": 8, "c4": 8}
+N_WINDOWS = {"wikitext2": 32, "c4": 32}
 C4_DOCS = 3000
 
 
@@ -45,6 +45,8 @@ def main() -> None:
         ids = tok.encode(text, add_special_tokens=False).ids
         n_total = len(ids) // SEQ_LEN
         pick = _even_pick(n_total, N_WINDOWS[name])
+        if len(pick) != N_WINDOWS[name]:
+            raise RuntimeError(f"{name}: only {n_total} windows available")
         payload["windows"][name] = [ids[k * SEQ_LEN : (k + 1) * SEQ_LEN] for k in pick]
         payload["provenance"][name] = {"stream_tokens": len(ids), "available_windows": n_total, "picked_window_indices": pick}
         print(f"{name}: {len(ids)} tokens, {n_total} windows, picked {pick}")

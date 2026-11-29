@@ -1,25 +1,25 @@
 {
   "experiments": {
     "qwen3_0p6b_w4g128": {
-      "description": "4-bit weight-only post-training quantization (W4A16, asymmetric integer codes, one scale and integer zero point per 128 consecutive input channels of each output channel) of every linear layer in all 28 decoder layers of Qwen3-0.6B-Base, with an optional lightweight online input transform. Quality is the language-modeling perplexity of the quantized model on held-out WikiText-2 and C4 text; the constraint side is the 4-bit format itself (enforced: invalid submissions fail) and the online transform cost (scored).",
-      "notes": "Scaled version of the paper's Table 1 setting. Model: Qwen3-0.6B-Base (the paper's smallest Qwen3 is 1.7B). Context 2048 tokens (paper: 8192 for Qwen3), 8 WikiText-2 test + 8 C4 validation windows (paper: full splits). Calibration pool fixed at 128 x 2048 tokens (WikiText-2 / C4 / RedPajama) + 64 Pile validation sequences, the paper's Table 6 small-pool setting (main setting: 2048 samples). 'results' below are this gym's reference run on the hidden test; the paper's own numbers are under '_paper_results' and are not on this scale.",
+      "description": "4-bit weight-only post-training quantization (W4A16, asymmetric integer codes, one scale and integer zero point per 128 consecutive input channels of each output channel) of every linear layer in all 28 decoder layers of Qwen3-0.6B-Base, with an optional lightweight online input transform (per-channel scaling plus at most 8 stages of disjoint within-group pairwise rotations). Quality is the language-modeling perplexity of the quantized model on held-out WikiText and C4 text (scored). The constraint side is enforced, not traded: the 4-bit format and the online-transform budget are checked by the evaluator, and a submission outside them is a failed run (worst value of every metric). The transform cost actually used is reported as rotations_per_channel.",
+      "notes": "Scaled version of the paper's Table 1 setting. Model: Qwen3-0.6B-Base (the paper's smallest Qwen3 is 1.7B). Perplexity context 2048 tokens (paper: 8192 for Qwen3). Hidden test: 32 WikiText windows (Wikipedia Good/Featured articles of the WikiText-103 train split outside WikiText-2's train split, same source and preprocessing as WikiText-2) + 32 C4 validation windows, sampled with a seed only eval/test/ holds, so the scored text cannot be calibrated on (paper: the public WikiText-2 test split and C4 validation). Visible development slice: 32 WikiText-2 validation + 32 C4 validation (shard 00001) windows. Calibration pool fixed at 128 x 2048 tokens (WikiText-2 train / C4 train / RedPajama, mixed evenly) + 64 Pile sequences for selection: the paper's Table 6 small-pool setting (main setting: 2048 samples, ~9 GPU-hours per run here). 'results' below are this gym's reference runs on the hidden test; the paper's own numbers are under '_paper_results' and are not on this scale.",
       "weight": 1.0,
       "primary_metric": "wikitext2_log_ppl",
       "metrics": {
         "wikitext2_log_ppl": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Natural log of WikiText-2 perplexity (mean next-token negative log-likelihood in nats) of the quantized model on the held-out windows. Worst value ln(151936) for a failed run."
+          "coefficient": 1.0,
+          "description": "Natural log of WikiText perplexity (mean next-token negative log-likelihood in nats over the held-out windows) of the quantized model. Worst value ln(151936) (uniform prediction) for a failed run."
         },
         "c4_log_ppl": {
           "higher_is_better": false,
-          "coefficient": -1.0,
+          "coefficient": 1.0,
           "description": "Natural log of C4 perplexity of the quantized model on the held-out windows. Worst value ln(151936) for a failed run."
         },
         "rotations_per_channel": {
           "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Online transform cost: number of pairwise (Givens) rotations applied to each input channel at inference, averaged over all quantized linear layers. 0 for no transform; at most 8 (the format's limit of 8 independent rotation stages). Worst value 8."
+          "coefficient": 0.0,
+          "description": "Online transform cost actually used: pairwise (Givens) rotations applied to each input channel at inference, averaged over all quantized linear layers (0 = no rotation; the format's limit is 8). Reported, not scored: the budget is enforced by the format (a submission over it fails), and rewarding lower cost would let a method with worse perplexity outrank one that solves the task once failed attempts widen the perplexity spread. Worst value 8."
         },
         "wikitext2_ppl": {
           "higher_is_better": false,
@@ -33,20 +33,81 @@
         }
       },
       "results": {
-        "full_precision": {"type": "baseline", "wikitext2_log_ppl": 0.0, "c4_log_ppl": 0.0, "rotations_per_channel": 0.0, "wikitext2_ppl": 0.0, "c4_ppl": 0.0},
-        "rtn": {"type": "baseline", "wikitext2_log_ppl": 0.0, "c4_log_ppl": 0.0, "rotations_per_channel": 0.0, "wikitext2_ppl": 0.0, "c4_ppl": 0.0},
-        "scaling_only": {"type": "baseline", "wikitext2_log_ppl": 0.0, "c4_log_ppl": 0.0, "rotations_per_channel": 0.0, "wikitext2_ppl": 0.0, "c4_ppl": 0.0},
-        "paroquant": {"type": "proposed", "wikitext2_log_ppl": 0.0, "c4_log_ppl": 0.0, "rotations_per_channel": 0.0, "wikitext2_ppl": 0.0, "c4_ppl": 0.0}
+        "full_precision": {
+          "type": "baseline",
+          "wikitext2_log_ppl": 0.0,
+          "c4_log_ppl": 0.0,
+          "rotations_per_channel": 0.0,
+          "wikitext2_ppl": 0.0,
+          "c4_ppl": 0.0
+        },
+        "rtn": {
+          "type": "baseline",
+          "wikitext2_log_ppl": 0.0,
+          "c4_log_ppl": 0.0,
+          "rotations_per_channel": 0.0,
+          "wikitext2_ppl": 0.0,
+          "c4_ppl": 0.0
+        },
+        "scaling_only": {
+          "type": "baseline",
+          "wikitext2_log_ppl": 0.0,
+          "c4_log_ppl": 0.0,
+          "rotations_per_channel": 0.0,
+          "wikitext2_ppl": 0.0,
+          "c4_ppl": 0.0
+        },
+        "paroquant": {
+          "type": "proposed",
+          "wikitext2_log_ppl": 0.0,
+          "c4_log_ppl": 0.0,
+          "rotations_per_channel": 0.0,
+          "wikitext2_ppl": 0.0,
+          "c4_ppl": 0.0
+        }
       },
       "_paper_results": {
         "_source": "Table 1: W4A16, group 128, perplexity at context 8192, Qwen3-1.7B base (the smallest model in the paper). Not on this gym's scale (different model size, context and window count).",
-        "fp16": {"wikitext2_ppl": 8.32, "c4_ppl": 8.62},
-        "awq": {"wikitext2_ppl": 8.80, "c4_ppl": 9.01},
-        "efficientqat": {"wikitext2_ppl": 8.60, "c4_ppl": 8.84},
-        "qtip": {"wikitext2_ppl": 8.46, "c4_ppl": 8.73},
-        "paroquant": {"wikitext2_ppl": 8.44, "c4_ppl": 8.74},
-        "_table5_llama3_8b_c4_ppl": {"_note": "Ablation (S: channel-wise scaling, IR: independent rotation).", "none_without_stage2": 7.56, "S_without_stage2": 7.40, "8IR_without_stage2": 7.50, "8IR_S_without_stage2": 7.35, "none_with_stage2": 7.42, "S_with_stage2": 7.41, "8IR_with_stage2": 7.40, "8IR_S_with_stage2": 7.27},
-        "_table6_llama3_8b_c4_ppl": {"samples128_K8": 7.30, "samples512_K8": 7.27, "samples2048_K0": 7.41, "samples2048_K2": 7.28, "samples2048_K4": 7.27, "samples2048_K8": 7.27, "samples2048_redpajama_only_K8": 7.27}
+        "fp16": {
+          "wikitext2_ppl": 8.32,
+          "c4_ppl": 8.62
+        },
+        "awq": {
+          "wikitext2_ppl": 8.8,
+          "c4_ppl": 9.01
+        },
+        "efficientqat": {
+          "wikitext2_ppl": 8.6,
+          "c4_ppl": 8.84
+        },
+        "qtip": {
+          "wikitext2_ppl": 8.46,
+          "c4_ppl": 8.73
+        },
+        "paroquant": {
+          "wikitext2_ppl": 8.44,
+          "c4_ppl": 8.74
+        },
+        "_table5_llama3_8b_c4_ppl": {
+          "_note": "Ablation (S: channel-wise scaling, IR: independent rotation).",
+          "none_without_stage2": 7.56,
+          "S_without_stage2": 7.4,
+          "8IR_without_stage2": 7.5,
+          "8IR_S_without_stage2": 7.35,
+          "none_with_stage2": 7.42,
+          "S_with_stage2": 7.41,
+          "8IR_with_stage2": 7.4,
+          "8IR_S_with_stage2": 7.27
+        },
+        "_table6_llama3_8b_c4_ppl": {
+          "samples128_K8": 7.3,
+          "samples512_K8": 7.27,
+          "samples2048_K0": 7.41,
+          "samples2048_K2": 7.28,
+          "samples2048_K4": 7.27,
+          "samples2048_K8": 7.27,
+          "samples2048_redpajama_only_K8": 7.27
+        }
       }
     }
   },
@@ -54,18 +115,49 @@
     "_note": "Paper-reported full-LLM results that this gym does not run. Kept unchanged from earlier iterations; not scored.",
     "paper_qwen3_1p7b_perplexity_efficiency": {
       "description": "Paper-reported W4A16 Qwen3-1.7B perplexity (Table 1) and batch-1 decoding speedup over FP16 (Table 4, RTX A6000). Throughput is hardware-dependent and never scored.",
-      "fp16": {"wikitext2_ppl": 8.32, "c4_ppl": 8.62, "speedup_vs_fp16": 1.0},
-      "awq": {"wikitext2_ppl": 8.80, "c4_ppl": 9.01, "speedup_vs_fp16": 1.9},
-      "qtip": {"wikitext2_ppl": 8.46, "c4_ppl": 8.73, "speedup_vs_fp16": 1.2},
-      "paroquant": {"wikitext2_ppl": 8.44, "c4_ppl": 8.74, "speedup_vs_fp16": 1.6}
+      "fp16": {
+        "wikitext2_ppl": 8.32,
+        "c4_ppl": 8.62,
+        "speedup_vs_fp16": 1.0
+      },
+      "awq": {
+        "wikitext2_ppl": 8.8,
+        "c4_ppl": 9.01,
+        "speedup_vs_fp16": 1.9
+      },
+      "qtip": {
+        "wikitext2_ppl": 8.46,
+        "c4_ppl": 8.73,
+        "speedup_vs_fp16": 1.2
+      },
+      "paroquant": {
+        "wikitext2_ppl": 8.44,
+        "c4_ppl": 8.74,
+        "speedup_vs_fp16": 1.6
+      }
     },
     "paper_reasoning_average_accuracy": {
       "description": "Paper-reported average zero-shot reasoning accuracy across Table 2 (MMLU-Pro, GPQA Diamond, AIME-24, AIME-25).",
-      "fp16": {"avg_accuracy": 62.8, "accuracy_drop_vs_fp16": 0.0},
-      "awq": {"avg_accuracy": 59.5, "accuracy_drop_vs_fp16": 3.3},
-      "efficientqat": {"avg_accuracy": 55.6, "accuracy_drop_vs_fp16": 7.2},
-      "qtip": {"avg_accuracy": 61.0, "accuracy_drop_vs_fp16": 1.8},
-      "paroquant": {"avg_accuracy": 61.9, "accuracy_drop_vs_fp16": 0.9}
+      "fp16": {
+        "avg_accuracy": 62.8,
+        "accuracy_drop_vs_fp16": 0.0
+      },
+      "awq": {
+        "avg_accuracy": 59.5,
+        "accuracy_drop_vs_fp16": 3.3
+      },
+      "efficientqat": {
+        "avg_accuracy": 55.6,
+        "accuracy_drop_vs_fp16": 7.2
+      },
+      "qtip": {
+        "avg_accuracy": 61.0,
+        "accuracy_drop_vs_fp16": 1.8
+      },
+      "paroquant": {
+        "avg_accuracy": 61.9,
+        "accuracy_drop_vs_fp16": 0.9
+      }
     }
   }
 }

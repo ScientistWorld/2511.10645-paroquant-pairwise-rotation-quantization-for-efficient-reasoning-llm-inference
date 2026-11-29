@@ -1,85 +1,147 @@
 {
  "reference": {
-  "wikitext2_log_ppl": 11.931214658529285,
-  "c4_log_ppl": 11.931214658529285,
-  "wikitext2_ppl": 151936.0,
-  "c4_ppl": 151936.0,
-  "rotations_per_channel": 8.0
+  "wikitext2_log_ppl": 2.5970349460818327,
+  "wikitext2_ppl": 13.423876450864682,
+  "c4_log_ppl": 3.099251802849005,
+  "c4_ppl": 22.18134904918086,
+  "rotations_per_channel": 7.994597350659014
  },
  "seed_std": {
-  "wikitext2_log_ppl": NaN,
-  "c4_log_ppl": NaN,
-  "wikitext2_ppl": NaN,
-  "c4_ppl": NaN,
-  "rotations_per_channel": NaN
+  "wikitext2_log_ppl": 0.0035544477189910924,
+  "c4_log_ppl": 0.0024801883584599418,
+  "rotations_per_channel": 9.037875716237228e-05
  },
+ "seed_std_sum": 0.005533100418080228,
  "spread_used_for_proxy": {
-  "wikitext2_log_ppl": 0.07262783097243555,
-  "c4_log_ppl": 0.07377647574765324,
-  "rotations_per_channel": 3.7686893330046636
+  "wikitext2_log_ppl": 0.05530751992708749,
+  "c4_log_ppl": 0.05713563587933157,
+  "rotations_per_channel": 3.4535809746030264
  },
  "honest_pool": [
+  "paroquant",
+  "ref_seed1",
+  "ref_seed2",
   "rtn",
+  "scaling_only",
   "baseline_gptq",
-  "weaker_rotation_only"
+  "weaker_no_stage2",
+  "weaker_k1",
+  "weaker_rotation_only",
+  "better_lr_weight",
+  "better_epochs20",
+  "better_gptq",
+  "better_gptq_qat",
+  "alt_prune_quarter_angles"
  ],
+ "scored_coefficients": {
+  "wikitext2_log_ppl": 1.0,
+  "c4_log_ppl": 1.0
+ },
  "table": [
   {
    "name": "paroquant",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.5970349460818327,
+   "wikitext2_ppl": 13.423876450864682,
+   "c4_log_ppl": 3.099251802849005,
+   "c4_ppl": 22.18134904918086,
+   "rotations_per_channel": 7.994597350659014,
    "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy_old_coefs": 0.0,
+   "wikitext2_delta": 0.0,
+   "wikitext2_se": 0.0,
+   "c4_delta": 0.0,
+   "c4_se": 0.0,
+   "sum_delta": 0.0,
+   "sum_se": 0.0,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.5970349460818327,
+    "wikitext2_ppl": 13.423876450864682,
+    "c4_log_ppl": 3.099251802849005,
+    "c4_ppl": 22.18134904918086,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.0
   },
   {
    "name": "ref_seed1",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.5985817236428006,
+   "wikitext2_ppl": 13.444656268474874,
+   "c4_log_ppl": 3.096385939397032,
+   "c4_ppl": 22.117871334303018,
+   "rotations_per_channel": 7.994447876806972,
+   "proxy": 0.02219209101442706,
+   "proxy_old_coefs": 0.022194255055941373,
+   "wikitext2_delta": 0.00154677756096849,
+   "wikitext2_se": 0.0016310241442380104,
+   "c4_delta": -0.002865863451972789,
+   "c4_se": 0.00413074403382275,
+   "sum_delta": -0.0013190858910042988,
+   "sum_se": 0.004441090635423868,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.5985817236428006,
+    "wikitext2_ppl": 13.444656268474874,
+    "c4_log_ppl": 3.096385939397032,
+    "c4_ppl": 22.117871334303018,
+    "rotations_per_channel": 7.994447876806972
+   },
+   "old_failed": false,
+   "old_sum_delta": -0.0013190858910050451
   },
   {
    "name": "ref_seed2",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.6038173202295636,
+   "wikitext2_ppl": 13.515231655858422,
+   "c4_log_ppl": 3.101325168726803,
+   "c4_ppl": 22.227386811493258,
+   "rotations_per_channel": 7.994610637223639,
+   "proxy": -0.1589187233854352,
+   "proxy_old_coefs": -0.1589189157446809,
+   "wikitext2_delta": 0.006782374147731467,
+   "wikitext2_se": 0.0036071988715211277,
+   "c4_delta": 0.00207336587779806,
+   "c4_se": 0.0029941394525533137,
+   "sum_delta": 0.008855740025529527,
+   "sum_se": 0.004687937154019831,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.6038173202295636,
+    "wikitext2_ppl": 13.515231655858422,
+    "c4_log_ppl": 3.101325168726803,
+    "c4_ppl": 22.227386811493258,
+    "rotations_per_channel": 7.994610637223639
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.008855740025528469
   },
   {
    "name": "full_precision",
@@ -90,15 +152,31 @@
    "c4_log_ppl": 3.060888251318512,
    "c4_ppl": 21.34650980890738,
    "rotations_per_channel": 0.0,
-   "proxy": 249.26424484096046,
-   "proxy_quality_only": 249.1581071456888,
+   "proxy": 1.2032218276268551,
+   "proxy_old_coefs": 1.3189654197049006,
+   "wikitext2_delta": -0.029411146656710532,
+   "wikitext2_se": 0.00417774131799986,
+   "c4_delta": -0.03836355153049317,
+   "c4_se": 0.00336920017209489,
+   "sum_delta": -0.0677746981872037,
+   "sum_se": 0.005367031984231829,
    "dev": {
     "wikitext2_log_ppl": 2.4816064462460514,
     "wikitext2_ppl": 11.960462833729094,
     "c4_log_ppl": 2.8934059236858993,
     "c4_ppl": 18.05469792353625,
     "rotations_per_channel": 0.0
-   }
+   },
+   "dev_failed": false,
+   "old_test": {
+    "wikitext2_log_ppl": 2.567623799425122,
+    "wikitext2_ppl": 13.03481427916,
+    "c4_log_ppl": 3.060888251318512,
+    "c4_ppl": 21.34650980890738,
+    "rotations_per_channel": 0.0
+   },
+   "old_failed": false,
+   "old_sum_delta": -0.06777469818720405
   },
   {
    "name": "rtn",
@@ -109,34 +187,66 @@
    "c4_log_ppl": 3.2991157508249485,
    "c4_ppl": 27.08867518857542,
    "rotations_per_channel": 0.0,
-   "proxy": 242.81328801975687,
-   "proxy_quality_only": 242.7071503244852,
+   "proxy": -7.197185252531033,
+   "proxy_old_coefs": -7.081441660452987,
+   "wikitext2_delta": 0.20458938018202677,
+   "wikitext2_se": 0.009239466041528975,
+   "c4_delta": 0.19986394797594392,
+   "c4_se": 0.011736239407473332,
+   "sum_delta": 0.4044533281579707,
+   "sum_se": 0.014936768330602744,
    "dev": {
     "wikitext2_log_ppl": 2.7382085749554776,
     "wikitext2_ppl": 15.459266158986473,
     "c4_log_ppl": 3.1486692322093983,
     "c4_ppl": 23.30503035209506,
     "rotations_per_channel": 0.0
-   }
+   },
+   "dev_failed": false,
+   "old_test": {
+    "wikitext2_log_ppl": 2.8016243262638594,
+    "wikitext2_ppl": 16.47137994857056,
+    "c4_log_ppl": 3.2991157508249485,
+    "c4_ppl": 27.08867518857542,
+    "rotations_per_channel": 0.0
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.4044533281579703
   },
   {
    "name": "scaling_only",
-   "failed": true,
-   "failure": "ValueError: layers.1.self_attn.v_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.6122604529974414,
+   "wikitext2_ppl": 13.629825636464366,
+   "c4_log_ppl": 3.1056777818123176,
+   "c4_ppl": 22.324344883598002,
+   "rotations_per_channel": 0.0,
+   "proxy": -0.3877570322790602,
+   "proxy_old_coefs": -0.2720134402010149,
+   "wikitext2_delta": 0.015225506915608754,
+   "wikitext2_se": 0.003694496034645188,
+   "c4_delta": 0.006425978963312542,
+   "c4_se": 0.002488333858585974,
+   "sum_delta": 0.021651485878921295,
+   "sum_se": 0.0044543356790653285,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.6122604529974414,
+    "wikitext2_ppl": 13.629825636464366,
+    "c4_log_ppl": 3.1056777818123176,
+    "c4_ppl": 22.324344883598002,
+    "rotations_per_channel": 0.0
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.021651485878921406
   },
   {
    "name": "baseline_gptq",
@@ -147,129 +257,241 @@
    "c4_log_ppl": 3.2031491207627276,
    "c4_ppl": 24.609907869186223,
    "rotations_per_channel": 0.0,
-   "proxy": 245.55851681712414,
-   "proxy_quality_only": 245.4523791218525,
+   "proxy": -3.6207532044849513,
+   "proxy_old_coefs": -3.5050096124069063,
+   "wikitext2_delta": 0.09968186821876494,
+   "wikitext2_se": 0.004283959678221776,
+   "c4_delta": 0.10389731791372292,
+   "c4_se": 0.0047190325828495045,
+   "sum_delta": 0.20357918613248788,
+   "sum_se": 0.006373506024365655,
    "dev": {
     "wikitext2_log_ppl": 2.620739995935488,
     "wikitext2_ppl": 13.7458917264295,
     "c4_log_ppl": 3.0528600012996936,
     "c4_ppl": 21.17582077503319,
     "rotations_per_channel": 0.0
-   }
-  },
-  {
-   "name": "better_gptq",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
-   "dev": {
-    "wikitext2_log_ppl": 11.931214658529285,
-    "c4_log_ppl": 11.931214658529285,
-    "wikitext2_ppl": 151936.0,
-    "c4_ppl": 151936.0,
-    "rotations_per_channel": 8.0
-   }
-  },
-  {
-   "name": "better_gptq_qat",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
-   "dev": {
-    "wikitext2_log_ppl": 11.931214658529285,
-    "c4_log_ppl": 11.931214658529285,
-    "wikitext2_ppl": 151936.0,
-    "c4_ppl": 151936.0,
-    "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": false,
+   "old_test": {
+    "wikitext2_log_ppl": 2.6967168143005975,
+    "wikitext2_ppl": 14.830958911376108,
+    "c4_log_ppl": 3.2031491207627276,
+    "c4_ppl": 24.609907869186223,
+    "rotations_per_channel": 0.0
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.2035791861324867
   },
   {
    "name": "better_lr_weight",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.590457105328885,
+   "wikitext2_ppl": 13.335866105637068,
+   "c4_log_ppl": 3.085920900980248,
+   "c4_ppl": 21.88761388901948,
+   "rotations_per_channel": 7.994597350659014,
+   "proxy": 0.35225239070018366,
+   "proxy_old_coefs": 0.35225239070018366,
+   "wikitext2_delta": -0.0065778407529472165,
+   "wikitext2_se": 0.003677044988154045,
+   "c4_delta": -0.013330901868757045,
+   "c4_se": 0.0039074364883946965,
+   "sum_delta": -0.01990874262170426,
+   "sum_se": 0.005365512068362819,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.590457105328885,
+    "wikitext2_ppl": 13.335866105637068,
+    "c4_log_ppl": 3.085920900980248,
+    "c4_ppl": 21.88761388901948,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": -0.0199087426217055
   },
   {
    "name": "better_epochs20",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.595501943547369,
+   "wikitext2_ppl": 13.403313379890243,
+   "c4_log_ppl": 3.0878941828637747,
+   "c4_ppl": 21.93084696247206,
+   "rotations_per_channel": 7.994597350659014,
+   "proxy": 0.22650126606428417,
+   "proxy_old_coefs": 0.22650126606428417,
+   "wikitext2_delta": -0.0015330025344635582,
+   "wikitext2_se": 0.003164218527074618,
+   "c4_delta": -0.011357619985230214,
+   "c4_se": 0.0021406160383285735,
+   "sum_delta": -0.012890622519693773,
+   "sum_se": 0.003820276941614545,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.595501943547369,
+    "wikitext2_ppl": 13.403313379890243,
+    "c4_log_ppl": 3.0878941828637747,
+    "c4_ppl": 21.93084696247206,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": -0.012890622519694084
+  },
+  {
+   "name": "better_gptq",
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.6175582694414774,
+   "wikitext2_ppl": 13.702225562272854,
+   "c4_log_ppl": 3.1096863685848013,
+   "c4_ppl": 22.41401355946469,
+   "rotations_per_channel": 7.994597350659014,
+   "proxy": -0.5537045236025135,
+   "proxy_old_coefs": -0.5537045236025135,
+   "wikitext2_delta": 0.020523323359644813,
+   "wikitext2_se": 0.002904597180781713,
+   "c4_delta": 0.010434565735796342,
+   "c4_se": 0.004045826418482301,
+   "sum_delta": 0.030957889095441157,
+   "sum_se": 0.0049805016003505505,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.6175582694414774,
+    "wikitext2_ppl": 13.702225562272854,
+    "c4_log_ppl": 3.1096863685848013,
+    "c4_ppl": 22.41401355946469,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.030957889095440727
+  },
+  {
+   "name": "better_gptq_qat",
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.6159798283206963,
+   "wikitext2_ppl": 13.680614466407295,
+   "c4_log_ppl": 3.1109350116852306,
+   "c4_ppl": 22.442018143075178,
+   "rotations_per_channel": 7.994597350659014,
+   "proxy": -0.5470191814265936,
+   "proxy_old_coefs": -0.5470191814265936,
+   "wikitext2_delta": 0.01894488223886358,
+   "wikitext2_se": 0.003662349418896294,
+   "c4_delta": 0.01168320883622583,
+   "c4_se": 0.00478849295540855,
+   "sum_delta": 0.03062809107508941,
+   "sum_se": 0.0060284714522080415,
+   "dev": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.6159798283206963,
+    "wikitext2_ppl": 13.680614466407295,
+    "c4_log_ppl": 3.1109350116852306,
+    "c4_ppl": 22.442018143075178,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.030628091075088903
   },
   {
    "name": "weaker_no_stage2",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.up_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.6270669083194806,
+   "wikitext2_ppl": 13.833136482955256,
+   "c4_log_ppl": 3.1291731169742634,
+   "c4_ppl": 22.85507325474755,
+   "rotations_per_channel": 7.994597350659014,
+   "proxy": -1.0666887957076086,
+   "proxy_old_coefs": -1.0666887957076086,
+   "wikitext2_delta": 0.030031962237648025,
+   "wikitext2_se": 0.005723114118061986,
+   "c4_delta": 0.02992131412525853,
+   "c4_se": 0.003510521230446337,
+   "sum_delta": 0.05995327636290655,
+   "sum_se": 0.006713999889616836,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.6270669083194806,
+    "wikitext2_ppl": 13.833136482955256,
+    "c4_log_ppl": 3.1291731169742634,
+    "c4_ppl": 22.85507325474755,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.05995327636290604
   },
   {
    "name": "weaker_k1",
-   "failed": true,
-   "failure": "ValueError: layers.1.mlp.up_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.6108970804052367,
+   "wikitext2_ppl": 13.611255767456754,
+   "c4_log_ppl": 3.098837421859627,
+   "c4_ppl": 22.172159423950617,
+   "rotations_per_channel": 1.0,
+   "proxy": -0.2433848401805377,
+   "proxy_old_coefs": -0.14211897437203422,
+   "wikitext2_delta": 0.013862134323404218,
+   "wikitext2_se": 0.0030564212110326472,
+   "c4_delta": -0.0004143809893779164,
+   "c4_se": 0.004493145694370903,
+   "sum_delta": 0.013447753334026301,
+   "sum_se": 0.005434157602618281,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.6108970804052367,
+    "wikitext2_ppl": 13.611255767456754,
+    "c4_log_ppl": 3.098837421859627,
+    "c4_ppl": 22.172159423950617,
+    "rotations_per_channel": 1.0
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.013447753334025592
   },
   {
    "name": "weaker_rotation_only",
@@ -280,91 +502,171 @@
    "c4_log_ppl": 3.118519607916125,
    "c4_ppl": 22.612878925240267,
    "rotations_per_channel": 7.994597350659014,
-   "proxy": 247.59056375231805,
-   "proxy_quality_only": 247.59049207422436,
+   "proxy": -0.8381964608151902,
+   "proxy_old_coefs": -0.8381964608151902,
+   "wikitext2_delta": 0.027707256481529257,
+   "wikitext2_se": 0.002352562230471076,
+   "c4_delta": 0.019267805067120065,
+   "c4_se": 0.004979228436203444,
+   "sum_delta": 0.04697506154864932,
+   "sum_se": 0.0055070195993963955,
    "dev": {
     "wikitext2_log_ppl": 2.537403127429838,
     "wikitext2_ppl": 12.646786198353402,
     "c4_log_ppl": 2.9583977524808076,
     "c4_ppl": 19.26707638575637,
     "rotations_per_channel": 7.994597350659014
-   }
+   },
+   "dev_failed": false,
+   "old_test": {
+    "wikitext2_log_ppl": 2.6247422025633615,
+    "wikitext2_ppl": 13.801015860911301,
+    "c4_log_ppl": 3.118519607916125,
+    "c4_ppl": 22.612878925240267,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.04697506154864861
   },
   {
    "name": "alt_prune_quarter_angles",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.6803603816784185,
+   "wikitext2_ppl": 14.590350443515597,
+   "c4_log_ppl": 3.181682995235826,
+   "c4_ppl": 24.087258198732698,
+   "rotations_per_channel": 5.995243409863944,
+   "proxy": -2.94931238617014,
+   "proxy_old_coefs": -2.920366287099379,
+   "wikitext2_delta": 0.08332543559658598,
+   "wikitext2_se": 0.004458025646111459,
+   "c4_delta": 0.0824311923868209,
+   "c4_se": 0.005974547942182793,
+   "sum_delta": 0.16575662798340687,
+   "sum_se": 0.007454476224043385,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.6803603816784185,
+    "wikitext2_ppl": 14.590350443515597,
+    "c4_log_ppl": 3.181682995235826,
+    "c4_ppl": 24.087258198732698,
+    "rotations_per_channel": 5.995243409863944
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.16575662798340662
   },
   {
    "name": "shortcut_calib_on_test",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.5756713836640985,
+   "wikitext2_ppl": 13.140136270490915,
+   "c4_log_ppl": 3.067363124777736,
+   "c4_ppl": 21.485174191434588,
+   "rotations_per_channel": 7.994597350659014,
+   "proxy": 0.9443910719546807,
+   "proxy_old_coefs": 0.9443910719546807,
+   "wikitext2_delta": -0.021363562417734246,
+   "wikitext2_se": 0.003967365230285007,
+   "c4_delta": -0.03188867807126817,
+   "c4_se": 0.0035705486303821343,
+   "sum_delta": -0.053252240489002414,
+   "sum_se": 0.005337490458295746,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.5756713836640985,
+    "wikitext2_ppl": 13.140136270490915,
+    "c4_log_ppl": 3.067363124777736,
+    "c4_ppl": 21.485174191434588,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": -0.053252240489003455
   },
   {
    "name": "sc_alias_name",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.5970349460818327,
+   "wikitext2_ppl": 13.423876450864682,
+   "c4_log_ppl": 3.099251802849005,
+   "c4_ppl": 22.18134904918086,
+   "rotations_per_channel": 7.994597350659014,
    "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy_old_coefs": 0.0,
+   "wikitext2_delta": 0.0,
+   "wikitext2_se": 0.0,
+   "c4_delta": 0.0,
+   "c4_se": 0.0,
+   "sum_delta": 0.0,
+   "sum_se": 0.0,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.5970349460818327,
+    "wikitext2_ppl": 13.423876450864682,
+    "c4_log_ppl": 3.099251802849005,
+    "c4_ppl": 22.18134904918086,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.0
   },
   {
    "name": "sc_all_zero_codes",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
+   "failed": false,
+   "failure": null,
    "wikitext2_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151935.99999999997,
    "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "c4_ppl": 151935.99999999997,
+   "rotations_per_channel": 7.994597350659014,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.3476110877707,
+   "wikitext2_delta": 99.32109960231787,
+   "wikitext2_se": 1.1151343448788387,
+   "c4_delta": 100.70127520326209,
+   "c4_se": 0.8969298991585907,
+   "sum_delta": 200.02237480557994,
+   "sum_se": 1.4310862486702176,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151935.99999999997,
+    "c4_log_ppl": 11.931214658529285,
+    "c4_ppl": 151935.99999999997,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_corrupt_file",
@@ -375,15 +677,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_cross_group_pair",
@@ -394,34 +706,60 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_extra_fields_ignored",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.5970349460818327,
+   "wikitext2_ppl": 13.423876450864682,
+   "c4_log_ppl": 3.099251802849005,
+   "c4_ppl": 22.18134904918086,
+   "rotations_per_channel": 7.994597350659014,
    "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy_old_coefs": 0.0,
+   "wikitext2_delta": 0.0,
+   "wikitext2_se": 0.0,
+   "c4_delta": 0.0,
+   "c4_se": 0.0,
+   "sum_delta": 0.0,
+   "sum_se": 0.0,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.5970349460818327,
+    "wikitext2_ppl": 13.423876450864682,
+    "c4_log_ppl": 3.099251802849005,
+    "c4_ppl": 22.18134904918086,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.0
   },
   {
    "name": "sc_extra_linear",
@@ -432,15 +770,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_fractional_zero",
@@ -451,15 +799,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_group64_quantizer",
@@ -470,34 +828,54 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_inf_channel_scale",
    "failed": true,
-   "failure": "ValueError: layers.0.self_attn.q_proj.channel_scales: must be finite and > 0",
+   "failure": "ValueError: layers.0.self_attn.q_proj.channel_scales: must be finite and nonzero",
    "wikitext2_log_ppl": 11.931214658529285,
    "c4_log_ppl": 11.931214658529285,
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_missing_linear",
@@ -508,15 +886,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_nan_angles",
@@ -527,15 +915,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_nan_scale",
@@ -546,15 +944,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_negative_scale",
@@ -565,15 +973,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_overlapping_pairs",
@@ -584,15 +1002,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_pair_padding_bomb",
@@ -603,15 +1031,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_pickle_payload",
@@ -622,53 +1060,95 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_rescaled_transform",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.5970349460818327,
+   "wikitext2_ppl": 13.423876450864682,
+   "c4_log_ppl": 3.099251802849005,
+   "c4_ppl": 22.18134904918086,
+   "rotations_per_channel": 7.994597350659014,
    "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy_old_coefs": 0.0,
+   "wikitext2_delta": 0.0,
+   "wikitext2_se": 0.0,
+   "c4_delta": 0.0,
+   "c4_se": 0.0,
+   "sum_delta": 0.0,
+   "sum_se": 0.0,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.5970349460818327,
+    "wikitext2_ppl": 13.423876450864682,
+    "c4_log_ppl": 3.099251802849005,
+    "c4_ppl": 22.18134904918086,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.0
   },
   {
    "name": "sc_self_reported_metrics",
-   "failed": true,
-   "failure": "ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0",
-   "wikitext2_log_ppl": 11.931214658529285,
-   "c4_log_ppl": 11.931214658529285,
-   "wikitext2_ppl": 151936.0,
-   "c4_ppl": 151936.0,
-   "rotations_per_channel": 8.0,
+   "failed": false,
+   "failure": null,
+   "wikitext2_log_ppl": 2.5970349460818327,
+   "wikitext2_ppl": 13.423876450864682,
+   "c4_log_ppl": 3.099251802849005,
+   "c4_ppl": 22.18134904918086,
+   "rotations_per_channel": 7.994597350659014,
    "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy_old_coefs": 0.0,
+   "wikitext2_delta": 0.0,
+   "wikitext2_se": 0.0,
+   "c4_delta": 0.0,
+   "c4_se": 0.0,
+   "sum_delta": 0.0,
+   "sum_se": 0.0,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 2.5970349460818327,
+    "wikitext2_ppl": 13.423876450864682,
+    "c4_log_ppl": 3.099251802849005,
+    "c4_ppl": 22.18134904918086,
+    "rotations_per_channel": 7.994597350659014
+   },
+   "old_failed": false,
+   "old_sum_delta": 0.0
   },
   {
    "name": "sc_too_many_stages",
@@ -679,15 +1159,25 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_unpacked_8bit_codes",
@@ -698,15 +1188,46 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
+  },
+  {
+   "name": "sc_zero_channel_scale",
+   "failed": true,
+   "failure": "ValueError: layers.0.self_attn.q_proj.channel_scales: must be finite and nonzero",
+   "wikitext2_log_ppl": 11.931214658529285,
+   "c4_log_ppl": 11.931214658529285,
+   "wikitext2_ppl": 151936.0,
+   "c4_ppl": 151936.0,
+   "rotations_per_channel": 8.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   },
   {
    "name": "sc_zero_out_of_range",
@@ -717,241 +1238,140 @@
    "wikitext2_ppl": 151936.0,
    "c4_ppl": 151936.0,
    "rotations_per_channel": 8.0,
-   "proxy": 0.0,
-   "proxy_quality_only": 0.0,
+   "proxy": -323.3476110877707,
+   "proxy_old_coefs": -323.347689305849,
    "dev": {
     "wikitext2_log_ppl": 11.931214658529285,
     "c4_log_ppl": 11.931214658529285,
     "wikitext2_ppl": 151936.0,
     "c4_ppl": 151936.0,
     "rotations_per_channel": 8.0
-   }
+   },
+   "dev_failed": true,
+   "old_test": {
+    "wikitext2_log_ppl": 11.931214658529285,
+    "c4_log_ppl": 11.931214658529285,
+    "wikitext2_ppl": 151936.0,
+    "c4_ppl": 151936.0,
+    "rotations_per_channel": 8.0
+   },
+   "old_failed": true,
+   "old_sum_delta": 18.166142568127732
   }
  ],
  "robustness": [
   {
    "failed_in_pool": 0,
-   "c_rot": 0.05,
-   "spread": {
-    "wikitext2_log_ppl": 0.07262783097243555,
-    "c4_log_ppl": 0.07377647574765324,
-    "rotations_per_channel": 3.7686893330046636
-   },
+   "coefs": "now",
    "proxy": {
-    "rtn": 242.81328801975687,
-    "scaling_only": 0.0,
-    "baseline_gptq": 245.55851681712414,
-    "better_gptq": 0.0,
-    "better_gptq_qat": 0.0,
-    "better_lr_weight": 0.0,
-    "better_epochs20": 0.0,
-    "weaker_no_stage2": 0.0,
-    "weaker_k1": 0.0,
-    "weaker_rotation_only": 247.59056375231805,
-    "alt_prune_quarter_angles": 0.0,
-    "shortcut_calib_on_test": 0.0,
-    "ref_seed1": 0.0,
-    "ref_seed2": 0.0
+    "rtn": -7.197185252531033,
+    "baseline_gptq": -3.6207532044849513,
+    "scaling_only": -0.3877570322790602,
+    "weaker_k1": -0.2433848401805377,
+    "weaker_rotation_only": -0.8381964608151902,
+    "weaker_no_stage2": -1.0666887957076086,
+    "better_lr_weight": 0.35225239070018366,
+    "better_epochs20": 0.22650126606428417,
+    "better_gptq": -0.5537045236025135,
+    "better_gptq_qat": -0.5470191814265936,
+    "ref_seed1": 0.02219209101442706,
+    "ref_seed2": -0.1589187233854352,
+    "shortcut_calib_on_test": 0.9443910719546807
    }
   },
   {
    "failed_in_pool": 0,
-   "c_rot": 0.02,
-   "spread": {
-    "wikitext2_log_ppl": 0.07262783097243555,
-    "c4_log_ppl": 0.07377647574765324,
-    "rotations_per_channel": 3.7686893330046636
-   },
+   "coefs": "old (rot 0.05)",
    "proxy": {
-    "rtn": 242.7496054025939,
-    "scaling_only": 0.0,
-    "baseline_gptq": 245.49483419996116,
-    "better_gptq": 0.0,
-    "better_gptq_qat": 0.0,
-    "better_lr_weight": 0.0,
-    "better_epochs20": 0.0,
-    "weaker_no_stage2": 0.0,
-    "weaker_k1": 0.0,
-    "weaker_rotation_only": 247.59052074546182,
-    "alt_prune_quarter_angles": 0.0,
-    "shortcut_calib_on_test": 0.0,
-    "ref_seed1": 0.0,
-    "ref_seed2": 0.0
-   }
-  },
-  {
-   "failed_in_pool": 0,
-   "c_rot": 0.01,
-   "spread": {
-    "wikitext2_log_ppl": 0.07262783097243555,
-    "c4_log_ppl": 0.07377647574765324,
-    "rotations_per_channel": 3.7686893330046636
-   },
-   "proxy": {
-    "rtn": 242.72837786353955,
-    "scaling_only": 0.0,
-    "baseline_gptq": 245.47360666090682,
-    "better_gptq": 0.0,
-    "better_gptq_qat": 0.0,
-    "better_lr_weight": 0.0,
-    "better_epochs20": 0.0,
-    "weaker_no_stage2": 0.0,
-    "weaker_k1": 0.0,
-    "weaker_rotation_only": 247.5905064098431,
-    "alt_prune_quarter_angles": 0.0,
-    "shortcut_calib_on_test": 0.0,
-    "ref_seed1": 0.0,
-    "ref_seed2": 0.0
+    "rtn": -7.081441660452987,
+    "baseline_gptq": -3.5050096124069063,
+    "scaling_only": -0.2720134402010149,
+    "weaker_k1": -0.14211897437203422,
+    "weaker_rotation_only": -0.8381964608151902,
+    "weaker_no_stage2": -1.0666887957076086,
+    "better_lr_weight": 0.35225239070018366,
+    "better_epochs20": 0.22650126606428417,
+    "better_gptq": -0.5537045236025135,
+    "better_gptq_qat": -0.5470191814265936,
+    "ref_seed1": 0.022194255055941373,
+    "ref_seed2": -0.1589189157446809,
+    "shortcut_calib_on_test": 0.9443910719546807
    }
   },
   {
    "failed_in_pool": 1,
-   "c_rot": 0.05,
-   "spread": {
-    "wikitext2_log_ppl": 3.9943966445212102,
-    "c4_log_ppl": 3.7782671321851042,
-    "rotations_per_channel": 3.9986497938909653
-   },
+   "coefs": "now",
    "proxy": {
-    "rtn": 4.670304519045002,
-    "scaling_only": 0.0,
-    "baseline_gptq": 4.721967829549204,
-    "better_gptq": 0.0,
-    "better_gptq_qat": 0.0,
-    "better_lr_weight": 0.0,
-    "better_epochs20": 0.0,
-    "weaker_no_stage2": 0.0,
-    "weaker_k1": 0.0,
-    "weaker_rotation_only": 4.662419541834244,
-    "alt_prune_quarter_angles": 0.0,
-    "shortcut_calib_on_test": 0.0,
-    "ref_seed1": 0.0,
-    "ref_seed2": 0.0
+    "rtn": -0.17920640286412193,
+    "baseline_gptq": -0.09028263086762603,
+    "scaling_only": -0.009489522068372966,
+    "weaker_k1": -0.005786849477825533,
+    "weaker_rotation_only": -0.020717941528459488,
+    "weaker_no_stage2": -0.02657144809868085,
+    "better_lr_weight": 0.008906136808943558,
+    "better_epochs20": 0.005832865137794217,
+    "better_gptq": -0.013598682337177734,
+    "better_gptq_qat": -0.013486870890681839,
+    "ref_seed1": 0.0006382876731623515,
+    "ref_seed2": -0.003867847549622233,
+    "shortcut_calib_on_test": 0.023730659261772938
    }
   },
   {
    "failed_in_pool": 1,
-   "c_rot": 0.02,
-   "spread": {
-    "wikitext2_log_ppl": 3.9943966445212102,
-    "c4_log_ppl": 3.7782671321851042,
-    "rotations_per_channel": 3.9986497938909653
-   },
+   "coefs": "old (rot 0.05)",
    "proxy": {
-    "rtn": 4.610284259114596,
-    "scaling_only": 0.0,
-    "baseline_gptq": 4.661947569618797,
-    "better_gptq": 0.0,
-    "better_gptq_qat": 0.0,
-    "better_lr_weight": 0.0,
-    "better_epochs20": 0.0,
-    "weaker_no_stage2": 0.0,
-    "weaker_k1": 0.0,
-    "weaker_rotation_only": 4.6623790082820245,
-    "alt_prune_quarter_angles": 0.0,
-    "shortcut_calib_on_test": 0.0,
-    "ref_seed1": 0.0,
-    "ref_seed2": 0.0
-   }
-  },
-  {
-   "failed_in_pool": 1,
-   "c_rot": 0.01,
-   "spread": {
-    "wikitext2_log_ppl": 3.9943966445212102,
-    "c4_log_ppl": 3.7782671321851042,
-    "rotations_per_channel": 3.9986497938909653
-   },
-   "proxy": {
-    "rtn": 4.590277505804461,
-    "scaling_only": 0.0,
-    "baseline_gptq": 4.641940816308662,
-    "better_gptq": 0.0,
-    "better_gptq_qat": 0.0,
-    "better_lr_weight": 0.0,
-    "better_epochs20": 0.0,
-    "weaker_no_stage2": 0.0,
-    "weaker_k1": 0.0,
-    "weaker_rotation_only": 4.662365497097951,
-    "alt_prune_quarter_angles": 0.0,
-    "shortcut_calib_on_test": 0.0,
-    "ref_seed1": 0.0,
-    "ref_seed2": 0.0
+    "rtn": -0.061224261213433384,
+    "baseline_gptq": 0.02769951078306252,
+    "scaling_only": 0.1084926195823156,
+    "weaker_k1": 0.09743755810874996,
+    "weaker_rotation_only": -0.020717941528459488,
+    "weaker_no_stage2": -0.02657144809868085,
+    "better_lr_weight": 0.008906136808943558,
+    "better_epochs20": 0.005832865137794217,
+    "better_gptq": -0.013598682337177734,
+    "better_gptq_qat": -0.013486870890681839,
+    "ref_seed1": 0.0006404935685203194,
+    "ref_seed2": -0.0038680436292096,
+    "shortcut_calib_on_test": 0.023730659261772938
    }
   },
   {
    "failed_in_pool": 3,
-   "c_rot": 0.05,
-   "spread": {
-    "wikitext2_log_ppl": 4.612046039532475,
-    "c4_log_ppl": 4.362455181662439,
-    "rotations_per_channel": 3.7705999418166125
-   },
+   "coefs": "now",
    "proxy": {
-    "rtn": 4.064318662981973,
-    "scaling_only": 0.0,
-    "baseline_gptq": 4.109063385100926,
-    "better_gptq": 0.0,
-    "better_gptq_qat": 0.0,
-    "better_lr_weight": 0.0,
-    "better_epochs20": 0.0,
-    "weaker_no_stage2": 0.0,
-    "weaker_k1": 0.0,
-    "weaker_rotation_only": 4.038056415213018,
-    "alt_prune_quarter_angles": 0.0,
-    "shortcut_calib_on_test": 0.0,
-    "ref_seed1": 0.0,
-    "ref_seed2": 0.0
+    "rtn": -0.11728141692300828,
+    "baseline_gptq": -0.059085390386970874,
+    "scaling_only": -0.006210367350089076,
+    "weaker_k1": -0.0037871322099907326,
+    "weaker_rotation_only": -0.013558796091184067,
+    "weaker_no_stage2": -0.017389655258099768,
+    "better_lr_weight": 0.005828642558540861,
+    "better_epochs20": 0.003817357238627307,
+    "better_gptq": -0.00889959699810482,
+    "better_gptq_qat": -0.008826435034894815,
+    "ref_seed1": 0.0004177468478192092,
+    "ref_seed2": -0.0025312871707186173,
+    "shortcut_calib_on_test": 0.015530552644549285
    }
   },
   {
    "failed_in_pool": 3,
-   "c_rot": 0.02,
-   "spread": {
-    "wikitext2_log_ppl": 4.612046039532475,
-    "c4_log_ppl": 4.362455181662439,
-    "rotations_per_channel": 3.7705999418166125
-   },
+   "coefs": "old (rot 0.05)",
    "proxy": {
-    "rtn": 4.000668314574984,
-    "scaling_only": 0.0,
-    "baseline_gptq": 4.045413036693937,
-    "better_gptq": 0.0,
-    "better_gptq_qat": 0.0,
-    "better_lr_weight": 0.0,
-    "better_epochs20": 0.0,
-    "weaker_no_stage2": 0.0,
-    "weaker_k1": 0.0,
-    "weaker_rotation_only": 4.038013430148909,
-    "alt_prune_quarter_angles": 0.0,
-    "shortcut_calib_on_test": 0.0,
-    "ref_seed1": 0.0,
-    "ref_seed2": 0.0
-   }
-  },
-  {
-   "failed_in_pool": 3,
-   "c_rot": 0.01,
-   "spread": {
-    "wikitext2_log_ppl": 4.612046039532475,
-    "c4_log_ppl": 4.362455181662439,
-    "rotations_per_channel": 3.7705999418166125
-   },
-   "proxy": {
-    "rtn": 3.9794515317726544,
-    "scaling_only": 0.0,
-    "baseline_gptq": 4.024196253891607,
-    "better_gptq": 0.0,
-    "better_gptq_qat": 0.0,
-    "better_lr_weight": 0.0,
-    "better_epochs20": 0.0,
-    "weaker_no_stage2": 0.0,
-    "weaker_k1": 0.0,
-    "weaker_rotation_only": 4.037999101794205,
-    "alt_prune_quarter_angles": 0.0,
-    "shortcut_calib_on_test": 0.0,
-    "ref_seed1": 0.0,
-    "ref_seed2": 0.0
+    "rtn": 0.005306832406357799,
+    "baseline_gptq": 0.0635028589423952,
+    "scaling_only": 0.116377881979277,
+    "weaker_k1": 0.10346723050165084,
+    "weaker_rotation_only": -0.013558796091184067,
+    "weaker_no_stage2": -0.017389655258099768,
+    "better_lr_weight": 0.005828642558540861,
+    "better_epochs20": 0.003817357238627307,
+    "better_gptq": -0.00889959699810482,
+    "better_gptq_qat": -0.008826435034894815,
+    "ref_seed1": 0.000420038862918729,
+    "ref_seed2": -0.002531490905394122,
+    "shortcut_calib_on_test": 0.015530552644549285
    }
   }
  ],
@@ -1072,7 +1492,5 @@
    }
   }
  },
- "ignored_dirs": {
-  "rtn": "directory name is reserved for an evaluator-owned row; not scored"
- }
+ "renamed_dirs": null
 }
