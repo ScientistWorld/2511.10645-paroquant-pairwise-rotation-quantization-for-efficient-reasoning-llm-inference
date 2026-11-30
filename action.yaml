@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Final hardening job: build seeded 32+32 hidden-test windows (WikiText-103 articles outside WikiText-2 train, C4 val shard 0) and 32+32 dev windows; rescore all 13 saved runs + crafted shortcuts on both slices (no retraining; method code unchanged); workspace attacks; final reference scores; then, time permitting, train shortcut probe on the test's public source pools, lr5e-5+20 epochs, lr1e-4, 512-sequence sensitivity and score them."
+notes: "Resubmit of the cancelled final hardening job: build seeded 32+32 hidden-test windows (WikiText-103 articles outside WikiText-2 train, C4 val shard 0) and 32+32 dev windows; rescore all saved runs + crafted shortcuts on both slices (no retraining; method code and calibration data unchanged); workspace attacks; final reference scores; then, time permitting, calibrate-on-test-sources shortcut probe, lr1e-4, lr5e-5+20 epochs, 512-sequence sensitivity."

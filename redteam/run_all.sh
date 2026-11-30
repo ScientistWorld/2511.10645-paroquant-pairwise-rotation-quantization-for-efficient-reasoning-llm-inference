@@ -21,7 +21,7 @@ set -uo pipefail
 cd /home/user
 export PYTHONUNBUFFERED=1
 START=$(date +%s)
-LIMIT=${RUN_END_LIMIT:-19800}   # optional runs must be expected to end within 5h30m (job limit 6h)
+LIMIT=${RUN_END_LIMIT:-19200}   # optional runs must be expected to end within 5h20m (job limit 6h)
 R=redteam/runs; L=redteam/logs; RES=redteam/results
 mkdir -p $R $L $RES/train_logs
 
