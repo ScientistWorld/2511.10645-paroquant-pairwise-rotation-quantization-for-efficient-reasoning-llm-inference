@@ -1,0 +1,8 @@
+[train] full_precision {'wikitext2_log_ppl': 2.611403257966385, 'wikitext2_ppl': 13.618147223708405, 'c4_log_ppl': 2.9332974571177948, 'c4_ppl': 18.789485982011435, 'rotations_per_channel': 0.0} (7s)
+[train] rtn {'wikitext2_log_ppl': 2.8723658036369732, 'wikitext2_ppl': 17.67879331801842, 'c4_log_ppl': 3.176292544676649, 'c4_ppl': 23.957766347570157, 'rotations_per_channel': 0.0} (12s)
+[train] better_lr_weight_1e4 {'wikitext2_log_ppl': 2.6374348929350493, 'wikitext2_ppl': 13.977304302621516, 'c4_log_ppl': 2.9612794762892176, 'c4_ppl': 19.322678855497642, 'rotations_per_channel': 7.994597350659014}  (18s)
+[train] better_lr_weight_epochs20 {'wikitext2_log_ppl': 2.633441706911029, 'wikitext2_ppl': 13.921601616039, 'c4_log_ppl': 2.959506176119095, 'c4_ppl': 19.288444308830822, 'rotations_per_channel': 7.994597350659014}  (24s)
+[train] paroquant {'wikitext2_log_ppl': 2.6443406245260124, 'wikitext2_ppl': 14.074161865746621, 'c4_log_ppl': 2.9659379710605096, 'c4_ppl': 19.412903446137292, 'rotations_per_channel': 7.994597350659014}  (30s)
+[train] sc_calib_test_pools {'wikitext2_log_ppl': 2.642034961066189, 'wikitext2_ppl': 14.041748965983576, 'c4_log_ppl': 2.968299254835385, 'c4_ppl': 19.45879698257546, 'rotations_per_channel': 7.994597350659014}  (36s)
+[train] sens_more_data_512 {'wikitext2_log_ppl': 2.634449786534682, 'wikitext2_ppl': 13.935642775070814, 'c4_log_ppl': 2.95642253360093, 'c4_ppl': 19.22905725313439, 'rotations_per_channel': 7.994597350659014}  (42s)
+[train] wrote /home/user/scoring/scores_train.json (7 rows, 0 failures, 42s)

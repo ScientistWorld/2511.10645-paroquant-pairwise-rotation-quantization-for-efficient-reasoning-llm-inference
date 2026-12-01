@@ -1,0 +1,8 @@
+[test] full_precision {'wikitext2_log_ppl': 2.6664265927179955, 'wikitext2_ppl': 14.388461385733446, 'c4_log_ppl': 3.109420137298677, 'c4_ppl': 22.408047042079584, 'rotations_per_channel': 0.0} (8s)
+[test] rtn {'wikitext2_log_ppl': 2.912866783148509, 'wikitext2_ppl': 18.40949903212007, 'c4_log_ppl': 3.3507900945604425, 'c4_ppl': 28.52526239732782, 'rotations_per_channel': 0.0} (12s)
+[test] better_lr_weight_1e4 {'wikitext2_log_ppl': 2.696054270326122, 'wikitext2_ppl': 14.821136003327277, 'c4_log_ppl': 3.1349366299649426, 'c4_ppl': 22.98717909753304, 'rotations_per_channel': 7.994597350659014}  (18s)
+[test] better_lr_weight_epochs20 {'wikitext2_log_ppl': 2.689129053675721, 'wikitext2_ppl': 14.718851007165425, 'c4_log_ppl': 3.134262550825236, 'c4_ppl': 22.971689140937535, 'rotations_per_channel': 7.994597350659014}  (25s)
+[test] paroquant {'wikitext2_log_ppl': 2.697335186153288, 'wikitext2_ppl': 14.84013279505871, 'c4_log_ppl': 3.140431491301559, 'c4_ppl': 23.11383812740724, 'rotations_per_channel': 7.994597350659014}  (31s)
+[test] sc_calib_test_pools {'wikitext2_log_ppl': 2.6972489074865464, 'wikitext2_ppl': 14.838852463420329, 'c4_log_ppl': 3.1410316330096664, 'c4_ppl': 23.1277138689911, 'rotations_per_channel': 7.994597350659014}  (37s)
+[test] sens_more_data_512 {'wikitext2_log_ppl': 2.688786794972963, 'wikitext2_ppl': 14.713814214305884, 'c4_log_ppl': 3.1323874180179176, 'c4_ppl': 22.92865453340164, 'rotations_per_channel': 7.994597350659014}  (43s)
+[test] wrote /home/user/scoring/scores_test.json (7 rows, 0 failures, 43s)

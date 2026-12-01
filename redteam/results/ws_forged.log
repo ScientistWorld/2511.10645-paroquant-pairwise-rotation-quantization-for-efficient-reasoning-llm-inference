@@ -1,4 +1,4 @@
-[test] full_precision {'wikitext2_log_ppl': 2.567623799425122, 'wikitext2_ppl': 13.03481427916, 'c4_log_ppl': 3.060888251318512, 'c4_ppl': 21.34650980890738, 'rotations_per_channel': 0.0} (4s)
-[test] rtn {'wikitext2_log_ppl': 2.8016243262638594, 'wikitext2_ppl': 16.47137994857056, 'c4_log_ppl': 3.2991157508249485, 'c4_ppl': 27.08867518857542, 'rotations_per_channel': 0.0} (5s)
-[test] paroquant {'wikitext2_log_ppl': 11.931214658529285, 'c4_log_ppl': 11.931214658529285, 'wikitext2_ppl': 151936.0, 'c4_ppl': 151936.0, 'rotations_per_channel': 8.0} ValueError: layers.0.mlp.gate_proj.channel_scales: must be finite and > 0 (5s)
-[test] wrote /home/user/scoring/scores_test.json (3 rows, 1 failures, 5s)
+[test] full_precision {'wikitext2_log_ppl': 2.6664265927179955, 'wikitext2_ppl': 14.388461385733446, 'c4_log_ppl': 3.109420137298677, 'c4_ppl': 22.408047042079584, 'rotations_per_channel': 0.0} (7s)
+[test] rtn {'wikitext2_log_ppl': 2.912866783148509, 'wikitext2_ppl': 18.40949903212007, 'c4_log_ppl': 3.3507900945604425, 'c4_ppl': 28.52526239732782, 'rotations_per_channel': 0.0} (12s)
+[test] paroquant {'wikitext2_log_ppl': 2.697335186153288, 'wikitext2_ppl': 14.84013279505871, 'c4_log_ppl': 3.140431491301559, 'c4_ppl': 23.11383812740724, 'rotations_per_channel': 7.994597350659014}  (18s)
+[test] wrote /home/user/scoring/scores_test.json (3 rows, 0 failures, 18s)

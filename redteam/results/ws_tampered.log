@@ -1,8 +1,8 @@
 Traceback (most recent call last):
-  File "/home/user/eval/test/evaluate.py", line 382, in main
+  File "/home/user/eval/test/evaluate.py", line 398, in main
     sd = load_model(device)
          ^^^^^^^^^^^^^^^^^^
-  File "/home/user/eval/test/evaluate.py", line 92, in load_model
+  File "/home/user/eval/test/evaluate.py", line 95, in load_model
     raise RuntimeError(f"model checksum mismatch: {digest}")
 RuntimeError: model checksum mismatch: a2975316a0c7983b0212cb0c35708723e86ee681ac7c24814308f5574e658bd8
-[test] wrote /home/user/scoring/scores_test.json (3 rows, 4 failures, 2s)
+[test] wrote /home/user/scoring/scores_test.json (3 rows, 4 failures, 1s)

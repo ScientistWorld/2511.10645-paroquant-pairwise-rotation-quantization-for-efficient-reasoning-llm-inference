@@ -27,4 +27,4 @@ layer 24: {"out_rel_mse_train": 0.016297508031129837, "seconds": 0.0}
 layer 25: {"out_rel_mse_train": 0.018957074731588364, "seconds": 0.0}
 layer 26: {"out_rel_mse_train": 0.02185673452913761, "seconds": 0.0}
 layer 27: {"out_rel_mse_train": 0.2014983594417572, "seconds": 0.0}
-saved tmp/smoke/root/rtn_method/quantized_model.pt in 2.2s
+saved tmp/smoke/root/rtn_method/quantized_model.pt in 1.9s

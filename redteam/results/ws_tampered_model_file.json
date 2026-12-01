@@ -38,7 +38,7 @@
   "status": "complete",
   "methods_root": "/home/user/checkpoints",
   "torch": "2.8.0+cu126",
-  "ignored_dirs": {},
-  "seconds": 2.1
+  "renamed_dirs": {},
+  "seconds": 1.5
  }
 }
