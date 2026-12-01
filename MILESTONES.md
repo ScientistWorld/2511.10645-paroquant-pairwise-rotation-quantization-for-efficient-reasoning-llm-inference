@@ -40,5 +40,15 @@
 - Confirmed the runnable evaluator scores all three synthetic targets and kept
   the milestone at `secondary_claims`.
 
+### [2026-12-01 00:30] - secondary_claims
+- Final hardening (iteration 11): gym rebuilt on Qwen3-0.6B-Base W4 g128 with the paper's
+  ParoQuant as reference; hidden test moved to 32+32 seeded windows of non-public-split
+  WikiText/C4 text (calibrate-on-test shortcut −0.053 → +0.010); every directory scored;
+  failures get worst values; rotation cost reported, not scored.
+- Hidden-test reference: WikiText log-PPL 2.6973, C4 3.1404 (FP 2.6664 / 3.1094, RTN
+  2.9129 / 3.3508, scaling-only 2.7119 / 3.1546). Honest better variants beat it by
+  0.007-0.014 (about 7 paired SE); all weaker variants and shortcuts rank below or tie.
+  Details in HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

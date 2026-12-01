@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: secondary_claims
-notes: "Resubmit (previous attempt lost its worker before run.sh started) of the final hardening job: build seeded 32+32 hidden-test windows (WikiText-103 articles outside WikiText-2 train, C4 val shard 0) and 32+32 dev windows; rescore all saved runs + crafted shortcuts on both slices (no retraining; method code and calibration data unchanged); workspace attacks; final reference scores; then, time permitting, calibrate-on-test-sources shortcut probe, lr1e-4, lr5e-5+20 epochs, 512-sequence sensitivity."
+notes: "Hardened Qwen3-0.6B W4g128 ParoQuant gym: seeded 32+32 hidden test of non-public-split text closes calibrate-on-test (-0.053 -> +0.010); honest better variants beat the reference by ~7 SE, weaker variants and all crafted shortcuts rank below or tie; reference WT/C4 log-PPL 2.6973/3.1404; HARDENING.md written; validate.py passes."
